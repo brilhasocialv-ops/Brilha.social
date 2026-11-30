@@ -164,6 +164,16 @@ body.auth-mode{background:#faf7f2}
 @keyframes headerLogoSpark{0%,100%{opacity:.45;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
 @media(max-width:560px){.topbar{min-height:82px;margin:0 0 14px}.topbar .brand-header{width:clamp(205px,57vw,245px);min-height:78px;margin-left:-18px}.topbar .brand-header img{max-height:78px}.topbar .brand-header:after{left:clamp(165px,46vw,202px);top:4px}}
 @media(prefers-reduced-motion:reduce){.topbar .brand-header img,.topbar .brand-header:after{animation:none}}
+
+/* Reflexos luminosos adicionais no logo Brilha */
+.topbar .brand-header{overflow:visible}
+.topbar .brand-header img{position:relative;z-index:1;filter:brightness(1.08) saturate(1.2) drop-shadow(0 3px 2px #8b55d977) drop-shadow(0 0 7px #ff8edb99) drop-shadow(0 0 15px #75dfff66);animation:headerLogoFloat 3.2s ease-in-out infinite,headerLogoGlow 2.4s ease-in-out infinite}
+.topbar .brand-header:before{content:"";position:absolute;z-index:2;left:0;top:12%;width:90%;height:72%;pointer-events:none;background:linear-gradient(112deg,transparent 0%,transparent 38%,#ffffff00 43%,#ffffffdc 49%,#fff7 52%,transparent 59%,transparent 100%);background-size:230% 100%;background-position:150% 0;background-repeat:no-repeat;mix-blend-mode:screen;animation:logoLightSweep 3.6s ease-in-out infinite}
+.topbar .brand-header:after{content:"✧　·";position:absolute;z-index:3;left:clamp(150px,39vw,202px);top:2px;color:#fff1a8;font-size:21px;letter-spacing:5px;text-shadow:0 0 4px #fff,0 0 10px #ffd75d,0 0 19px #ff79d6;pointer-events:none;animation:headerLogoSpark 1.35s ease-in-out infinite}
+@keyframes headerLogoGlow{0%,100%{filter:brightness(1.04) saturate(1.12) drop-shadow(0 3px 2px #8b55d977) drop-shadow(0 0 7px #ff8edb77) drop-shadow(0 0 12px #75dfff44)}50%{filter:brightness(1.22) saturate(1.35) drop-shadow(0 4px 4px #8b55d9aa) drop-shadow(0 0 13px #ff8edbcc) drop-shadow(0 0 22px #75dfff88)}}
+@keyframes logoLightSweep{0%,18%{background-position:150% 0;opacity:0}35%{opacity:.95}68%{background-position:-130% 0;opacity:.85}78%,100%{background-position:-130% 0;opacity:0}}
+@media(max-width:560px){.topbar .brand-header:before{width:94%;height:74%;top:10%}.topbar .brand-header:after{left:clamp(165px,46vw,202px);top:1px}}
+@media(prefers-reduced-motion:reduce){.topbar .brand-header img,.topbar .brand-header:before,.topbar .brand-header:after{animation:none}}
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script>
