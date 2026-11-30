@@ -106,7 +106,7 @@ create table if not exists public.stories (
   expires_at timestamptz not null default (now() + interval '24 hours'),
   check (expires_at > created_at and expires_at <= created_at + interval '24 hours 1 minute')
 );
-create index if not exists stories_active_idx on public.stories (expires_at desc) where expires_at > now();
+create index if not exists stories_expires_at_idx on public.stories (expires_at desc);
 
 create table if not exists public.likes (
   post_id uuid not null references public.posts(id) on delete cascade,
@@ -414,6 +414,6 @@ create policy "story_media_delete_own_folder" on storage.objects for delete to a
 using (bucket_id = 'story-media' and (storage.foldername(name))[1] = auth.uid()::text);
 drop policy if exists "story_media_read_authenticated" on storage.objects;
 create policy "story_media_read_authenticated" on storage.objects for select to authenticated
-using (bucket_id = 'story-media');
+using (bucket_id = 'story-media' and exists (select 1 from public.stories s where s.media_url = name and s.expires_at > now()));
 
 commit;
