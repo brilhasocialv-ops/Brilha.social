@@ -156,13 +156,13 @@ body.auth-mode{background:#faf7f2}
 @media(prefers-reduced-motion:reduce){.profile-brand-stage,.profile-brand-stage:before,.profile-brand-stage .brand-word,.profile-brand-stage .brand-spark{animation:none}}
 
 /* Marca principal do topo: logo script Brilha */
-.topbar .brand-header{display:flex;align-items:center;justify-content:flex-start;width:clamp(190px,48vw,250px);min-height:76px;margin:0;padding:2px 0;position:relative;isolation:isolate}
+.topbar .brand-header{display:flex;align-items:center;justify-content:flex-start;width:clamp(190px,48vw,250px);min-height:76px;margin:0 0 0 -14px;padding:2px 0;position:relative;isolation:isolate}
 .topbar .brand-header img{display:block;width:100%;height:auto;max-height:76px;object-fit:contain;object-position:left center;transform-origin:left center;animation:headerLogoFloat 3.2s ease-in-out infinite,headerLogoGlow 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 3px #8b55d955) drop-shadow(0 0 8px #e88bc855)}
 .topbar .brand-header:after{content:"✧";position:absolute;left:clamp(150px,39vw,202px);top:5px;color:#ffc84c;font-size:20px;text-shadow:0 0 8px #ffda73;pointer-events:none;animation:headerLogoSpark 1.8s ease-in-out infinite}
 @keyframes headerLogoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.025)}}
 @keyframes headerLogoGlow{0%,100%{filter:drop-shadow(0 4px 3px #8b55d955) drop-shadow(0 0 5px #e88bc833)}50%{filter:drop-shadow(0 5px 5px #8b55d977) drop-shadow(0 0 13px #f08acb99)}}
 @keyframes headerLogoSpark{0%,100%{opacity:.45;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
-@media(max-width:560px){.topbar{min-height:82px;margin:0 0 14px}.topbar .brand-header{width:clamp(205px,57vw,245px);min-height:78px}.topbar .brand-header img{max-height:78px}.topbar .brand-header:after{left:clamp(165px,46vw,202px);top:4px}}
+@media(max-width:560px){.topbar{min-height:82px;margin:0 0 14px}.topbar .brand-header{width:clamp(205px,57vw,245px);min-height:78px;margin-left:-18px}.topbar .brand-header img{max-height:78px}.topbar .brand-header:after{left:clamp(165px,46vw,202px);top:4px}}
 @media(prefers-reduced-motion:reduce){.topbar .brand-header img,.topbar .brand-header:after{animation:none}}
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
