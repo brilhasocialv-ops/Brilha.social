@@ -294,7 +294,8 @@ async function syncSignedInUser(user){
  state.users=state.users||[];const current={...local,...profile,uid:user.uid,email};const idx=state.users.findIndex(x=>x.email===email);if(idx>=0)state.users[idx]=current;else state.users.push(current);state.current=email;save();
  if(usersUnsub)usersUnsub();usersUnsub=db.collection('users').onSnapshot(q=>{const cloud=q.docs.map(d=>({...d.data(),uid:d.id,email:String(d.data().email||'').toLowerCase()})).filter(x=>x.email);const own=state.users.find(x=>x.email===email)||current;state.users=[...cloud.filter(x=>x.email!==email),{...own,...(cloud.find(x=>x.email===email)||{})}];state.current=email;save();if(page==='explore'||page==='profile'||page==='publicProfile'||page==='messages')render()},err=>{console.error('users snapshot',err);toast(authErrorText(err))});
  if(followsUnsub)followsUnsub();followsUnsub=db.collection('follows').onSnapshot(q=>{state.follows=q.docs.map(d=>{const x=d.data();return String(x.followerEmail||'')+'>'+String(x.followingEmail||'')}).filter(x=>x!=='>');save();if(page==='profile'||page==='publicProfile')render()},err=>{console.error('follows snapshot',err);toast(authErrorText(err))});
- page='feed';render();
+ if(!document.querySelector('.app'))page='feed';
+ render();
 }
 function logout(){if(usersUnsub)usersUnsub();if(followsUnsub)followsUnsub();fbAuth.signOut();state.current=null;state.users=[];state.follows=[];page='feed';auth()}
 fbAuth.onAuthStateChanged(async user=>{if(!user){state.current=null;state.users=[];state.follows=[];auth();return}try{await syncSignedInUser(user)}catch(err){console.error(err);toast(authErrorText(err))}});
