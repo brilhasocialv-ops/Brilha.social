@@ -131,8 +131,24 @@
     return data;
   }
   async function deletePost(userId, postId) {
+    const { data, error: readError } = await client.from('posts').select('image_url').eq('id', postId).eq('user_id', userId).single();
+    if (readError) throw readError;
     const { error } = await client.from('posts').delete().eq('id', postId).eq('user_id', userId);
     if (error) throw error;
+    const marker = '/brilha-media/';
+    const index = data.image_url.indexOf(marker);
+    if (index >= 0) await client.storage.from('brilha-media').remove([decodeURIComponent(data.image_url.slice(index + marker.length))]);
+  }
+  async function deleteStory(userId, storyId) {
+    const { data, error: readError } = await client.from('stories').select('image_url,video_url').eq('id', storyId).eq('user_id', userId).single();
+    if (readError) throw readError;
+    const { error } = await client.from('stories').delete().eq('id', storyId).eq('user_id', userId);
+    if (error) throw error;
+    for (const url of [data.image_url, data.video_url].filter(Boolean)) {
+      const marker = '/brilha-media/';
+      const index = url.indexOf(marker);
+      if (index >= 0) await client.storage.from('brilha-media').remove([decodeURIComponent(url.slice(index + marker.length))]);
+    }
   }
   async function saveProfile(userId, changes) {
     const payload = {
@@ -149,7 +165,7 @@
   }
   window.BrilhaBackend = {
     ready: true, client, mapProfile, loadCommunity, getProfile, saveProfile, uploadAvatar,
-    createPost, createStory, toggleLike, addComment, deletePost,
+    createPost, createStory, toggleLike, addComment, deletePost, deleteStory,
     signIn: (email, password) => client.auth.signInWithPassword({ email, password }),
     signUp: (email, password, name, username) => client.auth.signUp({
       email, password, options: { data: { display_name: name, username } }
