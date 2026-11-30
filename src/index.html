@@ -52,7 +52,7 @@ const app=initializeApp(firebaseConfig),authClient=getAuth(app);authClient.langu
 const persistenceReady=setPersistence(authClient,browserLocalPersistence);
 window.brilhaAuth={
  login:async(email,password)=>{await persistenceReady;await signInWithEmailAndPassword(authClient,email,password)},
- signup:async(name,email,password)=>{await persistenceReady;const cred=await createUserWithEmailAndPassword(authClient,email,password);await updateProfile(cred.user,{displayName:name});await sendEmailVerification(cred.user);},
+ signup:async(name,email,password)=>{await persistenceReady;const cred=await createUserWithEmailAndPassword(authClient,email,password);await updateProfile(cred.user,{displayName:name});},
  reset:async email=>{await persistenceReady;await sendPasswordResetEmail(authClient,email)},
  logout:async()=>{await signOut(authClient)}
 };
