@@ -1,187 +1,93 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import type { Profile } from './lib/supabase';
 
 type Mode = 'login' | 'signup' | 'recovery';
+type Tab = 'home' | 'explore' | 'create' | 'stories' | 'messages' | 'profile' | 'notifications';
+type Post = { id:string; author_id:string; image_url:string; caption:string; created_at:string; author?:Profile; likes?:{user_id:string}[]; comments?:{id:string}[] };
+type Story = { id:string; author_id:string; media_url:string; media_type:'image'|'video'; created_at:string; author?:Profile };
+const initials = (name?:string) => (name || 'B').trim().slice(0,1).toUpperCase();
+const ago = (date:string) => { const n=Math.max(1,Math.floor((Date.now()-new Date(date).getTime())/60000)); return n<60 ? n+' min' : n<1440 ? Math.floor(n/60)+' h' : Math.floor(n/1440)+' d'; };
 
 export default function App() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [mode, setMode] = useState<Mode>('login');
-  const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState('');
-  const [error, setError] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [session,setSession]=useState<Session|null>(null), [profile,setProfile]=useState<Profile|null>(null);
+  const [mode,setMode]=useState<Mode>('login'), [tab,setTab]=useState<Tab>('home'), [loading,setLoading]=useState(true), [busy,setBusy]=useState(false);
+  const [notice,setNotice]=useState(''), [error,setError]=useState(''), [showPassword,setShowPassword]=useState(false);
+  const [posts,setPosts]=useState<Post[]>([]), [stories,setStories]=useState<Story[]>([]), [people,setPeople]=useState<Profile[]>([]);
+  const [notifications,setNotifications]=useState<any[]>([]), [query,setQuery]=useState(''), [caption,setCaption]=useState('');
+  const [selectedFile,setSelectedFile]=useState<File|null>(null), [preview,setPreview]=useState(''), [commentsPost,setCommentsPost]=useState<Post|null>(null);
+  const [comments,setComments]=useState<any[]>([]), [commentText,setCommentText]=useState(''), [storyIndex,setStoryIndex]=useState(0);
+  const [chatWith,setChatWith]=useState<Profile|null>(null), [messages,setMessages]=useState<any[]>([]), [messageText,setMessageText]=useState('');
+  const [editing,setEditing]=useState(false), [bio,setBio]=useState('');
 
-  useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
-    let alive = true;
-    supabase.auth.getSession().then(({ data, error: sessionError }) => {
-      if (!alive) return;
-      if (sessionError) setError(sessionError.message);
-      setSession(data.session);
-      setLoading(false);
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      if (!nextSession) setProfile(null);
-    });
-    return () => {
-      alive = false;
-      listener.subscription.unsubscribe();
-    };
-  }, []);
+  useEffect(()=>{ if(!supabase){setLoading(false);return;} let alive=true;
+    supabase.auth.getSession().then(({data,error:e})=>{if(!alive)return;if(e)setError(e.message);setSession(data.session);setLoading(false);});
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>{setSession(s);if(!s){setProfile(null);setPosts([]);}});
+    return ()=>{alive=false;subscription.unsubscribe();};
+  },[]);
+  const loadProfile=useCallback(async()=>{if(!supabase||!session?.user)return;
+    const {data,error:e}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();
+    if(e)setError(e.message);else {setProfile(data as Profile);setBio(data.bio||'');}
+  },[session?.user.id]);
+  const loadFeed=useCallback(async()=>{if(!supabase||!session)return;
+    const {data,error:e}=await supabase.from('posts').select('id,author_id,image_url,caption,created_at').order('created_at',{ascending:false}).limit(40);
+    if(e){setError(e.message);return;} const rows=(data||[]) as Post[];
+    const ids=[...new Set(rows.map(p=>p.author_id))];
+    const [{data:authors},{data:likes},{data:coms}]=await Promise.all([
+      supabase.from('profiles').select('*').in('id',ids.length?ids:[session.user.id]),
+      supabase.from('likes').select('post_id,user_id').in('post_id',rows.map(p=>p.id).length?rows.map(p=>p.id):['00000000-0000-0000-0000-000000000000']),
+      supabase.from('comments').select('id,post_id').in('post_id',rows.map(p=>p.id).length?rows.map(p=>p.id):['00000000-0000-0000-0000-000000000000'])
+    ]);
+    setPosts(rows.map(p=>({...p,author:(authors||[]).find(a=>a.id===p.author_id),likes:(likes||[]).filter(l=>l.post_id===p.id),comments:(coms||[]).filter(c=>c.post_id===p.id)})));
+  },[session?.user.id]);
+  const loadStories=useCallback(async()=>{if(!supabase)return;const {data}=await supabase.from('stories').select('*').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});
+    const rows=(data||[]) as Story[];const ids=[...new Set(rows.map(s=>s.author_id))];const {data:authors}=await supabase.from('profiles').select('*').in('id',ids.length?ids:[session!.user.id]);setStories(rows.map(s=>({...s,author:(authors||[]).find(a=>a.id===s.author_id)})));
+  },[session?.user.id]);
+  const loadPeople=useCallback(async()=>{if(!supabase||!session)return;let req=supabase.from('profiles').select('*').neq('id',session.user.id).limit(30);if(query.trim())req=req.ilike('username','%'+query.trim().replace(/^@/,'')+'%');const {data}=await req.order('created_at',{ascending:false});setPeople((data||[]) as Profile[]);},[session?.user.id,query]);
+  const loadNotifications=useCallback(async()=>{if(!supabase||!session)return;const {data}=await supabase.from('notifications').select('*').order('created_at',{ascending:false}).limit(40);const rows=data||[];const ids=[...new Set(rows.map(n=>n.actor_id).filter(Boolean))];const {data:actors}=await supabase.from('profiles').select('*').in('id',ids.length?ids:[session.user.id]);setNotifications(rows.map(n=>({...n,actor:(actors||[]).find(a=>a.id===n.actor_id)})));},[session?.user.id]);
+  useEffect(()=>{if(!session)return;void loadProfile();void loadFeed();void loadStories();void loadNotifications();},[session?.user.id,loadProfile,loadFeed,loadStories,loadNotifications]);
+  useEffect(()=>{if(tab==='explore')void loadPeople();},[tab,loadPeople]);
+  useEffect(()=>{if(!supabase||!session)return;const channel=supabase.channel('brilha-live').on('postgres_changes',{event:'*',schema:'public',table:'posts'},()=>void loadFeed()).on('postgres_changes',{event:'*',schema:'public',table:'stories'},()=>void loadStories()).subscribe();return()=>{void supabase!.removeChannel(channel);};},[session?.user.id,loadFeed,loadStories]);
 
-  useEffect(() => {
-    if (!supabase || !session?.user) {
-      setProfile(null);
-      return;
-    }
-    let alive = true;
-    const loadProfile = async () => {
-      const { data, error: profileError } = await supabase!
-        .from('profiles')
-        .select('id,name,username,avatar_url,bio,role,created_at,updated_at')
-        .eq('id', session.user.id)
-        .single();
-      if (!alive) return;
-      if (profileError) setError(profileError.message);
-      else setProfile(data as Profile);
-    };
-    void loadProfile();
-    return () => { alive = false; };
-  }, [session?.user.id]);
-
-  const submitAuth = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!supabase) return;
-    setBusy(true); setError(''); setNotice('');
-    const form = new FormData(event.currentTarget);
-    const email = String(form.get('email') || '').trim().toLowerCase();
-    const password = String(form.get('password') || '');
-    try {
-      if (mode === 'login') {
-        const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
-        if (authError) throw authError;
-      } else if (mode === 'signup') {
-        const name = String(form.get('name') || '').trim();
-        const username = String(form.get('username') || '').trim().toLowerCase();
-        const confirmation = String(form.get('confirmation') || '');
-        if (!name || !username || !email || !password || !confirmation) {
-          throw new Error('Preencha todos os campos obrigatórios.');
-        }
-        if (password.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
-        if (password !== confirmation) throw new Error('As senhas não coincidem.');
-        const { data: available, error: usernameError } = await supabase.rpc('is_username_available', { candidate: username });
-        if (usernameError) throw usernameError;
-        if (!available) throw new Error('Esse nome de usuário já está em uso ou é inválido.');
-        const { error: authError } = await supabase.auth.signUp({
-          email, password,
-          options: { data: { name, username } },
-        });
-        if (authError) throw authError;
-        setNotice('Cadastro recebido! Confira seu e-mail para confirmar a conta, se a confirmação estiver habilitada.');
-        setMode('login');
-      } else {
-        const { error: recoveryError } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin,
-        });
-        if (recoveryError) throw recoveryError;
-        setNotice('Se esse e-mail estiver cadastrado, você receberá as instruções de recuperação.');
-      }
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível concluir a solicitação.');
-    } finally {
-      setBusy(false);
-    }
+  const submitAuth=async(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();if(!supabase)return;setBusy(true);setError('');setNotice('');const f=new FormData(e.currentTarget);const email=String(f.get('email')||'').trim().toLowerCase(),password=String(f.get('password')||'');
+    try{if(mode==='login'){const {error:e}=await supabase.auth.signInWithPassword({email,password});if(e)throw e;}
+    else if(mode==='signup'){const name=String(f.get('name')||'').trim(),username=String(f.get('username')||'').trim().toLowerCase(),confirm=String(f.get('confirmation')||'');if(!name||!username||password.length<8||password!==confirm)throw new Error('Confira os campos e use uma senha com pelo menos 8 caracteres.');const {data:ok,error:e}=await supabase.rpc('is_username_available',{candidate:username});if(e)throw e;if(!ok)throw new Error('Nome de usuário indisponível.');const {error:se}=await supabase.auth.signUp({email,password,options:{data:{name,username}}});if(se)throw se;setNotice('Cadastro recebido! Confira seu e-mail para confirmar a conta.');setMode('login');}
+    else {const {error:e}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(e)throw e;setNotice('Se o e-mail estiver cadastrado, você receberá as instruções.');}}
+    catch(c){setError(c instanceof Error?c.message:'Não foi possível concluir.');}finally{setBusy(false);}
   };
+  const upload=async(file:File,bucket:'avatars'|'post-media'|'story-media')=>{if(!supabase||!session)return '';if(!file.type.startsWith('image/'))throw new Error('Selecione uma imagem.');const limit=bucket==='story-media'?50:bucket==='post-media'?10:5;if(file.size>limit*1024*1024)throw new Error('Arquivo acima do limite de '+limit+' MB.');const ext=file.name.split('.').pop()?.toLowerCase()||'jpg';const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;const {error:e}=await supabase.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});if(e)throw e;if(bucket==='story-media')return path;return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;};
+  const publish=async(e:FormEvent)=>{e.preventDefault();if(!supabase||!session||!selectedFile)return;setBusy(true);setError('');try{const url=await upload(selectedFile,'post-media');const {error:e}=await supabase.from('posts').insert({author_id:session.user.id,image_url:url,caption:caption.trim()});if(e)throw e;setSelectedFile(null);setPreview('');setCaption('');setNotice('Brilhou! Sua publicação está no ar.');setTab('home');await loadFeed();setTimeout(()=>setNotice(''),3000);}catch(c){setError(c instanceof Error?c.message:'Falha ao publicar.');}finally{setBusy(false);}};
+  const publishStory=async()=>{if(!supabase||!session||!selectedFile)return;setBusy(true);setError('');try{const path=await upload(selectedFile,'story-media');const {error:e}=await supabase.from('stories').insert({author_id:session.user.id,media_url:path,media_type:'image'});if(e)throw e;setSelectedFile(null);setPreview('');setNotice('Postado! Seu story ficará disponível por 24 horas.');setTab('stories');await loadStories();setTimeout(()=>setNotice(''),2000);}catch(c){setError(c instanceof Error?c.message:'Falha ao publicar story.');}finally{setBusy(false);}};
+  const toggleLike=async(p:Post)=>{if(!supabase||!session)return;const liked=p.likes?.some(l=>l.user_id===session.user.id);setPosts(old=>old.map(x=>x.id===p.id?{...x,likes:liked?x.likes?.filter(l=>l.user_id!==session.user.id):[...(x.likes||[]),{user_id:session.user.id}]}:x));const result=liked?await supabase.from('likes').delete().eq('post_id',p.id).eq('user_id',session.user.id):await supabase.from('likes').insert({post_id:p.id,user_id:session.user.id});if(result.error){setError(result.error.message);void loadFeed();}};
+  const openComments=async(p:Post)=>{if(!supabase)return;setCommentsPost(p);const {data}=await supabase.from('comments').select('*').eq('post_id',p.id).order('created_at');const rows=data||[];const ids=[...new Set(rows.map(c=>c.author_id))];const {data:authors}=await supabase.from('profiles').select('*').in('id',ids.length?ids:[p.author_id]);setComments(rows.map(c=>({...c,author:(authors||[]).find(a=>a.id===c.author_id)})));};
+  const sendComment=async(e:FormEvent)=>{e.preventDefault();if(!supabase||!session||!commentsPost||!commentText.trim())return;const {error:e}=await supabase.from('comments').insert({post_id:commentsPost.id,author_id:session.user.id,content:commentText.trim()});if(e)setError(e.message);else{setCommentText('');await openComments(commentsPost);void loadFeed();}};
+  const follow=async(id:string)=>{if(!supabase||!session)return;const {data}=await supabase.from('follows').select('follower_id').eq('follower_id',session.user.id).eq('following_id',id).maybeSingle();const res=data?await supabase.from('follows').delete().eq('follower_id',session.user.id).eq('following_id',id):await supabase.from('follows').insert({follower_id:session.user.id,following_id:id});if(res.error)setError(res.error.message);else void loadPeople();};
+  const openChat=async(person:Profile)=>{if(!supabase||!session)return;setChatWith(person);setTab('messages');const {data}=await supabase.from('messages').select('*').or('and(sender_id.eq.'+session.user.id+',receiver_id.eq.'+person.id+'),and(sender_id.eq.'+person.id+',receiver_id.eq.'+session.user.id+')').order('created_at');setMessages(data||[]);await supabase.from('messages').update({read_at:new Date().toISOString()}).eq('sender_id',person.id).eq('receiver_id',session.user.id).is('read_at',null);};
+  const sendMessage=async(e:FormEvent)=>{e.preventDefault();if(!supabase||!session||!chatWith||!messageText.trim())return;const {data,error:e}=await supabase.from('messages').insert({sender_id:session.user.id,receiver_id:chatWith.id,content:messageText.trim()}).select().single();if(e)setError(e.message);else{setMessages(old=>[...old,data]);setMessageText('');}};
+  const saveProfile=async()=>{if(!supabase||!session)return;const {data,error:e}=await supabase.from('profiles').update({bio:bio.trim()}).eq('id',session.user.id).select('*').single();if(e)setError(e.message);else{setProfile(data as Profile);setEditing(false);setNotice('Perfil atualizado.');}};
+  const removePost=async(p:Post)=>{if(!supabase||!session||p.author_id!==session.user.id)return;if(!confirm('Excluir esta publicação?'))return;const {error:e}=await supabase.from('posts').delete().eq('id',p.id);if(e)setError(e.message);else void loadFeed();};
+  const avatar=(p?:Profile,size='')=><span className={'avatar '+size}>{p?.avatar_url?<img src={p.avatar_url} alt=""/>:initials(p?.name)}</span>;
+  const myPosts=useMemo(()=>posts.filter(p=>p.author_id===session?.user.id),[posts,session?.user.id]);
+  const storyUrl=(s:Story)=>s.media_url.startsWith('http')?s.media_url:supabase?.storage.from('story-media').getPublicUrl(s.media_url).data.publicUrl||'';
 
-  const uploadAvatar = async (file?: File) => {
-    if (!supabase || !session?.user || !profile || !file) return;
-    setBusy(true); setError(''); setNotice('');
-    try {
-      if (!file.type.startsWith('image/')) throw new Error('Selecione um arquivo de imagem.');
-      if (file.size > 5 * 1024 * 1024) throw new Error('A imagem deve ter no máximo 5 MB.');
-      const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
-      const path = `${session.user.id}/avatar-${crypto.randomUUID()}.${extension}`;
-      const { error: uploadError } = await supabase.storage.from('avatars').upload(path, file, {
-        cacheControl: '3600', upsert: false, contentType: file.type,
-      });
-      if (uploadError) throw uploadError;
-      const { data: publicUrl } = supabase.storage.from('avatars').getPublicUrl(path);
-      const { data, error: updateError } = await supabase
-        .from('profiles')
-        .update({ avatar_url: publicUrl.publicUrl })
-        .eq('id', session.user.id)
-        .select('id,name,username,avatar_url,bio,role,created_at,updated_at')
-        .single();
-      if (updateError) throw updateError;
-      setProfile(data as Profile);
-      setNotice('Foto de perfil atualizada e sincronizada.');
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível enviar a foto.');
-    } finally {
-      setBusy(false);
-    }
-  };
+  if(!isSupabaseConfigured)return <main className="setup-screen"><div className="brand">brilha<span>✦</span></div><section className="auth-card"><h1>Seu espaço está quase pronto</h1><p>Configure <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code> no ambiente da aplicação e aplique as migrações SQL do projeto. O Brilha não exibe usuários nem publicações fictícias.</p><p className="muted">Nunca coloque a chave service_role no navegador.</p></section></main>;
+  if(loading)return <main className="setup-screen"><div className="brand">brilha<span>✦</span></div><div className="loader">Preparando seu espaço...</div></main>;
+  if(!session)return <main className="auth-screen"><div className="brand">brilha<span>✦</span></div><p className="tagline">conecte-se · compartilhe · brilhe</p><section className="auth-card"><h1>{mode==='login'?'Que bom ter você de volta!':mode==='signup'?'Crie sua conta':'Recuperar senha'}</h1><p className="muted">Um espaço para ser você, do seu jeito.</p><form onSubmit={submitAuth}>{mode==='signup'&&<><label>Nome<input name="name" required maxLength={60} placeholder="Seu nome"/></label><label>Usuário<input name="username" required minLength={3} maxLength={30} pattern="[a-zA-Z0-9_.]+" placeholder="@seuusuario"/></label></>}<label>E-mail<input name="email" type="email" required placeholder="voce@email.com"/></label>{mode!=='recovery'&&<label>Senha<div className="password-field"><input name="password" type={showPassword?'text':'password'} required minLength={mode==='signup'?8:1} placeholder="Sua senha"/><button type="button" className="text-button" onClick={()=>setShowPassword(v=>!v)}>{showPassword?'Ocultar':'Mostrar'}</button></div></label>}{mode==='signup'&&<label>Confirmar senha<input name="confirmation" type="password" required minLength={8}/></label>}{error&&<p className="error">{error}</p>}{notice&&<p className="notice">{notice}</p>}<button className="primary" disabled={busy}>{busy?'Aguarde...':mode==='login'?'Entrar':mode==='signup'?'Criar conta':'Enviar instruções'}</button></form><div className="auth-links">{mode==='login'?<><button onClick={()=>setMode('recovery')}>Esqueci minha senha</button><button onClick={()=>setMode('signup')}>Criar minha conta</button></>:<button onClick={()=>setMode('login')}>Voltar para entrar</button>}</div></section><p className="footnote">Um espaço de acolhimento, diversidade e conexão.</p></main>;
 
-  const signOut = async () => {
-    if (!supabase) return;
-    await supabase.auth.signOut();
-    setSession(null); setProfile(null);
-  };
-
-  if (!isSupabaseConfigured) {
-    return <main className="setup-screen"><div className="brand">Brilha<span>✦</span></div><section className="auth-card"><h1>Conecte o Brilha ao Supabase</h1><p>Esta versão não usa contas ou publicações fictícias. Para ativar login e perfis, configure <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code> no ambiente de prévia.</p><p className="muted">A chave anon/public é apropriada para o frontend com RLS habilitada. Nunca coloque a chave service_role no navegador.</p></section></main>;
-  }
-
-  if (loading) return <main className="setup-screen"><div className="brand">Brilha<span>✦</span></div><div className="loader">Preparando seu espaço...</div></main>;
-
-  if (!session) {
-    return <main className="auth-screen">
-      <div className="brand">Brilha<span>✦</span></div>
-      <p className="tagline">Conecte-se • compartilhe • brilhe</p>
-      <section className="auth-card">
-        <h1>{mode === 'login' ? 'Que bom ter você de volta!' : mode === 'signup' ? 'Crie sua conta' : 'Recuperar senha'}</h1>
-        <p className="muted">{mode === 'login' ? 'Entre para continuar sua jornada.' : mode === 'signup' ? 'Seu espaço para ser você.' : 'Enviaremos instruções para seu e-mail.'}</p>
-        <form onSubmit={submitAuth}>
-          {mode === 'signup' && <>
-            <label>Nome<input name="name" autoComplete="name" maxLength={60} required placeholder="Como quer ser chamado(a)?" /></label>
-            <label>Nome de usuário<input name="username" autoComplete="username" minLength={3} maxLength={30} pattern="[a-zA-Z0-9_.]+" required placeholder="seuusuario" /></label>
-          </>}
-          <label>E-mail<input name="email" type="email" autoComplete="email" required placeholder="voce@email.com" /></label>
-          {mode !== 'recovery' && <label>Senha<div className="password-field"><input name="password" type={showPassword ? 'text' : 'password'} minLength={mode === 'signup' ? 8 : 1} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required placeholder="Sua senha" /><button type="button" className="text-button" onClick={() => setShowPassword(v => !v)}>{showPassword ? 'Ocultar' : 'Mostrar'}</button></div></label>}
-          {mode === 'signup' && <label>Confirmar senha<input name="confirmation" type="password" minLength={8} autoComplete="new-password" required placeholder="Digite a senha novamente" /></label>}
-          {error && <p className="error" role="alert">{error}</p>}
-          {notice && <p className="notice" role="status">{notice}</p>}
-          <button className="primary" disabled={busy}>{busy ? 'Aguarde...' : mode === 'login' ? 'Entrar' : mode === 'signup' ? 'Criar conta' : 'Enviar instruções'}</button>
-        </form>
-        <div className="auth-links">
-          {mode === 'login' && <><button onClick={() => {setMode('recovery');setError('');setNotice('');}}>Esqueci minha senha</button><button onClick={() => {setMode('signup');setError('');setNotice('');}}>Criar minha conta</button></>}
-          {mode !== 'login' && <button onClick={() => {setMode('login');setError('');setNotice('');}}>Voltar para entrar</button>}
-        </div>
-      </section>
-      <p className="footnote">Um espaço de acolhimento, diversidade e conexão.</p>
-    </main>;
-  }
-
-  return <main className="home-screen">
-    <header className="home-header"><div className="brand">Brilha<span>✦</span></div><button className="logout" onClick={signOut}>Sair</button></header>
-    <section className="profile-card">
-      <div className="avatar-wrap">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Sua foto de perfil" /> : <div className="avatar-fallback">{profile?.name?.slice(0,1).toUpperCase() || 'B'}</div>}</div>
-      <h1>{profile?.name || 'Seu perfil'}</h1>
-      <p className="username">@{profile?.username || 'usuario'}</p>
-      <p className="muted">Seu perfil está conectado ao Supabase.</p>
-      <label className="upload-button">Atualizar foto de perfil<input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e => void uploadAvatar(e.target.files?.[0])} /></label>
-      {busy && <p className="muted">Sincronizando...</p>}
-      {error && <p className="error" role="alert">{error}</p>}
-      {notice && <p className="notice" role="status">{notice}</p>}
-    </section>
-  </main>;
+  return <div className="app-shell"><header className="topbar"><button className="wordmark" onClick={()=>setTab('home')}>brilha<span>✦</span></button><div className="top-search"><span>⌕</span><input placeholder="Buscar pessoas" value={query} onChange={e=>setQuery(e.target.value)} onFocus={()=>setTab('explore')}/></div><div className="top-actions"><button onClick={()=>{setTab('notifications');void loadNotifications();}} aria-label="Notificações">♡<i>{notifications.filter(n=>!n.is_read).length||''}</i></button><button onClick={()=>setTab('messages')} aria-label="Mensagens">▤</button></div></header>
+    <div className="layout"><aside className="sidebar"><div className="side-user">{avatar(profile,'large')}<div><b>{profile?.name}</b><small>@{profile?.username}</small></div></div>{([['home','⌂','Início'],['explore','⌕','Explorar'],['create','＋','Criar publicação'],['stories','◉','Stories'],['messages','▤','Mensagens'],['notifications','♡','Notificações'],['profile','◎','Meu perfil']] as [Tab,string,string][]).map(([id,ic,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>{ic}</span>{label}</button>)}<button className="side-logout" onClick={()=>void supabase?.auth.signOut()}>↪ Sair</button></aside>
+    <main className="content">{error&&<div className="inline-error">{error}<button onClick={()=>setError('')}>×</button></div>}{notice&&<div className="toast">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
+    {tab==='home'&&<><div className="section-heading"><div><h1>Seu feed</h1><p>Um pouco de brilho no seu dia.</p></div><button className="soft-button" onClick={()=>{setTab('create');setSelectedFile(null);}}>＋ Publicar</button></div><section className="stories-strip"><button className="story-bubble add-story" onClick={()=>setTab('stories')}><span>＋</span><small>Seu story</small></button>{stories.slice(0,12).map((s,i)=><button className="story-bubble" key={s.id} onClick={()=>{setStoryIndex(i);setTab('stories');}}>{avatar(s.author,'story-avatar')}<small>{s.author?.username||'usuário'}</small></button>)}</section>{posts.length===0?<div className="empty"><div>✧</div><h2>Seu feed começa aqui</h2><p>Quando alguém publicar uma foto, ela aparecerá aqui.</p><button className="primary" onClick={()=>setTab('explore')}>Encontrar pessoas</button></div>:<div className="feed">{posts.map(p=><article className="post-card" key={p.id}><header className="post-head">{avatar(p.author)}<div className="post-author"><b>{p.author?.name||'Pessoa do Brilha'}</b><small>@{p.author?.username} · {ago(p.created_at)}</small></div>{p.author_id===session.user.id&&<button className="more" onClick={()=>void removePost(p)}>•••</button>}</header><img className="post-image" src={p.image_url} alt={p.caption||'Publicação'}/><div className="post-actions"><button className={p.likes?.some(l=>l.user_id===session.user.id)?'liked':''} onClick={()=>void toggleLike(p)}>♡</button><button onClick={()=>void openComments(p)}>▢</button><button onClick={()=>navigator.clipboard?.writeText(location.origin+'/post/'+p.id)}>↗</button><span>{p.likes?.length||0} curtidas</span></div>{p.caption&&<p className="caption"><b>@{p.author?.username}</b> {p.caption}</p>}<button className="comment-link" onClick={()=>void openComments(p)}>Ver comentários ({p.comments?.length||0})</button></div>)}</div>}</>}
+    {tab==='explore'&&<><div className="section-heading"><div><h1>Explorar</h1><p>Descubra novas pessoas e histórias.</p></div></div><div className="search-box">⌕ <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar por nome de usuário"/></div><div className="people-list">{people.map(p=><div className="person-row" key={p.id}>{avatar(p)}<div className="post-author"><b>{p.name}</b><small>@{p.username}</small></div><button className="soft-button" onClick={()=>void follow(p.id)}>Seguir</button></div>)}</div>{people.length===0&&<div className="empty"><h2>Ninguém encontrado</h2><p>Tente outro nome de usuário.</p></div>}</>}
+    {tab==='create'&&<section className="create-card"><h1>Compartilhe seu brilho</h1><p>Publique uma foto no seu feed ou nos stories.</p><div className="create-tabs"><button className="active">Publicação</button><button onClick={()=>setTab('stories')}>Story · 24h</button></div><label className="upload-zone">{preview?<img src={preview} alt="Prévia da publicação"/>:<><span>＋</span><b>Escolha uma foto</b><small>JPG, PNG ou WEBP · até 10 MB</small></>}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f){setSelectedFile(f);setPreview(URL.createObjectURL(f));}}}/></label><textarea value={caption} onChange={e=>setCaption(e.target.value)} maxLength={2200} placeholder="Escreva uma legenda..."/><div className="form-footer"><small>{caption.length}/2200</small><button className="primary" disabled={!selectedFile||busy} onClick={e=>{e.preventDefault();void publish(new Event('submit') as unknown as FormEvent);}}> {busy?'Publicando...':'Publicar foto'}</button></div></section>}
+    {tab==='stories'&&<><div className="section-heading"><div><h1>Stories</h1><p>Momentos que ficam por 24 horas.</p></div><label className="soft-button file-quick">＋ Novo story<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f){setSelectedFile(f);setPreview(URL.createObjectURL(f));}}}/></label></div>{preview&&<div className="story-preview"><img src={preview} alt="Prévia do story"/><div><button className="soft-button" onClick={()=>{setPreview('');setSelectedFile(null);}}>Cancelar</button><button className="primary" disabled={busy||!selectedFile} onClick={()=>void publishStory()}>{busy?'Enviando...':'Publicar story'}</button></div></div>}<div className="story-grid">{stories.map(s=><button key={s.id} className="story-tile" onClick={()=>setStoryIndex(stories.indexOf(s))}><img src={storyUrl(s)} alt="Story"/><span>{s.author?.username}</span></button>)}</div>{stories.length===0&&!preview&&<div className="empty"><h2>Seu próximo momento merece brilhar</h2><p>Adicione um story para compartilhar algo do seu dia.</p></div>}{stories[storyIndex]&&<div className="story-viewer" onClick={()=>setStoryIndex(i=>(i+1)%stories.length)}><button className="close-viewer" onClick={e=>{e.stopPropagation();setStoryIndex(-1);}}>×</button><img src={storyUrl(stories[storyIndex])} alt="Story em tela cheia"/><b>@{stories[storyIndex].author?.username}</b></div>}</>}
+    {tab==='profile'&&<><section className="profile-hero">{avatar(profile,'profile-avatar')}<div className="profile-info"><h1>{profile?.name}</h1><b>@{profile?.username}</b><p>{profile?.bio||'Conte um pouco sobre você.'}</p><div className="profile-stats"><span><b>{myPosts.length}</b> publicações</span></div><button className="soft-button" onClick={()=>setEditing(v=>!v)}>Editar perfil</button></div></section>{editing&&<div className="edit-panel"><label>Bio<textarea value={bio} maxLength={160} onChange={e=>setBio(e.target.value)} placeholder="Escreva algo sobre você"/></label><label className="soft-button file-quick">Atualizar foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange={async e=>{const f=e.target.files?.[0];if(!f||!supabase||!session)return;try{const url=await upload(f,'avatars');const {data,error:e}=await supabase.from('profiles').update({avatar_url:url}).eq('id',session.user.id).select('*').single();if(e)throw e;setProfile(data as Profile);}catch(c){setError(c instanceof Error?c.message:'Falha ao atualizar foto.');}}}/></label><button className="primary" onClick={()=>void saveProfile()}>Salvar alterações</button></div>}<div className="section-heading"><h2>Minhas publicações</h2></div><div className="profile-grid">{myPosts.map(p=><button key={p.id} onClick={()=>void openComments(p)}><img src={p.image_url} alt={p.caption}/></button>)}</div></>}
+    {tab==='notifications'&&<><div className="section-heading"><div><h1>Notificações</h1><p>As novidades sobre suas conexões.</p></div></div><div className="people-list">{notifications.map(n=><div className="person-row" key={n.id}>{avatar(n.actor)}<div className="post-author"><b>{n.actor?.name||'Alguém'} {n.type==='like'?'curtiu sua publicação':n.type==='follow'?'começou a seguir você':n.type==='comment_reply'?'respondeu seu comentário':'comentou sua publicação'}</b><small>{ago(n.created_at)} atrás</small></div>{!n.is_read&&<i className="unread-dot"/>}</div>)}</div>{notifications.length===0&&<div className="empty"><h2>Tudo tranquilo por aqui</h2><p>Suas notificações aparecerão aqui.</p></div>}</>}
+    {tab==='messages'&&<><div className="section-heading"><div><h1>Mensagens</h1><p>Conversas privadas entre pessoas do Brilha.</p></div></div>{chatWith?<div className="chat-panel"><header>{avatar(chatWith)}<b>{chatWith.name}</b><button onClick={()=>setChatWith(null)}>Voltar</button></header><div className="chat-messages">{messages.map(m=><div key={m.id} className={m.sender_id===session.user.id?'mine':'theirs'}>{m.content}<small>{ago(m.created_at)}</small></div>)}</div><form onSubmit={sendMessage} className="chat-compose"><input value={messageText} onChange={e=>setMessageText(e.target.value)} placeholder="Escreva uma mensagem..." maxLength={5000}/><button className="primary">Enviar</button></form></div>:<div className="empty"><h2>Comece uma conversa</h2><p>Encontre alguém no Explorar e toque em Mensagem no perfil.</p><button className="primary" onClick={()=>setTab('explore')}>Explorar pessoas</button></div>}</>}
+    </main></div>
+    {commentsPost&&<div className="modal-backdrop" onClick={()=>setCommentsPost(null)}><section className="comments-modal" onClick={e=>e.stopPropagation()}><header><b>Comentários</b><button onClick={()=>setCommentsPost(null)}>×</button></header><div className="comments-list">{comments.map(c=><div className="comment-row" key={c.id}>{avatar(c.author)}<p><b>@{c.author?.username}</b> {c.content}<small>{ago(c.created_at)} atrás</small></p>{c.author_id===session.user.id&&<button onClick={async()=>{await supabase?.from('comments').delete().eq('id',c.id);if(commentsPost)void openComments(commentsPost);}}>Excluir</button>}</div>)}</div><form onSubmit={sendComment}><input value={commentText} onChange={e=>setCommentText(e.target.value)} placeholder="Adicione um comentário..." maxLength={1000}/><button className="primary">Enviar</button></form></section></div>}
+    <nav className="mobile-nav">{([['home','⌂'],['explore','⌕'],['create','＋'],['stories','◉'],['messages','▤'],['profile','◎']] as [Tab,string][]).map(([id,ic])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{ic}</button>)}</nav>
+  </div>;
 }
