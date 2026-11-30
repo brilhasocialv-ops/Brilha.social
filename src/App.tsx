@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { isSupabaseConfigured, Profile, supabase } from './lib/supabase';
+import { isSupabaseConfigured, supabase } from './lib/supabase';
+import type { Profile } from './lib/supabase';
 
 type Mode = 'login' | 'signup' | 'recovery';
 
