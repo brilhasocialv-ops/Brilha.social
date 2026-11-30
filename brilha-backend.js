@@ -31,7 +31,7 @@
     return mapProfile(data, user.email || '');
   }
   async function loadCommunity(user) {
-    const [rows, own, feed] = await Promise.all([getProfiles(), getProfile(user), loadFeed()]);
+    const [rows, own, feed] = await Promise.all([getProfiles(), getProfile(user), loadFeed(user.id)]);
     const profiles = rows.map(row => mapProfile(row, row.id));
     const index = profiles.findIndex(p => p.id === own.id);
     if (index >= 0) profiles[index] = own; else profiles.unshift(own);
@@ -60,7 +60,7 @@
     if (error) throw error;
     return client.storage.from('brilha-media').getPublicUrl(path).data.publicUrl;
   }
-  async function loadFeed() {
+  async function loadFeed(currentUserId) {
     const [profileRows, postResult, storyResult, likeResult, commentResult] = await Promise.all([
       getProfiles(),
       client.from('posts').select('id,user_id,image_url,caption,created_at').order('created_at', { ascending: false }),
@@ -82,7 +82,7 @@
       const likes = (likeResult.data || []).filter(like => like.post_id === row.id);
       return { id: row.id, email: row.user_id, author: person?.name || 'Brilhou', type: 'photo',
         image: row.image_url, text: row.caption || '', when: new Date(row.created_at).toLocaleString('pt-BR'),
-        count: likes.length, comments: commentsByPost.get(row.id) || [], _liked: likes.some(like => like.user_id === client.auth.getUser?.id) };
+        count: likes.length, comments: commentsByPost.get(row.id) || [] };
     });
     const stories = (storyResult.data || []).map(row => {
       const person = people.get(row.user_id);
@@ -91,7 +91,7 @@
         when: new Date(row.created_at).toLocaleString('pt-BR'), expiresAt: new Date(row.expires_at).getTime(),
         count: 0, comments: [], storyLikes: [] };
     });
-    return { posts, stories, likes: likeResult.data || [] };
+    return { posts, stories, likes: likeResult.data || [], likedPostIds: (likeResult.data || []).filter(like => like.user_id === currentUserId).map(like => like.post_id) };
   }
   async function createPost(userId, imageData, caption) {
     if (!imageData) throw new Error('Selecione uma foto para publicar.');
