@@ -38,6 +38,18 @@
     if (index >= 0) profiles[index] = own; else profiles.unshift(own);
     return { own, profiles };
   }
+  async function uploadAvatar(file, userId) {
+    const extension = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    const path = userId + '/avatar-' + Date.now() + '.' + extension;
+    const { error: uploadError } = await client.storage.from('brilha-avatars')
+      .upload(path, file, { upsert: true, contentType: file.type || 'image/jpeg', cacheControl: '3600' });
+    if (uploadError) throw uploadError;
+    const { data } = client.storage.from('brilha-avatars').getPublicUrl(path);
+    const { error: updateError } = await client.from('profiles')
+      .update({ avatar_url: data.publicUrl, updated_at: new Date().toISOString() }).eq('id', userId);
+    if (updateError) throw updateError;
+    return data.publicUrl;
+  }
   async function saveProfile(userId, changes) {
     const payload = {
       display_name: changes.name,
@@ -52,7 +64,7 @@
     return mapProfile(data);
   }
   window.BrilhaBackend = {
-    ready: true, client, mapProfile, loadCommunity, getProfile, saveProfile,
+    ready: true, client, mapProfile, loadCommunity, getProfile, saveProfile, uploadAvatar,
     signIn: (email, password) => client.auth.signInWithPassword({ email, password }),
     signUp: (email, password, name, username) => client.auth.signUp({
       email, password, options: { data: { display_name: name, username } }
