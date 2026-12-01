@@ -724,6 +724,24 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 .auth-wrap:before,.auth-wrap:after{filter:drop-shadow(0 7px 12px rgba(192,91,222,.2))}
 @media(max-width:520px){.auth-wrap{padding:20px 16px}.auth-wrap:before{height:clamp(135px,19vh,190px)}.auth-wrap:after{height:clamp(150px,20vh,205px)}}
 
+
+/* Movimento orgânico de ondas nas fitas do fundo de autenticação */
+@keyframes brilhaRainbowWaveTop{
+  0%,100%{transform:translate3d(-1.2%,0,0) scaleY(1) skewY(-1deg)}
+  25%{transform:translate3d(.8%,5px,0) scaleY(1.055) skewY(1.2deg)}
+  50%{transform:translate3d(1.4%,10px,0) scaleY(.96) skewY(-.8deg)}
+  75%{transform:translate3d(-.5%,4px,0) scaleY(1.04) skewY(1deg)}
+}
+@keyframes brilhaRainbowWaveBottom{
+  0%,100%{transform:translate3d(1%,0,0) scaleY(1) skewY(1deg)}
+  25%{transform:translate3d(-.8%,-5px,0) scaleY(.96) skewY(-1.2deg)}
+  50%{transform:translate3d(-1.3%,-9px,0) scaleY(1.055) skewY(.8deg)}
+  75%{transform:translate3d(.5%,-4px,0) scaleY(.97) skewY(-1deg)}
+}
+.auth-wrap:before{transform-origin:50% 0%;animation:brilhaRainbowWaveTop 7s ease-in-out infinite;will-change:transform}
+.auth-wrap:after{transform-origin:50% 100%;animation:brilhaRainbowWaveBottom 8.5s ease-in-out infinite;will-change:transform}
+@media(prefers-reduced-motion:reduce){.auth-wrap:before,.auth-wrap:after{animation:none;will-change:auto}}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
