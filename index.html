@@ -378,6 +378,33 @@ body.theme-noturno .theme-cards small{color:var(--muted)}
 body.theme-noturno .story .avatar{background:linear-gradient(#1d1a29,#1d1a29) padding-box,var(--rainbow) border-box}
 body.theme-noturno .toast{background:#292538eF;color:#fff}
 
+
+/* Contraste adaptativo no tema Noturno: superfícies claras sempre recebem texto escuro. */
+body.theme-noturno :is(.profile-head,.profile-section,.profile-edit-panel,.profile-stats,.profile-form,.comments-list,.comment,.story,.suggest,.right-title){color:var(--ink)}
+body.theme-noturno :is(.profile-head,.profile-section,.profile-edit-panel,.profile-stats,.profile-form,.comments-list,.comment,.suggest,.right-title) :is(p,span,b,strong,small,label,h1,h2,h3,a){color:inherit}
+body.theme-noturno [style*="background:#fff"],
+body.theme-noturno [style*="background: #fff"],
+body.theme-noturno [style*="background:#ffffff"],
+body.theme-noturno [style*="background: #ffffff"],
+body.theme-noturno [style*="background:white"],
+body.theme-noturno [style*="background: white"],
+body.theme-noturno [style*="background-color:#fff"],
+body.theme-noturno [style*="background-color: #fff"],
+body.theme-noturno [style*="background-color:#ffffff"],
+body.theme-noturno [style*="background-color: #ffffff"],
+body.theme-noturno [style*="background-color: white"]{color:#171321!important}
+body.theme-noturno [style*="background:#fff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background: #fff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background:#ffffff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background: #ffffff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background:white"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background: white"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background-color:#fff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background-color: #fff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background-color:#ffffff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background-color: #ffffff"] :is(p,span,b,strong,small,label,h1,h2,h3),
+body.theme-noturno [style*="background-color: white"] :is(p,span,b,strong,small,label,h1,h2,h3){color:#171321!important}
+
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
