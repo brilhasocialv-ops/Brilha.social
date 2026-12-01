@@ -703,6 +703,18 @@ body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button
 @keyframes authBrilhaSparkle{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.auth-card>.brand-logo,.auth-card>.brand-logo img,.auth-card>.brand-logo:before,.auth-card>.brand-logo:after{animation:none}}
 
+
+/* Fundo da autenticação: arco-íris com movimento suave e luzes flutuantes */
+.auth-wrap{background:radial-gradient(ellipse at 5% 5%,#fff1d9 0,transparent 34%),radial-gradient(ellipse at 100% 95%,#f1e7ff 0,transparent 38%),linear-gradient(135deg,#fffaf2,#f8f5fa);background-size:100% 100%;isolation:isolate}
+.auth-wrap:before{animation:authRainbowOrbit 13s ease-in-out infinite,authRainbowGlow 5s ease-in-out infinite;transform-origin:center;will-change:transform,filter}
+.auth-wrap:after{animation:authRainbowOrbitReverse 16s ease-in-out infinite,authRainbowGlow 6s ease-in-out infinite reverse;transform-origin:center;will-change:transform,filter}
+.auth-wrap{background-image:radial-gradient(ellipse at 5% 5%,#fff1d9 0,transparent 34%),radial-gradient(ellipse at 100% 95%,#f1e7ff 0,transparent 38%),linear-gradient(135deg,#fffaf2,#f8f5fa),linear-gradient(115deg,#ff9f4330,#ff5e7e25,#feca5728,#1dd1a125,#54a0ff28,#a66bff25);background-size:100% 100%,100% 100%,100% 100%,260% 260%;animation:authRainbowBackdrop 18s ease-in-out infinite}
+@keyframes authRainbowOrbit{0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(22px,-16px,0) rotate(24deg) scale(1.08)}}
+@keyframes authRainbowOrbitReverse{0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(-20px,18px,0) rotate(-28deg) scale(1.1)}}
+@keyframes authRainbowGlow{0%,100%{filter:saturate(1) brightness(1);opacity:.58}50%{filter:saturate(1.35) brightness(1.12);opacity:.95}}
+@keyframes authRainbowBackdrop{0%,100%{background-position:0 0,0 0,0 0,0% 50%}50%{background-position:0 0,0 0,0 0,100% 50%}}
+@media(prefers-reduced-motion:reduce){.auth-wrap,.auth-wrap:before,.auth-wrap:after{animation:none}}
+
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
