@@ -412,6 +412,25 @@ body.theme-sigilosa .subtle,body.theme-sigilosa .post-head small,body.theme-sigi
 body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder{color:#aaa1bb!important}
 
 .spotify-profile-list{display:grid;gap:9px;margin-top:14px}.spotify-profile-item{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:#fff}.spotify-profile-item span{font-weight:750;flex:1}.spotify-profile-item a,.spotify-profile-item button{font-size:12px;font-weight:750;color:#168b50;text-decoration:none;background:transparent;padding:5px}.spotify-profile-item button{color:#bf426c}.profile-spotify-public{margin:20px 0}.spotify-share-card{max-width:100%}.spotify-share-card iframe{height:152px!important}.spotify-share-form{display:flex;gap:9px;align-items:center;margin-top:14px}.spotify-share-form .field{border-radius:15px;min-width:0}.spotify-share-list{display:grid;gap:13px;margin-top:15px}.spotify-share-card{padding:13px;border-radius:19px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}.spotify-share-by{display:grid;gap:2px;margin:0 0 10px}.spotify-share-by small{font-size:11px;color:var(--muted)}.spotify-share-card iframe{display:block;border:0;border-radius:13px;background:#121212}.spotify-share-actions{display:flex;justify-content:space-between;gap:12px;margin-top:9px}.spotify-share-actions a,.spotify-share-actions button{font-size:12px;font-weight:750;color:#168b50;text-decoration:none;background:transparent;padding:5px 0}.spotify-share-actions button{color:#bf426c}@media(max-width:480px){.spotify-share-form{align-items:stretch;flex-direction:column}.spotify-share-form .primary{width:100%}}.explore-shouts,.explore-spotify{margin-top:24px}.explore-shouts h2,.explore-spotify h2{font-size:19px;margin:0 0 5px}.explore-shout-list{display:grid;gap:12px;margin-top:13px}.explore-shout-user{display:flex;align-items:center;gap:10px;background:transparent;text-align:left;color:inherit;padding:0}.explore-shout-user span:last-child{display:grid}.explore-shout-user small{font-size:11px;color:var(--muted)}.explore-shouts .profile-shout-card{margin:0}.spotify-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.spotify-suggestion{display:grid;gap:5px;padding:15px;border-radius:18px;text-decoration:none;color:var(--ink);background:linear-gradient(130deg,#f0ffe9,#e9f8ef 48%,#f6efff);border:1px solid #dcefe2;box-shadow:var(--shadow)}.spotify-suggestion span{font-size:25px;color:#168b50}.spotify-suggestion small{font-size:11px;color:#168b50}.profile-social-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.profile-social-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:99px;background:#f7f0ff;color:#7145a4;text-decoration:none;font-size:12px;font-weight:750;border:1px solid #eadcf7}.profile-social-links a span{font-size:15px}@media(max-width:420px){.spotify-suggestions{grid-template-columns:1fr 1fr}}
+
+/* Explorar: recados flutuantes, finos e luminosos */
+.explore-shouts{margin:18px 0 24px;overflow:hidden}
+.explore-shouts h2{margin:0 0 4px}
+.explore-shout-list{display:flex;gap:11px;overflow-x:auto;overflow-y:visible;padding:12px 5px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.explore-shout-list::-webkit-scrollbar{display:none}
+.explore-shouts .profile-shout-card{flex:0 0 min(78%,235px);min-width:0;margin:0;padding:10px 12px 9px;border-radius:17px;border:1px solid #f4c8f0;background:linear-gradient(125deg,#fff5fb 0%,#f5eaff 48%,#eafaff 100%);box-shadow:0 5px 15px #c77bd52b,0 0 13px #f5b9e955,inset 0 1px #fff;scroll-snap-align:start;animation:shout-float 4.8s ease-in-out infinite}
+.explore-shouts .profile-shout-card:nth-child(2n){animation-delay:-1.6s}
+.explore-shouts .profile-shout-card:nth-child(3n){animation-delay:-3.1s}
+.explore-shouts .profile-shout-glitter{font-size:9px;letter-spacing:4px;line-height:1.1;margin-bottom:5px}
+.explore-shouts .explore-shout-user{gap:7px}
+.explore-shouts .explore-shout-user .avatar{width:27px;height:27px;font-size:10px}
+.explore-shouts .explore-shout-user b{font-size:11px}
+.explore-shouts .explore-shout-user small{font-size:9px}
+.explore-shouts .profile-shout-card p{font-size:clamp(15px,3.8vw,18px);line-height:1.16;margin:8px 2px 7px;text-shadow:0 1px 5px #fff}
+.explore-shouts .profile-shout-sparkles{font-size:9px;letter-spacing:2px;line-height:1}
+@keyframes shout-float{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-5px) rotate(.35deg)}}
+@media(prefers-reduced-motion:reduce){.explore-shouts .profile-shout-card{animation:none}}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
