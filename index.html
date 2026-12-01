@@ -604,6 +604,44 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 @keyframes brilhaPhotoImageIn{to{transform:scale(1);opacity:1}}
 @media(max-width:850px){.post .post-media{max-height:310px;aspect-ratio:4/3;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.image-viewer,.image-viewer img{animation:none;opacity:1;transform:none}.post .post-media{transition:none}}
+
+/* Botão Entrar: acabamento reflexivo com brilho em movimento */
+.auth-card form button.primary{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #ffffffd9;
+  background:linear-gradient(105deg,#ff8a63 0%,#ffc64e 22%,#9bd76f 42%,#54c9d8 61%,#8874ec 80%,#dc70c7 100%);
+  box-shadow:0 9px 24px #a66cc64a,inset 0 2px 0 #ffffffc9,inset 0 -2px 0 #6d4a8a20;
+  text-shadow:0 1px 2px #65407838;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.auth-card form button.primary:before{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff65 0%,#ffffff12 38%,transparent 62%);
+  z-index:-1;
+}
+.auth-card form button.primary:after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:-55%;width:34%;
+  transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,#ffffff18 18%,#ffffffbd 50%,#ffffff35 78%,transparent);
+  filter:blur(1px);pointer-events:none;
+  animation:loginButtonReflection 3.2s ease-in-out infinite;
+}
+.auth-card form button.primary:hover{
+  filter:saturate(1.12) brightness(1.06);
+  box-shadow:0 12px 29px #a66cc65c,inset 0 2px 0 #ffffffdf,inset 0 -2px 0 #6d4a8a20;
+  transform:translateY(-1px);
+}
+.auth-card form button.primary:active{transform:scale(.985);filter:brightness(1.03)}
+@keyframes loginButtonReflection{
+  0%,18%{left:-55%;opacity:0}
+  28%{opacity:1}
+  62%{left:125%;opacity:.85}
+  72%,100%{left:125%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .auth-card form button.primary:after{animation:none;left:35%;opacity:.35}
+  .auth-card form button.primary{transition:none}
+}
 </style>
 
 <style id="tema-sigilosa-aprimorado">
