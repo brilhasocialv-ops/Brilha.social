@@ -410,7 +410,53 @@ body.theme-noturno [style*="background-color: white"] :is(p,span,b,strong,small,
 body.theme-noturno :not(.splash-phone):not(.splash-phone *){color:#f4efff!important}
 body.theme-noturno .subtle,body.theme-noturno .post-head small,body.theme-noturno .comment small,body.theme-noturno .footer-note{color:#c5bdd6!important}
 body.theme-noturno input::placeholder,body.theme-noturno textarea::placeholder{color:#aaa1bb!important}
-</style></head>
+</style>
+<style id="cheiro-de-couro-rosa-claro">
+/* Cheiro de couro: identidade rosé clara em toda a interface */
+body.theme-cheirodecouro{
+ --paper:#fff5f8;--card:#fffafd;--ink:#542d40;--muted:#956f80;--line:#f2dce5;
+ --pink:#e98bad;--purple:#c87598;--blue:#e7a4bb;
+ --profile-glitter-bg:radial-gradient(ellipse at 12% 10%,#ffe0eb 0,transparent 43%),radial-gradient(ellipse at 90% 72%,#f8c8d9 0,transparent 47%),linear-gradient(145deg,#fff8fb,#ffeaf1 55%,#fff5f8);
+ --profile-panel:#fffafdF2;--profile-border:#f4cbd9;--profile-cover:linear-gradient(120deg,#f7c5d7,#e99bb8 55%,#f8d9e5);
+ --profile-title:#a94f75;--profile-shadow:#d978a52b;--glitter-dot:#e98bad;--glitter-star:#fff;
+ --theme-accent:#c95f88;--theme-accent-2:#efa9c2;--theme-soft:#ffedf3;--theme-surface:#fffafd;--theme-border:#f0cbd9;--theme-glow:#e98bad;--theme-nav:#fff1f6;
+ color-scheme:light;
+}
+body.theme-cheirodecouro .composer,body.theme-cheirodecouro .post,body.theme-cheirodecouro .panel,
+body.theme-cheirodecouro .chat-users,body.theme-cheirodecouro .chat-window,body.theme-cheirodecouro .auth-card,
+body.theme-cheirodecouro .setting,body.theme-cheirodecouro .chat-user,body.theme-cheirodecouro .modal{
+ background:#fffafd!important;border-color:#f2d5e0!important;color:#542d40!important;
+}
+body.theme-cheirodecouro .profile-page .profile-hero,body.theme-cheirodecouro .profile-page .profile-edit-panel{
+ background:#fffafd!important;color:#542d40!important;border-color:#f2d5e0!important;
+}
+body.theme-cheirodecouro .profile-page .profile-hero *,
+body.theme-cheirodecouro .profile-page .profile-edit-panel *,
+body.theme-cheirodecouro .composer,body.theme-cheirodecouro .post,body.theme-cheirodecouro .panel,
+body.theme-cheirodecouro .chat-users,body.theme-cheirodecouro .chat-window,body.theme-cheirodecouro .setting,
+body.theme-cheirodecouro .chat-user,body.theme-cheirodecouro .modal{color:#542d40}
+body.theme-cheirodecouro .subtle,body.theme-cheirodecouro .post-head small,
+body.theme-cheirodecouro .post-actions,body.theme-cheirodecouro .profile-edit-panel label{color:#956f80!important}
+body.theme-cheirodecouro .composer textarea,body.theme-cheirodecouro .field,
+body.theme-cheirodecouro input,body.theme-cheirodecouro textarea,
+body.theme-cheirodecouro .modal .field{
+ background:#fff7fa!important;color:#542d40!important;border-color:#edc4d4!important;
+}
+body.theme-cheirodecouro .composer textarea::placeholder,body.theme-cheirodecouro input::placeholder,
+body.theme-cheirodecouro textarea::placeholder{color:#ad8293!important}
+body.theme-cheirodecouro .mobile-nav{background:#fff1f6!important;border-color:#f0cbd9!important}
+body.theme-cheirodecouro .mobile-nav button{color:#9f5877!important}
+body.theme-cheirodecouro .mobile-nav button.active{color:#bd557f!important;background:#ffe4ee!important}
+body.theme-cheirodecouro .comment{border-color:#f0cbd9!important;color:#542d40!important}
+body.theme-cheirodecouro .comment small{color:#956f80!important}
+body.theme-cheirodecouro .profile-page .profile-section-head h2{color:#a94f75!important}
+body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button:hover{
+ background:#ffedf3!important;color:#a94f75!important;
+}
+.preview-cheirodecouro{background:linear-gradient(135deg,#fff0f5,#f4bfd1)!important;color:#a94f75!important}
+</style>
+
+</head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
