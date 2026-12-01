@@ -52,7 +52,7 @@ for insert to authenticated
 with check (
   requester_id = auth.uid()
   and status = 'pending'
-  and exists (select 1 from public.profiles p where p.id = target_id and p.is_private = true)
+  and exists (select 1 from public.public_profile_cards p where p.id = target_id and p.is_private = true)
 );
 drop policy if exists "participants cancel pending request" on public.follow_requests;
 create policy "participants cancel pending request" on public.follow_requests
