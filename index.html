@@ -700,6 +700,20 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 @media(max-width:600px){.auth-wrap:before{width:76vw;height:48vh;left:-31%;top:9%}.auth-wrap:after{width:72vw;height:31vh;right:-27%;bottom:9%}}
 @media(prefers-reduced-motion:reduce){.auth-wrap:before,.auth-wrap:after{animation:none}}
 
+
+/* Novo desenho: fitas de arco-íris orgânicas, sem arcos concêntricos ou molduras */
+.auth-wrap{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 8% 15%,#fff0d9 0,transparent 36%),radial-gradient(ellipse at 92% 88%,#f0e8ff 0,transparent 38%),linear-gradient(135deg,#fffaf3,#f8f6ff 58%,#fff5fa);animation:none}
+.auth-wrap:before,.auth-wrap:after{content:"";position:absolute;display:block;pointer-events:none;z-index:0;border:0;border-radius:0;background-repeat:no-repeat;background-size:contain;background-position:center;mix-blend-mode:normal;filter:drop-shadow(0 8px 12px #b26ac833);will-change:transform,opacity}
+.auth-wrap:before{width:min(48vw,440px);height:min(68vh,560px);left:-5%;top:4%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%20620%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%2217%22%3E%3Cpath%20d%3D%22M-35%20555%20C105%20500%2040%20355%20185%20275%20S365%20185%20555%2035%22%20stroke%3D%22%23ff557f%22%2F%3E%3Cpath%20d%3D%22M-20%20580%20C120%20525%2055%20380%20200%20300%20S380%20210%20570%2060%22%20stroke%3D%22%23ff9c38%22%2F%3E%3Cpath%20d%3D%22M-5%20605%20C135%20550%2070%20405%20215%20325%20S395%20235%20585%2085%22%20stroke%3D%22%23ffdc45%22%2F%3E%3Cpath%20d%3D%22M10%20630%20C150%20575%2085%20430%20230%20350%20S410%20260%20600%20110%22%20stroke%3D%22%2362cb75%22%2F%3E%3Cpath%20d%3D%22M25%20655%20C165%20600%20100%20455%20245%20375%20S425%20285%20615%20135%22%20stroke%3D%22%2342bddc%22%2F%3E%3Cpath%20d%3D%22M40%20680%20C180%20625%20115%20480%20260%20400%20S440%20310%20630%20160%22%20stroke%3D%22%239470ed%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.auth-wrap:after{width:min(54vw,500px);height:min(48vh,380px);right:-7%;bottom:3%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20620%20440%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%2218%22%3E%3Cpath%20d%3D%22M-20%20350%20C100%20180%20225%20410%20350%20245%20S500%2095%20650%2045%22%20stroke%3D%22%23f64f9b%22%2F%3E%3Cpath%20d%3D%22M-5%20375%20C115%20205%20240%20435%20365%20270%20S515%20120%20665%2070%22%20stroke%3D%22%23ff963d%22%2F%3E%3Cpath%20d%3D%22M10%20400%20C130%20230%20255%20460%20380%20295%20S530%20145%20680%2095%22%20stroke%3D%22%23ffda45%22%2F%3E%3Cpath%20d%3D%22M25%20425%20C145%20255%20270%20485%20395%20320%20S545%20170%20695%20120%22%20stroke%3D%22%2363ce78%22%2F%3E%3Cpath%20d%3D%22M40%20450%20C160%20280%20285%20510%20410%20345%20S560%20195%20710%20145%22%20stroke%3D%22%2342c2df%22%2F%3E%3Cpath%20d%3D%22M55%20475%20C175%20305%20300%20535%20425%20370%20S575%20220%20725%20170%22%20stroke%3D%22%239270eb%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.auth-wrap:before{animation:brilhaRibbonLeft 17s ease-in-out infinite alternate}
+.auth-wrap:after{animation:brilhaRibbonRight 19s ease-in-out infinite alternate}
+.auth-card{position:relative;z-index:1}
+@keyframes brilhaRibbonLeft{0%{transform:translate3d(-8px,0,0) rotate(-5deg) scale(.97);opacity:.88}100%{transform:translate3d(18px,15px,0) rotate(3deg) scale(1.04);opacity:1}}
+@keyframes brilhaRibbonRight{0%{transform:translate3d(10px,8px,0) rotate(2deg) scale(.97);opacity:.85}100%{transform:translate3d(-16px,-13px,0) rotate(-4deg) scale(1.05);opacity:1}}
+@media(max-width:600px){.auth-wrap:before{width:78vw;height:48vh;left:-30%;top:7%}.auth-wrap:after{width:80vw;height:36vh;right:-30%;bottom:6%}}
+@media(prefers-reduced-motion:reduce){.auth-wrap:before,.auth-wrap:after{animation:none}}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
