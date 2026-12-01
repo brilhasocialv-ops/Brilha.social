@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Brilha — sua comunidade",
+  "short_name": "Brilha",
+  "description": "Conecte-se, compartilhe e brilhe do seu jeito.",
+  "lang": "pt-BR",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#fffaf5",
+  "theme_color": "#faf8fc",
+  "icons": [
+    {
+      "src": "/assets/brilha-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
