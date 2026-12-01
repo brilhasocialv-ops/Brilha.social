@@ -478,6 +478,35 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 @keyframes brilhaSpotifyLift{0%,100%{transform:translateY(0);box-shadow:0 5px 0 #d9c7e8,0 9px 18px #76538b20,inset 0 1px 0 #fff}50%{transform:translateY(-2px);box-shadow:0 7px 0 #d9c7e8,0 13px 22px #76538b27,inset 0 1px 0 #fff}}
 @media(prefers-reduced-motion:reduce){.spotify-share-card,.spotify-share-card:after{animation:none}}
 
+
+/* Botão central de criar: mais 3D com brilho lento */
+.mobile-nav .create{
+ position:relative;isolation:isolate;overflow:visible!important;
+ background:linear-gradient(145deg,#ff9acb 0%,#bd83f4 48%,#6ecde8 100%)!important;
+ border:2px solid #fff!important;
+ box-shadow:0 5px 0 #9872c8,0 9px 20px #a66bd65c,0 0 0 3px #f7d7f3a8,inset 0 2px 4px #ffffffc9,inset 0 -4px 8px #7650b44d!important;
+ transform:translateY(-2px);
+ animation:brilhaPlusFloat 4.8s ease-in-out infinite;
+}
+.mobile-nav .create:before{
+ content:"";position:absolute;z-index:-1;inset:-7px;border-radius:50%;
+ background:conic-gradient(from 0deg,#ff9bce,#ffe18b,#a7e99d,#83e2ef,#b59aff,#ff9bce);
+ opacity:.78;filter:blur(5px);animation:brilhaPlusHalo 9s linear infinite;
+}
+.mobile-nav .create:after{
+ content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;
+ background:linear-gradient(115deg,transparent 15%,#ffffffa8 48%,transparent 68%);
+ background-size:230% 100%;animation:brilhaPlusShimmer 5.5s ease-in-out infinite;
+}
+.mobile-nav .create .ico{
+ position:relative;z-index:1;font-size:31px!important;font-weight:400;
+ line-height:1;text-shadow:0 2px 4px #68439b66,0 0 12px #fff9;
+}
+@keyframes brilhaPlusFloat{0%,100%{transform:translateY(-2px) scale(1);filter:saturate(1)}50%{transform:translateY(-5px) scale(1.035);filter:saturate(1.13)}}
+@keyframes brilhaPlusHalo{to{transform:rotate(360deg)}}
+@keyframes brilhaPlusShimmer{0%,100%{background-position:130% 0;opacity:.3}50%{background-position:-30% 0;opacity:.9}}
+@media(prefers-reduced-motion:reduce){.mobile-nav .create,.mobile-nav .create:before,.mobile-nav .create:after{animation:none}}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
