@@ -866,6 +866,33 @@ body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button
 @keyframes authRainbowBackdrop{0%,100%{background-position:0 0,0 0,0 0,0% 50%}50%{background-position:0 0,0 0,0 0,100% 50%}}
 @media(prefers-reduced-motion:reduce){.auth-wrap,.auth-wrap:before,.auth-wrap:after{animation:none}}
 
+
+/* Story viewer — acabamento elegante */
+.story-viewer{background:#100d1beF!important;backdrop-filter:blur(16px);padding:0!important}
+.story-viewer .story-view{width:min(100vw,460px)!important;height:min(100dvh,920px)!important;max-height:100dvh!important;border-radius:0!important;background:#171326!important;box-shadow:0 24px 80px #0008}
+.story-viewer .story-view>img,.story-viewer .story-view>video{object-fit:cover!important;filter:saturate(.94) contrast(1.02)}
+.story-progress{top:max(12px,env(safe-area-inset-top))!important;left:16px!important;right:16px!important;gap:5px!important}
+.story-progress span{height:2.5px!important;background:#ffffff55!important;border-radius:20px!important}
+.story-progress span.done{background:#fff!important}
+.story-progress span.current{background:linear-gradient(90deg,#fff 0%,#fff 60%,#ffffff55 60%)!important}
+.story-overlay{padding:calc(env(safe-area-inset-top) + 35px) 18px calc(env(safe-area-inset-bottom) + 18px)!important;background:linear-gradient(180deg,#09071188 0%,transparent 25%,transparent 65%,#09071155 100%);gap:10px}
+.story-user{gap:8px!important;min-height:42px;text-shadow:0 1px 8px #0008}
+.story-user b{font-size:14px;letter-spacing:.1px}
+.story-user small{font-size:12px;color:#ffffffd9}
+.story-count{margin-left:auto;font-size:11px!important;letter-spacing:.2px;background:#ffffff24;border:1px solid #ffffff35;border-radius:30px;padding:6px 10px;backdrop-filter:blur(12px)}
+.story-viewer .story-close{top:max(14px,env(safe-area-inset-top))!important;right:14px!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#17132670!important;border:1px solid #ffffff55!important;color:#fff!important;font-size:20px!important;backdrop-filter:blur(12px)}
+.story-caption{font-size:clamp(19px,5vw,25px)!important;font-weight:650!important;line-height:1.25;letter-spacing:-.35px;text-shadow:0 2px 14px #000b!important;margin-bottom:22px!important}
+.story-comment-bubble{max-width:min(70%,285px)!important;min-width:80px!important;padding:9px 13px!important;border-radius:18px!important;background:#fffF!important;border:1px solid #ffffffb8!important;color:#302442!important;box-shadow:0 8px 24px #09041435, inset 0 1px 0 #fff!important;backdrop-filter:blur(14px);font-size:12px!important;animation:storyBubbleFloat 5.5s ease-in-out infinite!important}
+.story-comment-bubble:nth-of-type(2n){border-radius:18px!important}
+.story-comment-bubble b{font-size:10px!important;font-weight:750;color:#8050a8!important;letter-spacing:.1px}
+.story-comment-bubble span{line-height:1.35!important}
+.story-inline-comment{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;padding:5px 6px 5px 15px!important;gap:7px!important;background:#171326b8!important;border:1px solid #ffffff62!important;box-shadow:0 8px 28px #0005!important;backdrop-filter:blur(22px) saturate(1.2)!important}
+.story-inline-comment input{font-size:13px!important;padding:11px 2px!important}
+.story-inline-comment button{width:38px!important;height:38px!important;font-size:17px!important;background:linear-gradient(135deg,#a66be9,#6b6fe6 55%,#55c9dc)!important;box-shadow:0 3px 10px #0003!important}
+.story-inline-actions{right:20px!important;bottom:76px!important}
+.story-inline-actions button{padding:7px 11px!important;background:#1713268c!important;color:#fff!important;border:1px solid #ffffff55!important;backdrop-filter:blur(12px);font-size:13px}
+.story-hit{z-index:4!important}
+@media(min-width:600px){.story-viewer{padding:22px!important}.story-viewer .story-view{height:min(92dvh,860px)!important;border-radius:24px!important}.story-viewer .story-close{top:calc((100dvh - min(92dvh,860px))/2 + 14px)!important;right:calc(50% - min(460px,50vw) + 14px)!important}}
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
