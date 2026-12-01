@@ -469,6 +469,26 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 .friend-none{padding:16px;font-size:12px}
 
 
+
+/* Espiar: publicações em destaque em corações 3D com brilho */
+.explore-grid{gap:18px 14px;padding:12px 5px 18px}
+.explore-item{
+ position:relative;isolation:isolate;aspect-ratio:1/0.94;border:0;padding:0;
+ border-radius:0;overflow:visible;background:transparent;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 89 C42 81 5 55 5 29 C5 10 29 1 43 14 L50 21 L57 14 C71 1 95 10 95 29 C95 55 58 81 50 89Z' fill='black'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 89 C42 81 5 55 5 29 C5 10 29 1 43 14 L50 21 L57 14 C71 1 95 10 95 29 C95 55 58 81 50 89Z' fill='black'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ filter:drop-shadow(0 7px 5px #a95bc64a) drop-shadow(0 0 9px #f3a6df77);
+ transition:transform .28s ease,filter .28s ease;
+}
+.explore-item:before{content:'';position:absolute;inset:3px;z-index:2;pointer-events:none;background:linear-gradient(145deg,#ffffff70,transparent 35%,transparent 70%,#fff4ff55)}
+.explore-item:after{content:'✦  ✧';position:absolute;z-index:3;top:16%;right:18%;font-size:11px;letter-spacing:4px;color:#fff;text-shadow:0 0 7px #fff,0 0 13px #f7a9e8;pointer-events:none}
+.explore-item img{width:100%;height:100%;object-fit:cover;display:block;border:2px solid #fff8;box-shadow:inset 0 2px 8px #fff8}
+.explore-item:active{transform:scale(.96);filter:drop-shadow(0 9px 9px #b85bc977) drop-shadow(0 0 14px #f3a6df)}
+.explore-caption{inset:auto 0 0;padding:30px 13px 17px;background:linear-gradient(transparent,#29142fc9);font-size:10px;text-align:center;color:#fff}
+.explore-caption b{font-size:11px;text-shadow:0 1px 5px #30102f}
+@media(max-width:520px){.explore-grid{gap:15px 10px}.explore-item{aspect-ratio:1/0.94}.explore-caption{font-size:9px;padding:25px 10px 15px}}
+@media(prefers-reduced-motion:reduce){.explore-item{transition:none!important}}
+
 /* Player Spotify Brilha: compacto, 3D e arco-íris animado */
 .spotify-share-card{
  position:relative;isolation:isolate;padding:8px 10px 7px!important;
