@@ -405,6 +405,11 @@ body.theme-noturno [style*="background-color:#ffffff"] :is(p,span,b,strong,small
 body.theme-noturno [style*="background-color: #ffffff"] :is(p,span,b,strong,small,label,h1,h2,h3),
 body.theme-noturno [style*="background-color: white"] :is(p,span,b,strong,small,label,h1,h2,h3){color:#171321!important}
 
+
+/* Tema escuro: manter tipografia clara em todos os componentes e estados. */
+body.theme-noturno :not(.splash-phone):not(.splash-phone *){color:#f4efff!important}
+body.theme-noturno .subtle,body.theme-noturno .post-head small,body.theme-noturno .comment small,body.theme-noturno .footer-note{color:#c5bdd6!important}
+body.theme-noturno input::placeholder,body.theme-noturno textarea::placeholder{color:#aaa1bb!important}
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
