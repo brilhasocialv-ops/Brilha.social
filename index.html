@@ -509,15 +509,15 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 
 
 
-.bozo-punch-card{position:relative;margin:18px 0 22px;padding:12px;border-radius:20px;background:linear-gradient(130deg,#fff,#fff5f8);border:1px solid #f1dce6;box-shadow:0 8px 24px #6b3a5b14;text-align:center;overflow:hidden}
+.bozo-punch-card{position:relative;margin:12px 0 16px;padding:10px;border-radius:20px;background:linear-gradient(130deg,#fff,#fff5f8);border:1px solid #f1dce6;box-shadow:0 8px 24px #6b3a5b14;text-align:center;overflow:hidden}
 .bozo-punch-card h2{font-size:15px;margin:0 0 10px;color:#38233d}
-.bozo-punch-photo-wrap{position:relative;width:min(100%,330px);margin:auto;border-radius:16px;overflow:hidden;background:#090909}
-.bozo-punch-photo{display:block;width:100%;max-height:270px;object-fit:cover;object-position:center 20%}
-.bozo-hit{position:absolute;left:50%;top:50%;font-size:72px;line-height:1;opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg);pointer-events:none;filter:drop-shadow(0 4px 4px #0008)}
+.bozo-punch-photo-wrap{position:relative;width:180px;height:165px;max-width:100%;margin:auto;border-radius:14px;overflow:hidden;background:#090909;display:flex;align-items:center;justify-content:center}
+.bozo-punch-photo{display:block;width:100%;height:100%;max-height:165px;object-fit:contain;object-position:center;background:#090909}
+.bozo-hit{position:absolute;left:50%;top:50%;font-size:54px;line-height:1;opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg);pointer-events:none;filter:drop-shadow(0 4px 4px #0008)}
 .bozo-punch-card.hit .bozo-hit{animation:bozoHit .42s ease-out}
 @keyframes bozoHit{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(8deg)}65%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(-5deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(0)}}
 .bozo-punch-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
-.bozo-punch-button{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffb2c9,#e66a9c);font-size:24px;box-shadow:0 4px 12px #e66a9c55}
+.bozo-punch-button{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffb2c9,#e66a9c);font-size:24px;box-shadow:0 4px 12px #e66a9c55}
 .bozo-punch-total{font-size:13px;color:#766477}.bozo-punch-total b{font-size:18px;color:#a63d70}
 </style>
 
