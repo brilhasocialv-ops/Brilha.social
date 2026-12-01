@@ -451,6 +451,33 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 .friend-barbarizar:active{transform:scale(.96)}
 .friend-none{padding:16px;font-size:12px}
 
+
+/* Player Spotify Brilha: compacto, 3D e arco-íris animado */
+.spotify-share-card{
+ position:relative;isolation:isolate;padding:8px 10px 7px!important;
+ border:1.5px solid transparent!important;border-radius:23px!important;
+ background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,#ff8b78,#ffd36a,#9cde8c,#62d5df,#9b83f2,#ee91cf,#ff8b78) border-box!important;
+ background-size:auto,260% 260%!important;
+ box-shadow:0 5px 0 #d9c7e8,0 9px 18px #76538b20,inset 0 1px 0 #fff!important;
+ animation:brilhaSpotifyRainbow 7s linear infinite,brilhaSpotifyLift 3.8s ease-in-out infinite;
+}
+.spotify-share-card:after{
+ content:"";position:absolute;z-index:2;pointer-events:none;inset:1px;border-radius:21px;
+ background:linear-gradient(112deg,transparent 12%,#ffffff00 35%,#ffffff80 49%,#ffffff00 62%,transparent 82%);
+ background-size:230% 100%;animation:brilhaSpotifyGlitter 4.8s ease-in-out infinite;opacity:.48;
+}
+.spotify-share-card .spotify-share-by{display:flex;align-items:center;gap:7px;margin:0 2px 6px!important;font-size:12px}
+.spotify-share-card .spotify-share-by small{margin-left:auto;font-size:10px}
+.spotify-share-card iframe{position:relative;z-index:1;border-radius:15px!important;box-shadow:inset 0 2px 5px #0005,0 3px 7px #36244720}
+.spotify-track-compact iframe{height:68px!important}
+.spotify-playlist-compact iframe{height:118px!important}
+.spotify-share-actions{position:relative;z-index:3;margin-top:5px!important;padding:0 3px}
+.spotify-share-actions a,.spotify-share-actions button{font-size:11px!important}
+@keyframes brilhaSpotifyRainbow{0%{background-position:0 0,0% 50%}100%{background-position:0 0,100% 50%}}
+@keyframes brilhaSpotifyGlitter{0%,100%{background-position:130% 0;opacity:.22}50%{background-position:-30% 0;opacity:.62}}
+@keyframes brilhaSpotifyLift{0%,100%{transform:translateY(0);box-shadow:0 5px 0 #d9c7e8,0 9px 18px #76538b20,inset 0 1px 0 #fff}50%{transform:translateY(-2px);box-shadow:0 7px 0 #d9c7e8,0 13px 22px #76538b27,inset 0 1px 0 #fff}}
+@media(prefers-reduced-motion:reduce){.spotify-share-card,.spotify-share-card:after{animation:none}}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
