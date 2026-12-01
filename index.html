@@ -688,6 +688,18 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 @media(max-width:480px){.auth-wrap:before{left:-48%;width:115vw;height:115vw}.auth-wrap:after{right:-48%;width:115vw;height:115vw}}
 @media(prefers-reduced-motion:reduce){.auth-wrap:before,.auth-wrap:after{animation:none}}
 
+
+/* Login: dois arco-íris independentes, com formatos e posições diferentes */
+.auth-wrap{isolation:isolate;position:relative;overflow:hidden}
+.auth-wrap:before,.auth-wrap:after{content:"";position:absolute;display:block;pointer-events:none;z-index:0;border-radius:50%;background:radial-gradient(ellipse at center,transparent 0 48%,#ff4f9b 49% 52%,#ffad3d 53% 56%,#ffe85a 57% 60%,#55d98a 61% 64%,#40c9ee 65% 68%,#8065ee 69% 72%,transparent 73%);filter:saturate(1.3) drop-shadow(0 0 12px #ef73c755);mix-blend-mode:multiply;will-change:transform}
+.auth-wrap:before{width:min(52vw,470px);height:min(72vh,520px);left:-10%;top:7%;transform:rotate(-18deg);animation:brilhaRainbowTall 13s ease-in-out infinite alternate}
+.auth-wrap:after{width:min(49vw,430px);height:min(42vh,310px);right:-8%;bottom:7%;transform:rotate(24deg);background:radial-gradient(ellipse at center,transparent 0 47%,#ff5ca7 48% 51%,#ffb642 52% 55%,#fff06a 56% 59%,#60df91 60% 63%,#49c9f4 64% 67%,#9670fa 68% 71%,transparent 72%);animation:brilhaRainbowWide 15s ease-in-out infinite alternate}
+.auth-card{position:relative;z-index:1}
+@keyframes brilhaRainbowTall{0%{transform:translate3d(-2%,0,0) rotate(-22deg) scale(.96)}100%{transform:translate3d(4%,3%,0) rotate(-10deg) scale(1.04)}}
+@keyframes brilhaRainbowWide{0%{transform:translate3d(2%,0,0) rotate(18deg) scale(.96)}100%{transform:translate3d(-4%,-3%,0) rotate(30deg) scale(1.05)}}
+@media(max-width:600px){.auth-wrap:before{width:76vw;height:48vh;left:-31%;top:9%}.auth-wrap:after{width:72vw;height:31vh;right:-27%;bottom:9%}}
+@media(prefers-reduced-motion:reduce){.auth-wrap:before,.auth-wrap:after{animation:none}}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
