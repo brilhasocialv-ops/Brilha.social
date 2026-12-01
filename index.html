@@ -294,6 +294,53 @@ body.theme-cheirodecouro .profile-page .profile-edit-panel .field::placeholder{c
 .preview-cheirodecouro{background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),linear-gradient(135deg,#3d102b,#d4437d)!important;color:#ffe1ec!important;font-family:Georgia,serif!important}
 @media(prefers-reduced-motion:reduce){.profile-page:before,.profile-page:after{animation:none!important}}
 
+
+/* Identidade dos temas aplicada ao aplicativo inteiro */
+body.theme-padraozinha{--theme-accent:#ec4d9a;--theme-accent-2:#ff9bc9;--theme-soft:#fff0f7;--theme-surface:#fffafd;--theme-border:#f7c9df;--theme-glow:#ed70b2;--theme-nav:#fff4fa;--rainbow:linear-gradient(110deg,#f04498,#ff91c5,#ffd0e7)}
+body.theme-cdzinha{--theme-accent:#7540c2;--theme-accent-2:#b98bea;--theme-soft:#f1e8ff;--theme-surface:#fcf9ff;--theme-border:#d9c2f5;--theme-glow:#a879e6;--theme-nav:#f5edff;--rainbow:linear-gradient(110deg,#6733b5,#a66ce1,#d9b7ff)}
+body.theme-foradomeio{--theme-accent:#087fa5;--theme-accent-2:#35c5dc;--theme-soft:#e2faff;--theme-surface:#f6fdff;--theme-border:#b9eaf4;--theme-glow:#20b8d2;--theme-nav:#eafaff;--rainbow:linear-gradient(110deg,#006f9b,#00b4cf,#76e7ef)}
+body.theme-cheirodecouro{--theme-accent:#b42e63;--theme-accent-2:#e77b9e;--theme-soft:#f9dce8;--theme-surface:#4a1539;--theme-border:#bd6489;--theme-glow:#ed5d91;--theme-nav:#38102d;--rainbow:linear-gradient(110deg,#4a102f,#a62259,#e56d98)}
+body.theme-padraozinha,body.theme-cdzinha,body.theme-foradomeio,body.theme-cheirodecouro{font-family:var(--theme-font);background:var(--profile-glitter-bg);color:var(--ink)}
+body.theme-padraozinha:before,body.theme-cdzinha:before,body.theme-foradomeio:before,body.theme-cheirodecouro:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.44;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.8px),radial-gradient(circle,var(--glitter-dot) 0 1px,transparent 2px),radial-gradient(circle,#ffffffb8 0 1px,transparent 2px);background-size:43px 47px,67px 59px,89px 73px;background-position:0 0,17px 23px,31px 11px;animation:profileGlitter 13s linear infinite}
+body.theme-padraozinha .app,body.theme-cdzinha .app,body.theme-foradomeio .app,body.theme-cheirodecouro .app{position:relative;isolation:isolate}
+body.theme-padraozinha .composer,body.theme-padraozinha .post,body.theme-padraozinha .panel,body.theme-padraozinha .chat-users,body.theme-padraozinha .chat-window,body.theme-padraozinha .auth-card,
+body.theme-cdzinha .composer,body.theme-cdzinha .post,body.theme-cdzinha .panel,body.theme-cdzinha .chat-users,body.theme-cdzinha .chat-window,body.theme-cdzinha .auth-card,
+body.theme-foradomeio .composer,body.theme-foradomeio .post,body.theme-foradomeio .panel,body.theme-foradomeio .chat-users,body.theme-foradomeio .chat-window,body.theme-foradomeio .auth-card,
+body.theme-cheirodecouro .composer,body.theme-cheirodecouro .post,body.theme-cheirodecouro .panel,body.theme-cheirodecouro .chat-users,body.theme-cheirodecouro .chat-window,body.theme-cheirodecouro .auth-card{background:var(--profile-panel);border-color:var(--profile-border);box-shadow:0 9px 28px var(--profile-shadow)}
+body.theme-padraozinha .page-title,body.theme-cdzinha .page-title,body.theme-foradomeio .page-title,body.theme-cheirodecouro .page-title,
+body.theme-padraozinha .right-title,body.theme-cdzinha .right-title,body.theme-foradomeio .right-title,body.theme-cheirodecouro .right-title{font-family:var(--profile-display);color:var(--profile-title)}
+body.theme-padraozinha .nav button.active,body.theme-padraozinha .nav button:hover,body.theme-padraozinha .mobile-nav button.active,
+body.theme-cdzinha .nav button.active,body.theme-cdzinha .nav button:hover,body.theme-cdzinha .mobile-nav button.active,
+body.theme-foradomeio .nav button.active,body.theme-foradomeio .nav button:hover,body.theme-foradomeio .mobile-nav button.active,
+body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button:hover,body.theme-cheirodecouro .mobile-nav button.active{background:var(--theme-soft);color:var(--theme-accent);box-shadow:0 5px 18px var(--profile-shadow)}
+body.theme-padraozinha .mobile-nav,body.theme-cdzinha .mobile-nav,body.theme-foradomeio .mobile-nav,body.theme-cheirodecouro .mobile-nav{background:var(--theme-nav);border-color:var(--theme-border)}
+body.theme-padraozinha .primary,body.theme-cdzinha .primary,body.theme-foradomeio .primary,body.theme-cheirodecouro .primary{background:var(--rainbow);border:1px solid #ffffff80;box-shadow:0 6px 18px var(--profile-shadow);color:#fff}
+body.theme-padraozinha .follow,body.theme-padraozinha .pill,body.theme-padraozinha .upload-tile,
+body.theme-cdzinha .follow,body.theme-cdzinha .pill,body.theme-cdzinha .upload-tile,
+body.theme-foradomeio .follow,body.theme-foradomeio .pill,body.theme-foradomeio .upload-tile,
+body.theme-cheirodecouro .follow,body.theme-cheirodecouro .pill,body.theme-cheirodecouro .upload-tile{background:var(--theme-soft);border-color:var(--theme-border);color:var(--theme-accent)}
+body.theme-padraozinha .field,body.theme-padraozinha input,body.theme-padraozinha textarea,
+body.theme-cdzinha .field,body.theme-cdzinha input,body.theme-cdzinha textarea,
+body.theme-foradomeio .field,body.theme-foradomeio input,body.theme-foradomeio textarea,
+body.theme-cheirodecouro .field,body.theme-cheirodecouro input,body.theme-cheirodecouro textarea{border-color:var(--theme-border);accent-color:var(--theme-accent)}
+body.theme-padraozinha .iconbtn,body.theme-cdzinha .iconbtn,body.theme-foradomeio .iconbtn,body.theme-cheirodecouro .iconbtn{border-color:var(--theme-border);color:var(--theme-accent)}
+body.theme-padraozinha .story .avatar,body.theme-cdzinha .story .avatar,body.theme-foradomeio .story .avatar,body.theme-cheirodecouro .story .avatar{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--theme-accent-2),0 5px 15px var(--profile-shadow)}
+body.theme-padraozinha .audio-card,body.theme-cdzinha .audio-card,body.theme-foradomeio .audio-card,body.theme-cheirodecouro .audio-card{background:linear-gradient(120deg,var(--theme-soft),var(--profile-panel));border-color:var(--theme-border)}
+body.theme-cheirodecouro .composer,body.theme-cheirodecouro .post,body.theme-cheirodecouro .panel,body.theme-cheirodecouro .chat-users,body.theme-cheirodecouro .chat-window{color:#ffe7f0}
+body.theme-cheirodecouro .post-head strong,body.theme-cheirodecouro .post p,body.theme-cheirodecouro .right-title,body.theme-cheirodecouro .profile-stat b{color:#ffe7f0}
+body.theme-cheirodecouro .subtle,body.theme-cheirodecouro .post-head small,body.theme-cheirodecouro .post-actions{color:#e8b5ca}
+body.theme-cheirodecouro .composer textarea,body.theme-cheirodecouro .field,body.theme-cheirodecouro input,body.theme-cheirodecouro textarea{color:#fff;background:#5b2047;border-color:#a94d78}
+body.theme-cheirodecouro .composer textarea::placeholder,body.theme-cheirodecouro input::placeholder,body.theme-cheirodecouro textarea::placeholder{color:#eab0c8}
+body.theme-cheirodecouro .setting,body.theme-cheirodecouro .chat-user{background:#541b42;border-color:#a94d78;color:#ffe7f0}
+body.theme-cheirodecouro .mobile-nav button{color:#f3c5d7}
+body.theme-cheirodecouro .mobile-nav button.active{color:#ff9cbe}
+body.theme-cheirodecouro .comment{border-color:#854064;color:#ffe7f0}
+body.theme-cheirodecouro .comment small{color:#e8b5ca}
+body.theme-cheirodecouro .modal{background:#4a1539;color:#ffe7f0;border:1px solid #bd6489}
+body.theme-cheirodecouro .modal .field{background:#5b2047;color:#fff;border-color:#a94d78}
+body.theme-cheirodecouro .profile-page .profile-section-head h2{color:#ffe1ec}
+@media(prefers-reduced-motion:reduce){body.theme-padraozinha:before,body.theme-cdzinha:before,body.theme-foradomeio:before,body.theme-cheirodecouro:before{animation:none!important}}
+
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
