@@ -19,6 +19,7 @@ const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "eyJhbGciOiJIUzI1NiIsInR5cC
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 if (!url || !serviceKey) throw new Error("Missing Supabase server environment");
 const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const signupClient = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
 function bytesToHex(bytes: Uint8Array) { return Array.from(bytes).map(x => x.toString(16).padStart(2, "0")).join(""); }
 function randomHex(length = 16) { const b = new Uint8Array(length); crypto.getRandomValues(b); return bytesToHex(b); }
@@ -80,13 +81,10 @@ async function signup(body: any) {
   if (dupError) throw dupError;
   if (duplicate) return json({ error: "Esse @usuário já está em uso." }, 409);
 
-  const response = await fetch(url + "/auth/v1/signup", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "apikey": anonKey },
-    body: JSON.stringify({ email, password, data: { username, display_name: username } }),
+  const { data: authData, error: authError } = await signupClient.auth.signUp({
+    email, password, options: { data: { username, display_name: username } },
   });
-  const authData = await response.json();
-  if (!response.ok || !authData.user?.id) return json({ error: authData.msg || authData.message || authData.error_description || "Não foi possível criar a conta. Confira os dados e tente novamente." }, response.status || 400);
+  if (authError || !authData.user?.id) return json({ error: authError?.message || "Não foi possível criar a conta. Confira os dados e tente novamente." }, 400);
   if (Array.isArray(authData.user.identities) && authData.user.identities.length === 0) return json({ error: "Este e-mail já possui uma conta. Entre ou use a recuperação de senha." }, 409);
 
   const stored: Record<string, unknown> = {};
