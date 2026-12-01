@@ -954,7 +954,7 @@ body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button
 
 /* Story controls: menu separate from close, smooth story transitions and own-comment actions */
 .story-viewer .story-menu{position:absolute!important;z-index:24!important;top:auto!important;right:18px!important;bottom:max(22px,env(safe-area-inset-bottom))!important;left:auto!important;width:44px!important;height:44px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#211735d9!important;border:1px solid #ffffffa8!important;color:#fff!important;font-size:27px!important;box-shadow:0 8px 24px #0008,0 0 16px #c66aff66!important;backdrop-filter:blur(18px)!important}
-.story-viewer .story-close{z-index:25!important;top:max(14px,env(safe-area-inset-top))!important;right:14px!important}
+.story-viewer .story-close{z-index:25!important;top:calc(max(14px,env(safe-area-inset-top)) + 12px)!important;right:14px!important}
 .story-viewer .story-view-enter{animation:storyEnter .34s cubic-bezier(.2,.8,.2,1) both}
 @keyframes storyEnter{from{opacity:.35;transform:translateX(18px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
 .story-viewer .story-progress span.current i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:storyProgressIn .28s ease-out both}
