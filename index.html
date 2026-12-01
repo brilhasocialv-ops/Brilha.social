@@ -247,7 +247,14 @@ body.auth-mode{background:#faf7f2}
 @keyframes unicornTwinkle{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
 @media(max-width:390px){.audio-card.unicorn-audio-card{padding:12px}.unicorn-audio-controls{grid-template-columns:44px minmax(0,1fr);gap:9px}.unicorn-play{width:44px;height:44px}.unicorn-art{flex-basis:56px;height:56px}.unicorn-emoji{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.unicorn-emoji,.unicorn-sparkle{animation:none!important}}
-</style></head>
+</style><link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brilha">
+<link rel="icon" type="image/svg+xml" href="/assets/brilha-app-icon.svg">
+<link rel="apple-touch-icon" href="/assets/brilha-app-icon.svg">
+</head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -384,4 +391,11 @@ async function logout(){await cloud.auth.signOut();state={users:[],posts:[],curr
 async function quickPost(){const text=$('#quickText').value.trim(),photo=$('#quickPhoto').files[0],audio=$('#quickAudio').files[0];if(!text&&!photo&&!audio){toast('Escreva algo ou adicione uma mídia.');return}try{const image=photo?await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(photo)}):null,audioData=audio?await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(audio)}):null;const ok=await addPost({text,image,audio:audioData,type:audio?'audio':photo?'photo':'text'});if(ok){render();toast('Brilhou')}}catch(err){toast(err.message||'Falha ao publicar.')}}
 async function publish(){const text=$('#postText').value.trim(),photo=$('#photo').files[0],audio=$('#audio').files[0];if(!text&&!photo&&!audio){toast('Adicione um texto, foto ou áudio.');return}try{const image=photo?await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(photo)}):null,audioData=audio?await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(audio)}):null;const ok=await addPost({text,image,audio:audioData,type:audio?'audio':photo?'photo':'text'});if(ok){go('feed');toast('Brilhou')}}catch(err){toast(err.message||'Falha ao publicar.')}}
 bootCloud();
-</script></body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_6L87Fjb1AR1Kjc7qsATVR77zfiVP" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(error => console.error("Brilha PWA:", error));
+  });
+}
+</script>
+</body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_6L87Fjb1AR1Kjc7qsATVR77zfiVP" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
