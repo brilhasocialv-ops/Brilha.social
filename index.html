@@ -531,6 +531,16 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
 .bozo-punch-total{font-size:12px}
 .bozo-punch-total b{font-size:16px}
 @media(max-width:380px){.bozo-punch-photo-wrap{width:160px;height:146px}}
+
+/* Fix: fotos de perfil sempre circulares, sem deformação em layouts flex */
+.avatar{aspect-ratio:1/1;flex-shrink:0;overflow:hidden;border-radius:50%}
+.avatar img{display:block;width:100%;height:100%;min-width:100%;min-height:100%;max-width:none;max-height:none;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%}
+.story .avatar{flex:0 0 58px;width:58px;height:58px}
+.profile-head .avatar{flex:0 0 72px;width:72px;height:72px}
+.comment .avatar{flex:0 0 34px;width:34px;height:34px}
+.profile-avatar-wrap,.profile-avatar-wrap>button,.profile-avatar-wrap .avatar,.profile-avatar-wrap img,.public-profile-avatar,.public-profile-avatar img,.settings-avatar-button,.settings-avatar-button .avatar,.settings-avatar-button img,.profile-photo,.friend-heart-photo,.friend-heart-photo img{aspect-ratio:1/1;border-radius:50%;overflow:hidden}
+.public-profile-avatar img,.profile-avatar-wrap img,.settings-avatar-button img,.profile-photo,.friend-heart-photo img{display:block;object-fit:cover;object-position:center}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
