@@ -691,6 +691,18 @@ body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button
 .bozo-punch-total{font-size:12px}
 .bozo-punch-total b{font-size:16px}
 
+
+/* Logo da tela de login: brilho vivo e reluzente, sem alterar o logo das demais telas */
+.auth-card>.brand-logo{position:relative;isolation:isolate;overflow:visible;filter:drop-shadow(0 0 7px #f4a5e955);animation:authBrilhaFloat 4.2s ease-in-out infinite}
+.auth-card>.brand-logo img{position:relative;z-index:1;filter:drop-shadow(0 4px 5px #8b55d955) drop-shadow(0 0 9px #ff9bd966);animation:authBrilhaGlow 3.2s ease-in-out infinite}
+.auth-card>.brand-logo:before{content:"";position:absolute;z-index:2;inset:8% 4%;pointer-events:none;border-radius:30%;background:linear-gradient(112deg,transparent 25%,#ffffff00 38%,#ffffffc9 48%,#fff2 54%,transparent 68%);background-size:240% 100%;mix-blend-mode:screen;animation:authBrilhaShine 3.8s ease-in-out infinite}
+.auth-card>.brand-logo:after{content:"✦  ˚　　 ✧　　 ˚  ✦";position:absolute;z-index:3;inset:0;display:flex;align-items:flex-start;justify-content:space-between;padding:0 5%;font-size:18px;letter-spacing:2px;color:#fff;text-shadow:0 0 5px #ff8fc8,0 0 12px #9b6cff,0 0 18px #fff;pointer-events:none;animation:authBrilhaSparkle 2.4s ease-in-out infinite}
+@keyframes authBrilhaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes authBrilhaGlow{0%,100%{filter:drop-shadow(0 4px 5px #8b55d955) drop-shadow(0 0 7px #ff9bd955) saturate(1.04)}50%{filter:drop-shadow(0 5px 8px #8b55d988) drop-shadow(0 0 17px #e879ffb8) saturate(1.3)}}
+@keyframes authBrilhaShine{0%,18%{background-position:140% 0;opacity:0}42%{opacity:.9}68%,100%{background-position:-140% 0;opacity:0}}
+@keyframes authBrilhaSparkle{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.auth-card>.brand-logo,.auth-card>.brand-logo img,.auth-card>.brand-logo:before,.auth-card>.brand-logo:after{animation:none}}
+
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
