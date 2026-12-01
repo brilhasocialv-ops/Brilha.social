@@ -941,6 +941,16 @@ body.theme-cheirodecouro .nav button.active,body.theme-cheirodecouro .nav button
 .story-comment-bubble.bubble-3{top:80%!important}
 .story-comment-bubble.bubble-4{top:49%!important}
 @media(max-width:380px){.story-comment-bubble{min-width:132px!important;max-width:66%!important;padding:5px 8px 5px 6px!important}.story-comment-bubble .bubble-avatar{width:26px!important;height:26px!important;flex-basis:26px!important}}
+
+/* Story comments float in the lower portion; owner menu moves to bottom-right */
+.story-bubbles{inset:48% 0 17%!important}
+.story-comment-bubble.bubble-0{top:4%!important}
+.story-comment-bubble.bubble-1{top:25%!important}
+.story-comment-bubble.bubble-2{top:47%!important}
+.story-comment-bubble.bubble-3{top:68%!important}
+.story-comment-bubble.bubble-4{top:37%!important}
+.story-viewer .story-menu{position:absolute!important;z-index:18!important;top:auto!important;right:17px!important;bottom:max(23px,env(safe-area-inset-bottom))!important;width:42px!important;height:42px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#211735b8!important;border:1px solid #ffffff88!important;color:#fff!important;font-size:25px!important;box-shadow:0 6px 20px #0006,0 0 14px #c66aff55!important;backdrop-filter:blur(18px)!important}
+@media(min-width:600px){.story-viewer .story-menu{bottom:26px!important;right:22px!important}}
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
