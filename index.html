@@ -1273,4 +1273,12 @@ if ("serviceWorker" in navigator) {
 @media(max-width:850px){.post .spotify-feed-top .spotify-image-overlay{width:min(225px,78%)!important;height:80px!important}.post .spotify-feed-top .spotify-image-overlay iframe{height:80px!important}}
 </style>
 
+
+<style>
+/* Player do feed mais fino com escala proporcional, sem achatar o conteúdo */
+.post .spotify-feed-top .spotify-image-overlay{height:68px!important;display:flex!important;align-items:flex-start!important}
+.post .spotify-feed-top .spotify-image-overlay iframe{width:117.65%!important;height:80px!important;max-width:none!important;transform:scale(.85)!important;transform-origin:top left!important;flex:0 0 auto!important}
+@media(max-width:850px){.post .spotify-feed-top .spotify-image-overlay{height:66px!important}.post .spotify-feed-top .spotify-image-overlay iframe{height:80px!important;transform:scale(.825)!important;width:121.22%!important}}
+</style>
+
 </body></html>
