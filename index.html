@@ -1241,4 +1241,12 @@ if ("serviceWorker" in navigator) {
 .post .spotify-image-overlay iframe{display:block;width:100%;height:80px;max-width:100%;border:0;border-radius:12px;transform:scaleY(.72);transform-origin:top center}
 @media(max-width:850px){.post .spotify-image-overlay{top:8px;bottom:auto;left:8px;width:min(225px,calc(100% - 16px));height:54px}.post .spotify-image-overlay iframe{height:75px;transform:scaleY(.72)}}
 </style>
+
+<style>
+/* Player Spotify ainda mais discreto e compacto no feed */
+.post .spotify-image-overlay{top:7px;bottom:auto;left:7px;right:auto;width:min(184px,calc(100% - 14px));height:43px;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:rgba(28,22,43,.18);backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%);box-shadow:0 2px 9px rgba(0,0,0,.10)}
+.post .spotify-image-overlay iframe{width:100%;height:66px;border-radius:9px;opacity:.88;transform:scaleY(.60);transform-origin:top center}
+@media(max-width:850px){.post .spotify-image-overlay{top:6px;left:6px;width:min(166px,calc(100% - 12px));height:39px}.post .spotify-image-overlay iframe{height:62px;transform:scaleY(.58)}}
+</style>
+
 </body></html>
