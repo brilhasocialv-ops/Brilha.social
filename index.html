@@ -1223,4 +1223,14 @@ if ("serviceWorker" in navigator) {
 .mobile-nav .babado-bubble-icon{transform:translateY(-1px) scale(1.03)}
 .nav button.active .babado-bubble-icon,.mobile-nav button.active .babado-bubble-icon{filter:drop-shadow(0 0 5px #d58aff) drop-shadow(0 3px 2px #8b55d966)}
 </style>
+
+<style>
+/* Feed: fotos quadradas e player Spotify fino no rodapé da imagem */
+.post .spotify-media-wrap{position:relative;overflow:hidden;border-radius:18px;background:#171321}
+.post .post-media{width:100%;height:auto;max-height:none;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:18px}
+.post .spotify-image-overlay{position:absolute;left:9px;right:9px;bottom:9px;z-index:3;height:58px;overflow:hidden;padding:0;border:1px solid #ffffff70;border-radius:11px;background:#171321d9;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 4px 14px #0003}
+.post .spotify-overlay-label{display:none}
+.post .spotify-image-overlay iframe{display:block;width:100%;height:80px;max-width:100%;border:0;border-radius:10px;transform:scaleY(.72);transform-origin:top center}
+@media(max-width:850px){.post .post-media{max-height:none;aspect-ratio:1/1;border-radius:16px}.post .spotify-media-wrap{border-radius:16px}.post .spotify-image-overlay{left:7px;right:7px;bottom:7px;height:54px}.post .spotify-image-overlay iframe{height:75px;transform:scaleY(.72)}}
+</style>
 </body></html>
