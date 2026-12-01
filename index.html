@@ -206,10 +206,25 @@ function searchExploreUsers(){
   if(!matches.length){box.innerHTML='<div class="panel empty" style="margin-top:12px">Nenhum perfil encontrado para <b>@'+esc(q)+'</b>.</div>';return}
   box.innerHTML=matches.map(u=>{const following=(state.follows||[]).includes(me().email+'>'+u.email);return '<article class="panel" style="display:flex;align-items:center;gap:12px;padding:13px;margin-top:10px">'+(u.photo?'<img class="avatar" style="object-fit:cover" src="'+u.photo+'" alt="">':avatar(u.name))+'<button style="flex:1;text-align:left;background:none;color:var(--ink);min-width:0" onclick="openPublicProfile(\''+String(u.email).replace(/\\/g,'').replace(/'/g,'\\\\\'')+'\')"><b style="display:block">'+esc(u.name)+'</b><span class="subtle">@'+esc(exploreHandle(u))+'</span></button><button class="follow" onclick="followUser(\''+String(u.email).replace(/\\/g,'').replace(/'/g,'\\\\\'')+'\')">'+(following?'Seguindo':'Seguir')+'</button></article>'}).join('');
 }
+function toggleExploreSearch(){
+  const panel=$('#exploreSearchPanel');
+  const button=$('#exploreSearchToggle');
+  if(!panel||!button)return;
+  const opening=panel.classList.contains('hidden');
+  panel.classList.toggle('hidden',!opening);
+  button.setAttribute('aria-expanded',String(opening));
+  if(opening)$('#exploreUserSearch')?.focus();
+  else{
+    const input=$('#exploreUserSearch');
+    if(input)input.value='';
+    const results=$('#exploreUserResults');
+    if(results)results.innerHTML='<div class="subtle" style="padding:12px 2px">Pesquise pelo @usuário para encontrar um perfil.</div>';
+  }
+}
 function explorePage(){
   const posts=state.posts.filter(p=>p.type!=='story'&&p.image&&(!p.expiresAt||p.expiresAt>Date.now())).slice().reverse();
-  const heading='<h1 class="page-title">Explorar</h1><p class="subtle">Encontre pessoas pelo @usuário e descubra publicações da comunidade.</p>';
-  const search='<section class="panel" style="padding:15px;margin-top:18px"><label for="exploreUserSearch" style="display:block;font-weight:750;margin-bottom:9px">🔎 Pesquisar pessoas</label><div style="display:flex;gap:9px;align-items:center"><input id="exploreUserSearch" class="field" style="border-radius:15px" type="search" placeholder="Digite @nomed usuario" autocomplete="off" oninput="searchExploreUsers()"><button class="iconbtn" aria-label="Pesquisar usuário" onclick="searchExploreUsers()">⌕</button></div><div id="exploreUserResults"><div class="subtle" style="padding:12px 2px">Digite o @usuário para encontrar uma pessoa.</div></div></section>';
+  const heading='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h1 class="page-title">Explorar</h1><p class="subtle">Descubra publicações e encontre pessoas pelo @usuário.</p></div><button id="exploreSearchToggle" class="iconbtn" type="button" aria-label="Pesquisar usuário" aria-expanded="false" onclick="toggleExploreSearch()">🔍</button></div>';
+  const search='<section id="exploreSearchPanel" class="panel hidden" style="padding:15px;margin-top:14px"><label for="exploreUserSearch" style="display:block;font-weight:750;margin-bottom:9px">Pesquisar por @usuário</label><div style="display:flex;gap:9px;align-items:center"><input id="exploreUserSearch" class="field" style="border-radius:15px" type="search" placeholder="Digite o @ ou nome de usuário" autocomplete="off" oninput="searchExploreUsers()"><button class="iconbtn" type="button" aria-label="Buscar" onclick="searchExploreUsers()">⌕</button></div><div id="exploreUserResults"><div class="subtle" style="padding:12px 2px">Digite o @usuário para encontrar uma pessoa.</div></div></section>';
   if(!posts.length)return heading+search+'<div class="panel empty explore-empty">✨<h3>As publicações aparecerão aqui</h3><p>As fotos da comunidade aparecerão nesta área.</p></div>';
   const cards=posts.map(p=>'<button type="button" class="explore-item" onclick="openImage(this.querySelector(\'img\').src)" aria-label="Ver publicação de '+esc(p.author)+'"><img src="'+p.image+'" alt="Publicação de '+esc(p.author)+'"><span class="explore-caption"><b>'+esc(p.author)+'</b>'+(p.text?'<br>'+esc(p.text.slice(0,70)):'')+'</span></button>').join('');
   return heading+search+'<h2 style="font-size:18px;margin-top:24px">Publicações em destaque</h2><section class="explore-grid">'+cards+'</section>';
