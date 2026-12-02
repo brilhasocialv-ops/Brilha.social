@@ -1445,3 +1445,34 @@ if ("serviceWorker" in navigator) {
   .story-viewer .story-music-inline .story-music-frame{width:calc(100% - 25px)!important;height:80px!important}
 }
 </style>
+
+
+<style>
+/* Story Spotify: encaixe integral do conteúdo dentro da cápsula */
+.story-viewer .story-music-inline{
+  height:58px!important;min-height:58px!important;flex-basis:58px!important;
+  align-items:center!important;gap:9px!important;padding:0 11px!important;
+}
+.story-viewer .story-music-inline .story-music-frame{
+  height:80px!important;min-height:80px!important;
+  display:flex!important;align-items:center!important;
+  overflow:hidden!important;border-radius:10px!important;
+}
+.story-viewer .story-music-inline .story-music-frame iframe{
+  display:block!important;width:100%!important;height:80px!important;
+  min-width:0!important;max-width:none!important;
+  transform:scaleY(.725)!important;transform-origin:center center!important;
+  border:0!important;border-radius:10px!important;
+}
+@media(max-width:390px){
+  .story-viewer .story-music-inline{
+    height:56px!important;min-height:56px!important;flex-basis:56px!important;
+    padding:0 9px!important;gap:7px!important;
+  }
+  .story-viewer .story-music-inline .story-music-frame{height:80px!important;min-height:80px!important}
+  .story-viewer .story-music-inline .story-music-frame iframe{
+    height:80px!important;transform:scaleY(.70)!important;
+    transform-origin:center center!important;
+  }
+}
+</style>
