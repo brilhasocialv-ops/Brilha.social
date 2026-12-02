@@ -2014,4 +2014,37 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   .feed-screen .stories{width:100%;max-width:100%;margin-left:0!important;margin-right:0!important}
   .feed-screen .post{width:100%;max-width:100%;min-width:0}
 }
+
+/* Subtítulos do feed: leitura maior, alinhada e sem cortes */
+.feed-screen .feed-section-label{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:3px;
+  min-width:0;
+}
+.feed-screen .feed-section-label b{
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.3;
+}
+.feed-screen .feed-section-label span{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  flex:0 1 auto;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:12px!important;
+  line-height:1.45;
+}
+@media(max-width:850px){
+  .feed-screen .feed-section-label{gap:3px;margin-left:0;margin-right:0}
+  .feed-screen .feed-section-label span{font-size:12px!important}
+}
 </style>
