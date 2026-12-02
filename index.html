@@ -1602,3 +1602,26 @@ body{background:#fff!important;color:var(--feed-ink)!important}
  .story-viewer .story-view:before,.story-viewer .story-view:after,.story-music-floating{animation:none!important}
 }
 </style>
+<style id="brilha-story-photo-clarity-fix">
+/* Corrige o véu colorido sobre a mídia: o gradiente fica somente na borda */
+.story-viewer .story-view:before{
+ background:linear-gradient(transparent,transparent) padding-box,
+ linear-gradient(125deg,#ff64ca,#ffb65d,#fff07b,#54eac9,#5b9cff,#bd70ff,#ff64ca) border-box!important;
+ opacity:.92!important;
+ box-shadow:0 0 5px #ff63d855,0 0 9px #55caff22!important;
+ filter:none!important;
+ mix-blend-mode:normal!important;
+}
+.story-viewer .story-view:after{
+ background:transparent!important;
+ mix-blend-mode:normal!important;
+ text-shadow:0 0 5px #fff,0 0 8px #ff75e866!important;
+}
+.story-viewer .story-shade{
+ background:linear-gradient(180deg,#08061170 0%,#08061110 18%,transparent 43%,#08061110 68%,#08061178 100%)!important;
+}
+.story-viewer .story-view>img,.story-viewer .story-view>video{
+ filter:none!important;
+ opacity:1!important;
+}
+</style>
