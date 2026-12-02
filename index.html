@@ -2187,4 +2187,65 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   transform:none!important;
 }
 
+
+/* Padronização definitiva: qualquer foto usada como avatar fica quadrada, centralizada e circular */
+img.avatar,
+.avatar>img,
+.profile-photo,
+.public-profile-avatar>img,
+.profile-avatar-wrap img,
+.settings-avatar-button img,
+.follow-list-identity>img,
+.friend-heart-photo>img,
+.babados-avatar-halo img,
+.babados-conversation-avatar img,
+.babados-popup-avatar img,
+.babados-story-ring img,
+.story-avatar img,
+.mention-option>img,
+.home-publish-avatar img,
+.story-comment-bubble .bubble-avatar,
+.explore-shout-user .avatar img,
+.comment .avatar img,
+.post-head .avatar img,
+.story .avatar img{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  flex:none!important;
+  transform:none!important;
+}
+.avatar,
+.profile-photo,
+.public-profile-avatar,
+.profile-avatar-wrap,
+.profile-avatar-wrap>button,
+.settings-avatar-button,
+.follow-list-identity>img,
+.follow-list-identity .avatar,
+.friend-heart-photo,
+.babados-avatar-halo,
+.babados-conversation-avatar,
+.babados-popup-avatar,
+.babados-story-ring,
+.story-avatar,
+.mention-option>img,
+.home-publish-avatar .avatar,
+.story-comment-bubble .bubble-avatar{
+  box-sizing:border-box!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+}
+
 </style>
