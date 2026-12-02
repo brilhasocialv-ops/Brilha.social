@@ -2052,4 +2052,60 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   .feed-screen .feed-section-label span{font-size:12px!important}
 }
 .avatar img,.profile-photo,.public-profile-avatar img,.settings-avatar-button>img,.profile-avatar-wrap>button>img,.follow-list-identity>img,.friend-heart-photo>img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%!important;overflow:hidden}.avatar,.public-profile-avatar,.settings-avatar-button,.profile-avatar-wrap>button,.follow-list-identity .avatar,.friend-heart-photo{border-radius:50%;overflow:hidden}.profile-name-link{cursor:pointer;pointer-events:auto}.profile-name-link:hover{text-decoration:underline;text-decoration-color:#c18ae9;text-underline-offset:3px}
+
+/* Correção global: fotos de perfil sempre circulares, sem deformação ou compressão */
+.avatar,
+.profile-photo,
+.public-profile-avatar,
+.settings-avatar-button,
+.profile-avatar-wrap,
+.profile-avatar-wrap>button,
+.follow-list-identity .avatar,
+.follow-list-identity>img,
+.friend-heart-photo,
+.friend-heart-photo>img,
+.babados-avatar-halo,
+.babados-conversation-avatar,
+.babados-popup-avatar,
+.babados-story-ring,
+.story-avatar,
+.mention-option>img,
+.mention-option>.avatar,
+.home-publish-avatar .avatar,
+.story-comment-bubble .bubble-avatar{
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden;
+  flex-shrink:0!important;
+}
+.avatar>img,
+.profile-photo,
+.public-profile-avatar>img,
+.settings-avatar-button>img,
+.settings-avatar-button .avatar>img,
+.profile-avatar-wrap>button>img,
+.profile-avatar-wrap .avatar>img,
+.follow-list-identity>img,
+.follow-list-identity .avatar>img,
+.friend-heart-photo>img,
+.babados-avatar-halo img,
+.babados-conversation-avatar>img,
+.babados-popup-avatar>img,
+.babados-story-ring>img,
+.story-avatar img,
+.mention-option>img,
+.home-publish-avatar .avatar>img{
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%;
+  min-height:100%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:50%!important;
+}
+
 </style>
