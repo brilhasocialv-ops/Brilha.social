@@ -2148,4 +2148,43 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   clip-path:circle(50% at 50% 50%)!important;
 }
 
+
+/* Feed: centraliza a foto dentro do aro circular ao lado do nome */
+.feed-screen .post-head>.avatar{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 53px!important;
+  width:53px!important;
+  height:53px!important;
+  min-width:53px!important;
+  max-width:53px!important;
+  min-height:53px!important;
+  max-height:53px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:var(--feed-rainbow)!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .post-head>.avatar>img{
+  position:absolute!important;
+  inset:2px!important;
+  display:block!important;
+  width:calc(100% - 4px)!important;
+  height:calc(100% - 4px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:50% 50%!important;
+  border:2px solid #fff!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  transform:none!important;
+}
+
 </style>
