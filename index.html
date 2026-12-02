@@ -2108,4 +2108,44 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   border-radius:50%!important;
 }
 
+
+/* Feed: avatar de autor e stories sempre em círculo perfeito */
+.feed-screen .post-head>.avatar{
+  box-sizing:border-box!important;
+  display:block!important;
+  flex:0 0 53px!important;
+  width:53px!important;
+  min-width:53px!important;
+  max-width:53px!important;
+  height:53px!important;
+  min-height:53px!important;
+  max-height:53px!important;
+  aspect-ratio:1/1!important;
+  padding:2px!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .post-head>.avatar>img{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .story .avatar,
+.feed-screen .story .avatar>img{
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+
 </style>
