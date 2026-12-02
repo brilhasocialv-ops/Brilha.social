@@ -2014,4 +2014,41 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   .feed-screen .stories{width:100%;max-width:100%;margin-left:0!important;margin-right:0!important}
   .feed-screen .post{width:100%;max-width:100%;min-width:0}
 }
+
+/* Feed: tipografia mais legível e proteção contra corte lateral */
+.feed-screen,
+.feed-screen button,
+.feed-screen small,
+.feed-screen input,
+.feed-screen textarea{
+  font-family:"Trebuchet MS",Arial,sans-serif!important;
+}
+.feed-screen .feed-eyebrow{font-size:10px;letter-spacing:1px}
+.feed-screen .feed-welcome h1{font-size:26px}
+.feed-screen .feed-welcome p{font-size:12px;line-height:1.5}
+.feed-screen .feed-section-label b{font-size:15px}
+.feed-screen .feed-section-label span{font-size:11px;line-height:1.4}
+.feed-screen .story{font-size:12px!important}
+.feed-screen .home-publish-prompt b{font-size:13px!important}
+.feed-screen .home-publish-prompt small{font-size:11px!important}
+.feed-screen .post{overflow-wrap:anywhere}
+.feed-screen .post p,
+.feed-screen .post h1,
+.feed-screen .post h2,
+.feed-screen .post h3,
+.feed-screen .post span,
+.feed-screen .post b{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:850px){
+  .feed-screen .feed-welcome{gap:9px;padding-right:17px}
+  .feed-screen .feed-welcome h1{font-size:24px}
+  .feed-screen .feed-welcome p{font-size:12px}
+  .feed-screen .feed-section-label{gap:7px}
+  .feed-screen .feed-section-label b{font-size:15px}
+  .feed-screen .feed-section-label span{font-size:10px;flex-basis:46%}
+  .feed-screen .post{overflow:hidden}
+}
 </style>
