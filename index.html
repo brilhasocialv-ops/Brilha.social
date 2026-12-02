@@ -1187,54 +1187,68 @@ function toggleChatEmojiPicker(id){const el=document.getElementById('chatEmojiPi
 async function deleteChatMessage(id){if(!confirm('Apagar esta mensagem?'))return;try{const {error}=await cloud.from('messages').delete().eq('id',id).eq('sender_id',state.current);if(error)throw error;const {data:{user}}=await cloud.auth.getUser();await loadCloudState(user);render();toast('Mensagem apagada.')}catch(err){toast(err.message||'Não foi possível apagar a mensagem.')}}
 async function sendChat(e,email){
 e.preventDefault();
-const form=e.currentTarget,input=form.querySelector('#chatText'),button=form.querySelector('button[type="submit"]'),body=(input?.value||'').trim();
+const form=e.currentTarget,input=form?.querySelector('#chatText'),button=form?.querySelector('button[type="submit"]'),body=(input?.value||'').trim();
 if(!body)return;
 if(body.length>1000){toast('Sua mensagem deve ter até 1.000 caracteres.');return}
-if(button){button.disabled=true;button.textContent='Enviando…'}
 const recipient=email||window.brilhaChatWith||null;
-let conversationId=window.brilhaConversationId||null;
-let createdConversation=false;
+if(!window.brilhaConversationId&&!recipient){toast('Não foi possível identificar esta conversa.');return}
+if(button){button.disabled=true;button.textContent='Enviando…'}
+let conversationId=window.brilhaConversationId||null,createdConversation=false,createdMemberships=false;
+const originPage=page;
 try{
-  if(!conversationId&&!recipient)throw new Error('Não foi possível identificar esta conversa.');
   if(!conversationId){
     const existing=(state.conversations||[]).find(c=>!c.is_group&&c.members.includes(state.current)&&c.members.includes(recipient));
     conversationId=existing?.id||null;
     if(!conversationId){
-      const {data:c,error:ce}=await cloud.from('conversations').insert({created_by:state.current}).select('id').single();
-      if(ce)throw ce;
-      conversationId=c.id;createdConversation=true;
-      const {error:meErr}=await cloud.from('conversation_members').insert([{conversation_id:conversationId,user_id:state.current},{conversation_id:conversationId,user_id:recipient}]);
-      if(meErr)throw meErr;
+      const {data:created,error:createError}=await cloud.from('conversations').insert({created_by:state.current}).select('id').single();
+      if(createError)throw createError;
+      if(!created?.id)throw new Error('A conversa não foi criada. Tente novamente.');
+      conversationId=created.id;createdConversation=true;
+      const {error:membersError}=await cloud.from('conversation_members').insert([
+        {conversation_id:conversationId,user_id:state.current},
+        {conversation_id:conversationId,user_id:recipient}
+      ]);
+      if(membersError)throw membersError;
+      createdMemberships=true;
     }
   }
-  const {error:messageError}=await cloud.from('messages').insert({conversation_id:conversationId,sender_id:state.current,body});
+  const {data:savedMessage,error:messageError}=await cloud.from('messages').insert({
+    conversation_id:conversationId,sender_id:state.current,body
+  }).select('id,created_at').single();
   if(messageError)throw messageError;
-  const now=new Date();
+  if(!savedMessage?.id)throw new Error('O banco não confirmou o envio da mensagem.');
+  const now=savedMessage.created_at?new Date(savedMessage.created_at):new Date();
   state.conversations=state.conversations||[];
-  if(!state.conversations.some(c=>c.id===conversationId)){
-    state.conversations.push({id:conversationId,members:[state.current,recipient].filter(Boolean),is_group:false});
+  let conversation=state.conversations.find(item=>item.id===conversationId);
+  if(!conversation){
+    conversation={id:conversationId,members:[state.current,recipient].filter(Boolean),is_group:false};
+    state.conversations.push(conversation);
   }
   state.messages=state.messages||[];
-  state.messages.push({id:'local-'+now.getTime(),key:recipient?chatKey(state.current,recipient):'',from:state.current,text:body,when:now.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),conversation_id:conversationId,createdAt:now.toISOString(),reactions:[]});
-  window.brilhaChatTab='conversations';window.brilhaChatWith=recipient;window.brilhaConversationId=conversationId;page='messages';
-  if(input)input.value='';
+  state.messages.push({
+    id:savedMessage.id,key:recipient?chatKey(state.current,recipient):'',
+    from:state.current,text:body,
+    when:now.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+    conversation_id:conversationId,createdAt:now.toISOString(),reactions:[]
+  });
+  window.brilhaChatTab='conversations';
+  window.brilhaChatWith=recipient||window.brilhaChatWith;
+  window.brilhaConversationId=conversationId;
+  page=originPage;
   try{markBabadosConversationRead(conversationId)}catch(readError){console.warn('Falha ao marcar leitura:',readError)}
-  const messagesBox=document.getElementById('chatMessages');
-  if(messagesBox){
-    messagesBox.querySelector('.chat-empty')?.remove();
-    const bubble=document.createElement('div');
-    bubble.className='chat-bubble mine';
-    bubble.innerHTML='<div class="chat-bubble-text">'+esc(body)+'</div><div class="chat-bubble-actions"><small>Você · '+esc(now.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))+'</small></div>';
-    messagesBox.appendChild(bubble);
-    messagesBox.scrollTop=messagesBox.scrollHeight;
-  }
+  if(input)input.value='';
+  render();
+  requestAnimationFrame(()=>{const box=document.getElementById('chatMessages');if(box)box.scrollTop=box.scrollHeight});
   toast('Mensagem enviada! ✨');
 }catch(err){
   console.error('Falha ao enviar mensagem no Babados:',err);
   if(createdConversation&&conversationId){
-    try{await cloud.from('conversation_members').delete().eq('conversation_id',conversationId);await cloud.from('conversations').delete().eq('id',conversationId)}catch(cleanupError){console.warn('Não foi possível limpar conversa incompleta:',cleanupError)}
+    try{
+      if(createdMemberships)await cloud.from('conversation_members').delete().eq('conversation_id',conversationId);
+      await cloud.from('conversations').delete().eq('id',conversationId);
+    }catch(cleanupError){console.warn('Falha ao limpar conversa incompleta:',cleanupError)}
   }
-  toast(err.message||'Não foi possível enviar a mensagem. Tente novamente.');
+  toast(err?.message||'Não foi possível enviar a mensagem. Tente novamente.');
 }finally{
   if(button&&button.isConnected){button.disabled=false;button.textContent='Enviar'}
 }
