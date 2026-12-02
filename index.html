@@ -2424,12 +2424,13 @@ img.avatar,
   max-width:none!important;max-height:none!important;object-position:center center!important;
 }
 
+
 /* Auditoria global de avatares: um único enquadramento circular em todas as áreas */
 :is(.avatar,.profile-photo,.public-profile-avatar,.profile-avatar-wrap,.settings-avatar-button,
 .story-avatar,.story-thumb,.story-ring,.babados-avatar-halo,.babados-conversation-avatar,
-.babados-popup-avatar,.babados-story-ring,.friend-heart-photo,.mention-option,
-.comment-avatar,.home-publish-avatar,.create-user-chip,.create-caption-row,
-.follow-list-identity,.explore-shout-user,.post-head,.profile-head,.suggest) {
+.babados-popup-avatar,.babados-story-ring,.friend-heart-photo,.comment-avatar,
+.home-publish-avatar,.create-user-chip,.create-caption-row,.follow-list-identity,
+.explore-shout-user,.post-head,.profile-head,.suggest) {
   box-sizing:border-box!important;
 }
 :is(.avatar,.profile-photo,.story-thumb,.story-ring,.babados-avatar-halo,
@@ -2445,7 +2446,7 @@ img.avatar,
 :is(.avatar,.profile-photo,.public-profile-avatar,.profile-avatar-wrap,
 .settings-avatar-button,.story-avatar,.story-thumb,.story-ring,
 .babados-avatar-halo,.babados-conversation-avatar,.babados-popup-avatar,
-.babados-story-ring,.friend-heart-photo,.mention-option,.comment-avatar,
+.babados-story-ring,.friend-heart-photo,.comment-avatar,
 .home-publish-avatar,.create-user-chip,.create-caption-row,
 .follow-list-identity,.explore-shout-user,.post-head,.profile-head,.suggest) img {
   display:block!important;
@@ -2466,12 +2467,9 @@ img.avatar,
   margin:0!important;
   flex:none!important;
 }
-:is(.follow-list-identity,.mention-option) > img {
-  width:42px!important;
-  height:42px!important;
-  min-width:42px!important;
-  min-height:42px!important;
-}
+/* Imagens soltas dentro de listas são avatares de tamanho fixo, não do tamanho da linha */
+.follow-list-identity>img {width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+.mention-option>img {width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
 :is(.avatar,.profile-photo,.profile-avatar-wrap>button,.public-profile-avatar,
 .settings-avatar-button,.story-avatar,.story-thumb,.story-ring,
 .babados-avatar-halo,.babados-conversation-avatar,.babados-popup-avatar,
