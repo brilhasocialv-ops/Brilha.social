@@ -1398,3 +1398,50 @@ if ("serviceWorker" in navigator) {
   text-shadow:none!important;
 }
 </style>
+
+
+<style>
+/* Story Spotify — cápsula no formato da referência enviada */
+.story-viewer .story-music-inline{
+  position:absolute!important;
+  top:132px!important;left:22px!important;right:44px!important;
+  z-index:12!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;gap:9px!important;
+  width:auto!important;height:48px!important;min-height:48px!important;
+  flex:0 0 48px!important;padding:0 10px!important;overflow:hidden!important;
+  border:1px solid rgba(236,145,255,.82)!important;
+  border-radius:999px!important;
+  background:linear-gradient(105deg,rgba(34,24,48,.48),rgba(45,33,55,.34) 52%,rgba(34,24,48,.46))!important;
+  box-shadow:0 0 3px rgba(255,255,255,.62),0 0 9px rgba(221,112,255,.48),inset 0 1px 2px rgba(255,255,255,.26)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.story-viewer .story-music-note{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:20px!important;flex:0 0 20px!important;
+  color:#67e8e2!important;font-size:22px!important;line-height:1!important;
+  opacity:1!important;text-shadow:0 0 7px rgba(87,226,230,.45)!important;
+}
+.story-viewer .story-music-inline .story-music-frame{
+  position:relative!important;top:0!important;left:0!important;
+  display:block!important;min-width:0!important;width:calc(100% - 29px)!important;
+  max-width:none!important;height:80px!important;flex:1 1 auto!important;
+  overflow:hidden!important;border:0!important;border-radius:10px!important;
+  transform:none!important;background:transparent!important;
+}
+.story-viewer .story-music-inline .story-music-frame iframe{
+  display:block!important;width:100%!important;height:80px!important;
+  min-width:0!important;max-width:none!important;border:0!important;
+  border-radius:10px!important;transform:scaleY(.60)!important;
+  transform-origin:top left!important;
+}
+@media(max-width:390px){
+  .story-viewer .story-music-inline{
+    top:132px!important;left:20px!important;right:42px!important;
+    height:46px!important;min-height:46px!important;flex-basis:46px!important;
+    gap:7px!important;padding:0 8px!important;
+  }
+  .story-viewer .story-music-note{width:18px!important;flex-basis:18px!important;font-size:20px!important}
+  .story-viewer .story-music-inline .story-music-frame{width:calc(100% - 25px)!important;height:80px!important}
+}
+</style>
