@@ -1220,7 +1220,15 @@ try{
   window.brilhaChatTab='conversations';window.brilhaChatWith=recipient;window.brilhaConversationId=conversationId;page='messages';
   if(input)input.value='';
   try{markBabadosConversationRead(conversationId)}catch(readError){console.warn('Falha ao marcar leitura:',readError)}
-  try{render()}catch(renderError){console.error('Falha ao atualizar a tela do chat:',renderError);toast('Mensagem enviada. A conversa será atualizada ao reabrir Babados.');return}
+  const messagesBox=document.getElementById('chatMessages');
+  if(messagesBox){
+    messagesBox.querySelector('.chat-empty')?.remove();
+    const bubble=document.createElement('div');
+    bubble.className='chat-bubble mine';
+    bubble.innerHTML='<div class="chat-bubble-text">'+esc(body)+'</div><div class="chat-bubble-actions"><small>Você · '+esc(now.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))+'</small></div>';
+    messagesBox.appendChild(bubble);
+    messagesBox.scrollTop=messagesBox.scrollHeight;
+  }
   toast('Mensagem enviada! ✨');
 }catch(err){
   console.error('Falha ao enviar mensagem no Babados:',err);
