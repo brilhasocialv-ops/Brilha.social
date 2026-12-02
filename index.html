@@ -1315,4 +1315,29 @@ if ("serviceWorker" in navigator) {
 .post .photo-expiry-countdown b{font:inherit;font-weight:400;color:inherit;font-variant-numeric:tabular-nums}
 </style>
 
+
+<style>
+/* Player do Spotify nos Stories: cartão próprio, sem recorte do controle */
+.story-viewer .story-music-inline{
+  position:absolute!important;top:66px!important;left:14px!important;right:auto!important;
+  z-index:12!important;display:flex!important;align-items:center!important;gap:7px!important;
+  width:min(270px,calc(100% - 28px))!important;height:88px!important;flex:0 0 auto!important;
+  box-sizing:border-box!important;padding:4px 7px!important;overflow:visible!important;
+  border:1px solid #ffffff55!important;border-radius:16px!important;
+  background:linear-gradient(135deg,#171323ed,#30233de8)!important;
+  box-shadow:0 8px 24px #0005, inset 0 1px #ffffff24!important;
+  backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+}
+.story-viewer .story-music-note{font-size:20px!important;color:#8fe8d4!important;flex:0 0 auto!important}
+.story-viewer .story-music-inline .story-music-frame{
+  display:block!important;width:228px!important;max-width:calc(100% - 29px)!important;
+  height:80px!important;flex:1 1 auto!important;transform:none!important;
+  transform-origin:center!important;border:0!important;border-radius:11px!important;
+  overflow:hidden!important;pointer-events:auto!important;background:transparent!important;
+}
+@media(max-width:390px){
+  .story-viewer .story-music-inline{top:64px!important;width:min(250px,calc(100% - 24px))!important;left:12px!important;height:88px!important}
+  .story-viewer .story-music-inline .story-music-frame{width:208px!important}
+}
+</style>
 </body></html>
