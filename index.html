@@ -1296,7 +1296,7 @@ function viewStory(id){
  let groupIndex=storyGroups.findIndex(group=>group.some(p=>p.id===id));
  if(groupIndex<0)return;
  let storyList=storyGroups[groupIndex],index=Math.max(0,storyList.findIndex(x=>x.id===id)),touchStartX=0,touchStartY=0;
- let layer=document.querySelector('.story-viewer');if(!layer){layer=document.createElement('div');layer.className='story-viewer';document.body.appendChild(layer)}
+ let layer=document.querySelector('.story-viewer');if(!layer){layer=document.createElement('div');layer.className='story-viewer';document.body.appendChild(layer)}layer.style.cssText='position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:100vw!important;height:100dvh!important;background:#090711f5!important';
  function stopStorySpotify(){layer.querySelectorAll('.story-music-frame').forEach(frame=>{if(frame.__spotifyController){try{frame.__spotifyController.pause();frame.__spotifyController.destroy()}catch(e){}frame.__spotifyController=null}frame.innerHTML='';frame.removeAttribute('data-spotify-mounted');});}
  function move(next){
   stopStorySpotify();
@@ -2324,6 +2324,61 @@ img.avatar,
   border-radius:50%!important;
   clip-path:circle(50% at 50% 50%)!important;
   transform:none!important;
+}
+
+
+/* Fotos de perfil: círculo perfeito e enquadramento central em qualquer tela */
+:is(.avatar,.profile-photo,.public-profile-avatar,.profile-avatar-wrap,.settings-avatar-button,.follow-list-identity,.friend-heart-photo,.babados-avatar-halo,.babados-conversation-avatar,.babados-popup-avatar,.babados-story-ring,.story-avatar,.home-publish-avatar,.mention-option) {
+  aspect-ratio:1/1!important;
+}
+:is(.avatar,.profile-photo,.public-profile-avatar,.profile-avatar-wrap,.settings-avatar-button,.follow-list-identity>img,.friend-heart-photo,.babados-avatar-halo,.babados-conversation-avatar,.babados-popup-avatar,.babados-story-ring,.story-avatar,.home-publish-avatar .avatar,.mention-option>img) {
+  border-radius:50%!important;
+  overflow:hidden!important;
+}
+:is(.avatar>img,img.avatar,.profile-photo,.public-profile-avatar>img,.profile-avatar-wrap img,.settings-avatar-button img,.follow-list-identity>img,.friend-heart-photo>img,.babados-avatar-halo img,.babados-conversation-avatar img,.babados-popup-avatar img,.babados-story-ring>img,.story-avatar img,.home-publish-avatar img,.mention-option>img) {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:50% 50%!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  flex:none!important;
+  transform:none!important;
+}
+
+/* Recupera a abertura dos Stories acima de qualquer camada do aplicativo */
+.story-viewer{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483000!important;
+  display:grid!important;
+  place-items:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  width:100vw!important;
+  height:100dvh!important;
+  background:#090711f5!important;
+}
+.story-viewer .story-view{
+  position:relative!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  z-index:1!important;
+}
+.story-viewer .story-hit,
+.story-viewer .story-close,
+.story-viewer .story-inline-comment,
+.story-viewer .story-action-rail{
+  pointer-events:auto!important;
 }
 
 </style>
