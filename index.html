@@ -1166,7 +1166,7 @@ const directItems=state.conversations.filter(c=>!c.is_group&&c.members.includes(
 const lastMessage=conv=>{const list=(state.messages||[]).filter(m=>m.conversation_id===conv.id);return list[list.length-1]||null};
 const timeRank=conv=>{const list=state.messages||[];for(let i=list.length-1;i>=0;i--)if(list[i].conversation_id===conv.id)return i;return -1};
 const sortedItems=(tab==='groups'?groupItems:directItems).slice().sort((a,b)=>timeRank(b)-timeRank(a));
-const cards=sortedItems.map(conv=>{const last=lastMessage(conv),other=conv.is_group?null:users.find(u=>conv.members.includes(u.id)&&u.id!==state.current),name=conv.is_group?(conv.name||'Grupo Brilha'):(other?.name||'Conversa'),photo=other?.photo,preview=last?(last.from===state.current?'Você: ':'')+last.text:'Comece uma conversa ✨',time=last?.when||'Agora',pinned=!!conv.is_pinned,muted=!!conv.is_muted;return `<button class="babados-conversation" type="button" onclick='${conv.is_group?'openGroupChat':'openChat'}(${JSON.stringify(conv.is_group?conv.id:other?.id||'')})'><span class="babados-conversation-avatar ${conv.is_group?'group':''}'>${conv.is_group?'<span>👥</span>':photo?`<img src="${esc(photo)}" alt="Foto de ${esc(name)}">`:`<span>${esc(initials(name))}</span>`}</span><span class="babados-conversation-copy"><b>${esc(name)}${conv.is_group?' 🌈':''}</b><small>${esc(preview)}</small></span><span class="babados-conversation-meta"><time>${esc(time)}</time>${pinned?'<span class="babados-pin" aria-label="Conversa fixada">📌</span>':muted?'<span class="babados-muted" aria-label="Conversa silenciada">♧</span>':last&&last.from===state.current?'<span class="babados-check">✓✓</span>':''}</span></button>`}).join('');
+const cards=sortedItems.map(conv=>{const last=lastMessage(conv),other=conv.is_group?null:users.find(u=>conv.members.includes(u.id)&&u.id!==state.current),name=conv.is_group?(conv.name||'Grupo Brilha'):(other?.name||'Conversa'),photo=other?.photo,preview=last?(last.from===state.current?'Você: ':'')+last.text:'Comece uma conversa ✨',time=last?.when||'Agora',pinned=!!conv.is_pinned,muted=!!conv.is_muted,groupUsers=conv.is_group?conv.members.filter(id=>id!==state.current).map(id=>users.find(u=>u.id===id)).filter(Boolean).slice(0,3):[],avatar=conv.is_group?`<span class="babados-group-stack">${groupUsers.map((u,i)=>`<span class="babados-group-face face-${i+1}">${u.photo?`<img src="${esc(u.photo)}" alt="">`:`<span>${esc(initials(u.name))}</span>`}</span>`).join('')||'<span class="babados-group-empty">👥</span>'}</span>`:photo?`<img src="${esc(photo)}" alt="Foto de ${esc(name)}" loading="lazy">`:`<span>${esc(initials(name))}</span>`;return `<button class="babados-conversation" type="button" onclick='${conv.is_group?'openGroupChat':'openChat'}(${JSON.stringify(conv.is_group?conv.id:other?.id||'')})'><span class="babados-avatar-halo"><span class="babados-conversation-avatar ${conv.is_group?'group':''}">${avatar}</span><i class="babados-avatar-sparkle">✦</i></span><span class="babados-conversation-copy"><b>${esc(name)}${conv.is_group?' 🌈':''}</b><small>${esc(preview)}</small></span><span class="babados-conversation-meta"><time>${esc(time)}</time>${pinned?'<span class="babados-pin" aria-label="Conversa fixada">📌</span>':muted?'<span class="babados-muted" aria-label="Conversa silenciada">♧</span>':last&&last.from===state.current?'<span class="babados-check">✓✓</span>':''}</span></button>`}).join('');
 const storyById=new Map((state.stories||[]).map(s=>[s.email,s]));
 const contactIds=[];sortedItems.forEach(conv=>{if(conv.is_group)return;const id=conv.members.find(x=>x!==state.current);if(id&&!contactIds.includes(id))contactIds.push(id)});
 const storyIds=(state.stories||[]).map(s=>s.email).filter(id=>id!==state.current&&!contactIds.includes(id));
@@ -1732,6 +1732,40 @@ body.theme-sigilosa .babados-heading h1,body.theme-sigilosa .babados-heading p,b
 body.theme-sigilosa .babados-conversation{background:linear-gradient(110deg,#211d35,#29223b)!important;border-color:#51456f!important}
 body.theme-sigilosa .babados-tabs button:not(.active){background:#211e36!important;color:#f5f0ff!important;border-color:#494064!important}
 body.theme-sigilosa .babados-story b{color:#f5f0ff}
+
+
+/* Babados: avatar real em moldura 3D holográfica e reflexo animado */
+.babados-conversation{position:relative!important;isolation:isolate;overflow:hidden!important;background:linear-gradient(135deg,#fff 0%,#fffaff 52%,#f7f1ff 100%)!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 9px 20px rgba(91,62,130,.12),0 2px 5px rgba(91,62,130,.07),inset 0 1px 0 #fff!important;transform:translateZ(0);transition:transform .22s ease,box-shadow .22s ease!important}
+.babados-conversation:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.08) 47%,transparent 63%);transform:translateX(-125%);animation:babadosCardGleam 6.5s ease-in-out infinite;z-index:0}
+.babados-conversation:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(125deg,rgba(255,181,221,.78),rgba(255,255,255,.9),rgba(137,224,255,.68),rgba(201,164,255,.72),rgba(255,224,156,.78));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.65;z-index:0}
+.babados-conversation>*{position:relative;z-index:1}
+.babados-conversation:active{transform:scale(.985)!important;box-shadow:0 4px 12px rgba(91,62,130,.15),inset 0 1px 0 #fff!important}
+.babados-avatar-halo{position:relative;isolation:isolate;flex:0 0 68px;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(from var(--babados-angle,0deg),#ffb5d9,#fff1a8,#9ee9ca,#91ddf8,#c6a7ff,#f2b2e6,#ffb5d9);box-shadow:0 3px 9px rgba(114,76,153,.18),0 0 0 3px rgba(255,255,255,.9),0 0 14px rgba(191,137,241,.24);animation:babadosHaloRotate 9s linear infinite}
+.babados-avatar-halo:before{content:"";position:absolute;inset:2px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.04) 42%,rgba(255,255,255,.42));z-index:0}
+.babados-avatar-halo:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(255,255,255,.78);box-shadow:0 0 8px rgba(180,137,255,.3),inset 0 0 5px rgba(255,255,255,.8);z-index:2;pointer-events:none}
+.babados-conversation-avatar{position:relative!important;z-index:1;width:62px!important;height:62px!important;flex:none!important;padding:2px!important;overflow:hidden!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#f7edff)!important;box-shadow:inset 0 1px 3px rgba(86,57,121,.12),0 2px 4px rgba(79,49,111,.1)!important}
+.babados-conversation-avatar:before{display:none!important}
+.babados-conversation-avatar>img,.babados-conversation-avatar>span:not(.babados-group-stack){display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border:2px solid #fff!important;border-radius:50%!important;background:linear-gradient(135deg,#ffd35b,#55cde0,#a45be7)!important}
+.babados-conversation-avatar>span:not(.babados-group-stack){display:grid!important;place-items:center!important;color:#fff!important;font-weight:850!important}
+.babados-avatar-sparkle{position:absolute;right:-2px;top:-3px;font-style:normal;font-size:13px;color:#fff8c9;text-shadow:0 0 5px #c17cff,0 0 10px #8deaff;z-index:4;animation:babadosSparkle 2.2s ease-in-out infinite}
+.babados-group-stack{position:relative!important;display:block!important;width:100%!important;height:100%!important;border:0!important;background:transparent!important}
+.babados-group-face{position:absolute!important;display:block!important;width:36px!important;height:36px!important;overflow:hidden!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 2px 5px rgba(49,29,78,.22)!important;background:linear-gradient(135deg,#ffd35b,#55cde0,#a45be7)!important}
+.babados-group-face img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.babados-group-face>span{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;color:#fff!important;font-size:11px!important;font-weight:800!important}
+.babados-group-face.face-1{left:2px;top:3px;z-index:3}
+.babados-group-face.face-2{right:2px;top:3px;z-index:2}
+.babados-group-face.face-3{left:13px;bottom:0;z-index:4}
+.babados-group-empty{position:absolute;inset:0;display:grid!important;place-items:center!important;border:0!important;background:linear-gradient(135deg,#ffce68,#65d5df,#ad76ed)!important;color:#fff!important;font-size:27px!important}
+.babados-conversation-copy b{color:#20172f!important;text-shadow:0 1px 0 #fff}
+.babados-conversation-copy small{color:#40374a!important}
+.babados-conversation-meta time{color:#8b8295!important}
+@keyframes babadosHaloRotate{to{--babados-angle:360deg}}
+@property --babados-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes babadosCardGleam{0%,55%{transform:translateX(-125%);opacity:0}65%{opacity:.8}82%,100%{transform:translateX(125%);opacity:0}}
+@keyframes babadosSparkle{0%,100%{opacity:.45;transform:scale(.78) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.babados-conversation:before,.babados-avatar-halo,.babados-avatar-sparkle{animation:none!important}}
+body.theme-sigilosa .babados-conversation{background:linear-gradient(135deg,#211b35,#2a2140)!important;border-color:#57436e!important;box-shadow:0 9px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12)!important}
+body.theme-sigilosa .babados-conversation-copy b,body.theme-sigilosa .babados-conversation-copy small{color:#f7f0ff!important}
 
 </style>
 
