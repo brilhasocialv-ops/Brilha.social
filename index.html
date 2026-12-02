@@ -2387,4 +2387,40 @@ img.avatar,
 .profile-identity .profile-avatar-wrap{width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:visible!important;flex:none!important}
 .profile-identity .profile-avatar-wrap>button{border-radius:50%!important;overflow:hidden!important}
 .profile-identity .profile-avatar-wrap>button>img{object-fit:cover!important;object-position:center center!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important}
+
+/* Correção final de enquadramento: avatar circular real, foto preenchendo e centralizada */
+.avatar,.profile-avatar-wrap,.profile-avatar-wrap>button,.profile-photo,.public-profile-avatar,
+.settings-avatar-button,.follow-list-identity .avatar,.friend-heart-photo,.babados-avatar-halo,
+.babados-conversation-avatar,.babados-popup-avatar,.babados-story-ring,.story-avatar,
+.home-publish-avatar .avatar,.mention-option .avatar,.comment .avatar,.post-head .avatar,
+.feed-screen .stories .story>.avatar{
+  box-sizing:border-box!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+}
+.profile-identity .profile-avatar-wrap{width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important}
+.profile-identity .profile-avatar-wrap>button{
+  position:relative!important;display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;padding:0!important;border:4px solid #fff!important;
+  border-radius:50%!important;overflow:hidden!important;clip-path:circle(50% at 50% 50%)!important;
+}
+.avatar>img,.avatar img,img.avatar,.profile-identity .profile-avatar-wrap>button>img,
+.profile-photo,.public-profile-avatar>img,.settings-avatar-button img,
+.follow-list-identity>img,.friend-heart-photo>img,.babados-avatar-halo img,
+.babados-conversation-avatar img,.babados-popup-avatar img,.babados-story-ring img,
+.story-avatar img,.home-publish-avatar img,.mention-option>img,.comment .avatar img,
+.post-head .avatar img,.feed-screen .stories .story>.avatar>img{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:50% 50%!important;
+  border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
+  transform:none!important;rotate:none!important;scale:none!important;
+  margin:0!important;float:none!important;
+}
+.profile-identity .profile-avatar-wrap>button>img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-position:center center!important;
+}
 </style>
