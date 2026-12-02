@@ -1164,13 +1164,22 @@ const tab=window.brilhaChatTab||'conversations';
 const groupItems=state.conversations.filter(c=>c.is_group&&c.members.includes(state.current));
 const directItems=state.conversations.filter(c=>!c.is_group&&c.members.includes(state.current));
 const lastMessage=conv=>{const list=(state.messages||[]).filter(m=>m.conversation_id===conv.id);return list[list.length-1]||null};
-const cards=(tab==='groups'?groupItems:directItems).map(conv=>{const last=lastMessage(conv),other=conv.is_group?null:users.find(u=>conv.members.includes(u.id)&&u.id!==state.current),name=conv.is_group?(conv.name||'Grupo Brilha'):(other?.name||'Conversa'),photo=other?.photo,preview=last?(last.from===state.current?'Você: ':'')+last.text:'Comece uma conversa ✨',time=last?.when||'Agora',isActive=conv.id===conversationId;return `<button class="babados-conversation ${isActive?'selected':''}" type="button" onclick='${conv.is_group?'openGroupChat':'openChat'}(${JSON.stringify(conv.is_group?conv.id:other?.id||'')})'><span class="babados-conversation-avatar ${conv.is_group?'group':''}'>${conv.is_group?'<span>👥</span>':photo?`<img src="${esc(photo)}" alt="">`:`<span>${esc(initials(name))}</span>`}</span><span class="babados-conversation-copy"><b>${esc(name)}${conv.is_group?' 🌈':''}</b><small>${esc(preview)}</small></span><span class="babados-conversation-meta"><time>${esc(time)}</time>${last&&last.from===state.current?'<span class="babados-check">✓✓</span>':''}</span></button>`}).join('');
-const storyUsers=[];(state.stories||[]).forEach(s=>{if(!storyUsers.some(u=>u.id===s.email)){const u=users.find(x=>x.id===s.email);if(u)storyUsers.push(u)}});
-const storyRow=storyUsers.slice(0,8).map(u=>`<button class="babados-story" type="button" onclick='openPublicProfile(${JSON.stringify(u.id)})'><span class="babados-story-ring">${u.photo?`<img src="${esc(u.photo)}" alt="">`:`<span>${esc(initials(u.name))}</span>`}<i></i></span><b>${esc((u.name||'').split(' ')[0])}</b></button>`).join('');
-const activeMarkup=active?`<div class="babados-chat-overlay" role="presentation" onclick="if(event.target===this)closeChat()"><section class="babados-chat-popup" role="dialog" aria-modal="true" aria-label="Conversa"><header class="babados-popup-head"><div class="babados-popup-user"><span class="babados-popup-avatar">${group?'👥':person?.photo?`<img src="${esc(person.photo)}" alt="">`:esc(initials(person?.name||'Pessoa'))}</span><span><b>${esc(group?group.name||'Grupo':person?.name||'Conversa')}</b><small>${group?(group.members.length+' participantes'):'@'+esc(person?.username||'brilhou')}</small></span></div><button class="babados-popup-close" type="button" onclick="closeChat()" aria-label="Fechar conversa">×</button></header><div class="chat-messages" id="chatMessages">${bubbles||'<p class="chat-empty">Puxe o primeiro babado! ✨</p>'}</div><form class="chat-compose babados-popup-compose" onsubmit="sendChat(event,${JSON.stringify(group?'':person?.id||'')})"><input class="field" id="chatText" maxlength="1000" placeholder="Manda um babado..." required><button class="primary">Enviar</button></form></section></div>`:tab==='requests'?'<div class="babados-empty"><span>💌</span><b>Seus pedidos aparecem aqui</b><small>Quando alguém interagir com você, você verá as novidades nesta área.</small></div>':`<section class="babados-list">${cards||`<div class="babados-empty"><span>💌</span><b>${tab==='groups'?'Seus grupos vão aparecer aqui':'Ainda não há conversas por aqui'}</b><small>${tab==='groups'?'Crie um grupo e reúna sua galera.':'Toque em uma pessoa para começar um babado!'}</small></div>`}</section>`;
-return `<section class="babados-page"><div class="babados-heading"><div><h1>Babados <span>💬💖</span></h1><p>Suas conversas, grupos e trocas em um só lugar.</p></div><button class="babados-create-group" type="button" onclick="openGroupCreator()"><span>＋</span> Criar grupo</button></div><div class="babados-tabs"><button class="${tab==='conversations'?'active':''}" onclick="setBabadosTab('conversations')">☏ Conversas</button><button class="${tab==='groups'?'active':''}" onclick="setBabadosTab('groups')">♧ Grupos</button><button class="${tab==='requests'?'active':''}" onclick="setBabadosTab('requests')">♙ Pedidos</button></div><section class="babados-stories"><div class="babados-story-strip"><button class="babados-story add" type="button" onclick="go('story')"><span class="babados-story-ring"><span>＋</span></span><b>Adicionar</b></button>${storyRow}</div></section>${activeMarkup}<p class="babados-footnote">✨ Um cantinho para conversar, compartilhar e ficar pertinho.</p></section>`;
+const timeRank=conv=>{const list=state.messages||[];for(let i=list.length-1;i>=0;i--)if(list[i].conversation_id===conv.id)return i;return -1};
+const sortedItems=(tab==='groups'?groupItems:directItems).slice().sort((a,b)=>timeRank(b)-timeRank(a));
+const cards=sortedItems.map(conv=>{const last=lastMessage(conv),other=conv.is_group?null:users.find(u=>conv.members.includes(u.id)&&u.id!==state.current),name=conv.is_group?(conv.name||'Grupo Brilha'):(other?.name||'Conversa'),photo=other?.photo,preview=last?(last.from===state.current?'Você: ':'')+last.text:'Comece uma conversa ✨',time=last?.when||'Agora',pinned=!!conv.is_pinned,muted=!!conv.is_muted;return `<button class="babados-conversation" type="button" onclick='${conv.is_group?'openGroupChat':'openChat'}(${JSON.stringify(conv.is_group?conv.id:other?.id||'')})'><span class="babados-conversation-avatar ${conv.is_group?'group':''}'>${conv.is_group?'<span>👥</span>':photo?`<img src="${esc(photo)}" alt="Foto de ${esc(name)}">`:`<span>${esc(initials(name))}</span>`}</span><span class="babados-conversation-copy"><b>${esc(name)}${conv.is_group?' 🌈':''}</b><small>${esc(preview)}</small></span><span class="babados-conversation-meta"><time>${esc(time)}</time>${pinned?'<span class="babados-pin" aria-label="Conversa fixada">📌</span>':muted?'<span class="babados-muted" aria-label="Conversa silenciada">♧</span>':last&&last.from===state.current?'<span class="babados-check">✓✓</span>':''}</span></button>`}).join('');
+const storyById=new Map((state.stories||[]).map(s=>[s.email,s]));
+const contactIds=[];sortedItems.forEach(conv=>{if(conv.is_group)return;const id=conv.members.find(x=>x!==state.current);if(id&&!contactIds.includes(id))contactIds.push(id)});
+const storyIds=(state.stories||[]).map(s=>s.email).filter(id=>id!==state.current&&!contactIds.includes(id));
+const circleIds=[...contactIds,...storyIds].slice(0,9);
+const circles=circleIds.map(id=>{const u=users.find(x=>x.id===id);if(!u)return '';const story=storyById.get(id);return `<button class="babados-story" type="button" onclick='${story?'openStoryByUser':'openChat'}' data-user-id="${esc(id)}"><span class="babados-story-ring">${u.photo?`<img src="${esc(u.photo)}" alt="">`:`<span>${esc(initials(u.name))}</span>`}${story?'<i></i>':''}</span><b>${esc((u.name||'').split(' ')[0])}</b></button>`}).join('');
+const requests=(state.notifications||[]).filter(n=>!n.read_at&&['follow_request','friend_request'].includes(n.notification_type)).length;
+const unreadChats=(state.notifications||[]).filter(n=>!n.read_at&&['new_message','message'].includes(n.notification_type)).length;
+const popup=active?`<div class="babados-chat-overlay" role="presentation" onclick="if(event.target===this)closeChat()"><section class="babados-chat-popup" role="dialog" aria-modal="true" aria-label="Conversa"><header class="babados-popup-head"><div class="babados-popup-user"><span class="babados-popup-avatar">${group?'👥':person?.photo?`<img src="${esc(person.photo)}" alt="">`:esc(initials(person?.name||'Pessoa'))}</span><span><b>${esc(group?group.name||'Grupo':person?.name||'Conversa')}</b><small>${group?(group.members.length+' participantes'):'@'+esc(person?.username||'brilhou')}</small></span></div><button class="babados-popup-close" type="button" onclick="closeChat()" aria-label="Fechar conversa">×</button></header><div class="chat-messages" id="chatMessages">${bubbles||'<p class="chat-empty">Puxe o primeiro babado! ✨</p>'}</div><form class="chat-compose babados-popup-compose" onsubmit="sendChat(event,${JSON.stringify(group?'':person?.id||'')})"><input class="field" id="chatText" maxlength="1000" placeholder="Manda um babado..." required><button class="primary">Enviar</button></form></section></div>`:'';
+const body=tab==='requests'?'<div class="babados-empty"><span>💌</span><b>Seus pedidos aparecem aqui</b><small>Quando alguém enviar um pedido de conexão, ele aparecerá nesta área.</small></div>':`<section class="babados-list">${cards||`<div class="babados-empty"><span>💌</span><b>${tab==='groups'?'Seus grupos vão aparecer aqui':'Ainda não há conversas por aqui'}</b><small>${tab==='groups'?'Crie um grupo e reúna sua galera.':'Toque em uma pessoa para começar um babado!'}</small></div>`}</section>`;
+return `<section class="babados-page"><div class="babados-heading"><div><h1>Babados <span>💬💖</span></h1><p>Suas conversas, grupos e trocas em um só lugar.</p></div></div><div class="babados-toolbar"><div class="babados-tabs"><button class="${tab==='conversations'?'active':''}" onclick="setBabadosTab('conversations')">☏ Conversas${unreadChats?`<i>${unreadChats}</i>`:''}</button><button class="${tab==='groups'?'active':''}" onclick="setBabadosTab('groups')">♧ Grupos</button><button class="${tab==='requests'?'active':''}" onclick="setBabadosTab('requests')">♙ Pedidos${requests?`<i>${requests}</i>`:''}</button></div><button class="babados-create-group" type="button" onclick="openGroupCreator()"><span>＋</span> Criar grupo</button></div><section class="babados-stories"><div class="babados-story-strip">${circles}<button class="babados-story add" type="button" onclick="go('story')"><span class="babados-story-ring"><span>＋</span></span><b>Adicionar</b></button></div></section>${body}<p class="babados-footnote">✨ Um cantinho para conversar, compartilhar e ficar pertinho.</p></section>${popup}`;
 }
 function setBabadosTab(tab){window.brilhaChatTab=tab;window.brilhaChatWith=null;window.brilhaConversationId=null;render()}
+function openStoryByUser(event){const id=event.currentTarget?.dataset?.userId;if(id){const story=(state.stories||[]).find(s=>s.email===id);if(story){openStory(story.id)}else openChat(id)}}
 
 function openChat(id){window.brilhaChatWith=id;window.brilhaConversationId=null;page='messages';render()}
 function openGroupChat(id){window.brilhaChatWith=null;window.brilhaConversationId=id;page='messages';render()}
@@ -1662,6 +1671,67 @@ body.theme-sigilosa .babados-tabs button:not(.active){background:#211e36;color:#
 body.theme-sigilosa .babados-chat-popup,body.theme-sigilosa .babados-popup-head,body.theme-sigilosa .babados-popup-compose{background:linear-gradient(145deg,#1b1930,#242039);border-color:#494064}
 body.theme-sigilosa .babados-popup-user b{color:#f5f0ff}
 body.theme-sigilosa .babados-popup-compose input{background:#211e36;color:#f5f0ff;border-color:#494064}
+
+
+/* Babados exterior — correspondência visual com a referência */
+.babados-page{padding:8px 0 110px!important;max-width:100%;color:#171321}
+.babados-heading{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:14px 2px 22px!important;gap:12px!important}
+.babados-heading h1{font-size:clamp(32px,7vw,42px)!important;line-height:1.05!important;letter-spacing:-1.3px!important;color:#191326!important;font-weight:900!important;margin:0!important}
+.babados-heading h1 span{font-size:.88em!important}
+.babados-heading p{font-size:14px!important;line-height:1.35!important;color:#292333!important;margin:10px 0 0!important}
+.babados-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px;min-width:0}
+.babados-tabs{display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;padding:3px 0 8px!important;overflow:visible!important;min-width:0}
+.babados-tabs button{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:11px 13px!important;border-radius:999px!important;background:#ffffffd9!important;border:1px solid #e9e2f0!important;color:#211b2b!important;font-size:13px!important;font-weight:800!important;box-shadow:0 4px 12px #47345a12!important}
+.babados-tabs button.active{color:#fff!important;background:linear-gradient(110deg,#a84fe9,#d54ed2)!important;border:1px solid #fff!important;box-shadow:0 0 0 2px #efd2ff,0 5px 14px #a74bd34a!important}
+.babados-tabs button i{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:50%;font-style:normal;background:#c800d1;color:#fff;font-size:11px}
+.babados-create-group{flex:none!important;display:flex!important;align-items:center;gap:5px;padding:11px 13px!important;border-radius:999px!important;background:linear-gradient(105deg,#ff8d65,#ffd24d 24%,#9add75 47%,#50cce0 69%,#8b70e9 86%,#df73c8)!important;color:#181326!important;font-size:13px!important;font-weight:850!important;border:2px solid #fff!important;box-shadow:0 4px 13px #b77ad544!important;white-space:nowrap}
+.babados-create-group span{font-size:19px;line-height:1}
+.babados-stories{margin:0 -2px 18px!important;padding:2px 0 18px!important;border-bottom:1px solid #eee8f4!important}
+.babados-story-strip{display:flex;align-items:flex-start;gap:13px!important;overflow-x:auto;scrollbar-width:none;padding:0 2px!important}
+.babados-story-strip::-webkit-scrollbar{display:none}
+.babados-story{flex:0 0 76px!important;width:76px;display:flex;flex-direction:column;align-items:center;gap:5px!important;padding:0;background:transparent;color:#171321;min-width:0}
+.babados-story-ring{width:76px!important;height:76px!important;padding:3px!important;display:grid;place-items:center;position:relative;border-radius:50%;background:conic-gradient(#ffb35e,#fff1a8,#8de4b8,#83d9ee,#bda3fa,#f5a8d6,#ffb35e)!important;box-shadow:0 3px 10px #7e55a622!important;isolation:isolate}
+.babados-story-ring:before{inset:-1px!important;opacity:.72!important;filter:blur(.3px)}
+.babados-story-ring img,.babados-story-ring>span{width:100%!important;height:100%!important;border:3px solid #fff!important;border-radius:50%!important;object-fit:cover!important;background:linear-gradient(135deg,#ffd35b,#55cde0,#a45be7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:21px}
+.babados-story-ring i{position:absolute;right:0;bottom:0;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#19d66b;z-index:2}
+.babados-story b{font-size:12px!important;max-width:76px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#181321}
+.babados-story.add .babados-story-ring{background:repeating-conic-gradient(from 0deg,#e8b75b 0 10deg,#fff 10deg 18deg,#75cfe0 18deg 29deg,#fff 29deg 36deg)!important}
+.babados-story.add .babados-story-ring>span{background:#fff!important;border:0!important;color:#8b4ad5!important;font-size:35px!important;font-weight:400!important}
+.babados-list{display:grid!important;gap:11px!important}
+.babados-conversation{width:100%;min-width:0;min-height:88px;display:flex;align-items:center;gap:13px;padding:12px 14px!important;border-radius:25px!important;text-align:left;color:#171321!important;background:linear-gradient(110deg,#ffffffed,#fffaffed)!important;border:1px solid #fff!important;box-shadow:0 7px 19px #5c46751b,0 0 0 1px #eee6f5!important;transition:transform .16s,box-shadow .16s!important}
+.babados-conversation:active{transform:scale(.99)}
+.babados-conversation-avatar{width:68px!important;height:68px!important;flex:0 0 68px!important;padding:3px!important;border-radius:50%!important;background:conic-gradient(#ffb35e,#fff1a8,#8de4b8,#83d9ee,#bda3fa,#f5a8d6,#ffb35e)!important;box-shadow:0 3px 9px #77518b20!important}
+.babados-conversation-avatar:before{inset:-1px!important;opacity:.7!important}
+.babados-conversation-avatar img,.babados-conversation-avatar>span{width:100%!important;height:100%!important;border-radius:50%!important;border:3px solid #fff!important;object-fit:cover!important;background:linear-gradient(135deg,#ffd35b,#55cde0,#a45be7);display:grid;place-items:center;color:#fff;font-weight:850}
+.babados-conversation-copy{display:grid;gap:4px;min-width:0;flex:1}
+.babados-conversation-copy b{font-size:17px!important;font-weight:850!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#171321}
+.babados-conversation-copy small{font-size:14px!important;color:#211c2b!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.babados-conversation-meta{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:7px;flex:none;color:#817b8b}
+.babados-conversation-meta time{font-size:12px!important;white-space:nowrap}
+.babados-check{font-size:18px;line-height:1;color:#9850d1;font-weight:900}
+.babados-pin,.babados-muted{font-size:17px;line-height:1}
+.babados-empty{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#7b7188;gap:7px}
+.babados-footnote{text-align:center;color:#a39aaa;font-size:11px;margin:18px 0}
+@media(max-width:520px){
+ .babados-page{padding:4px 0 110px!important}
+ .babados-heading{flex-direction:column!important;align-items:flex-start!important;padding:10px 2px 19px!important}
+ .babados-toolbar{gap:6px;margin-bottom:15px}
+ .babados-tabs{gap:6px!important}
+ .babados-tabs button{padding:10px 11px!important;font-size:12px!important;gap:4px}
+ .babados-create-group{padding:10px 11px!important;font-size:12px!important}
+ .babados-story-strip{gap:11px!important}
+ .babados-story{flex-basis:72px!important;width:72px}
+ .babados-story-ring{width:72px!important;height:72px!important}
+ .babados-conversation{min-height:86px;padding:11px 12px!important;border-radius:23px!important;gap:11px}
+ .babados-conversation-avatar{width:64px!important;height:64px!important;flex-basis:64px!important}
+ .babados-conversation-copy b{font-size:16px!important}
+ .babados-conversation-copy small{font-size:13px!important}
+}
+@media(max-width:370px){.babados-toolbar{gap:4px}.babados-tabs{gap:4px!important}.babados-tabs button{padding:9px 8px!important;font-size:11px!important}.babados-create-group{padding:9px 8px!important;font-size:11px!important}.babados-conversation-avatar{width:58px!important;height:58px!important;flex-basis:58px!important}}
+body.theme-sigilosa .babados-heading h1,body.theme-sigilosa .babados-heading p,body.theme-sigilosa .babados-conversation,body.theme-sigilosa .babados-conversation-copy small{color:#f5f0ff!important}
+body.theme-sigilosa .babados-conversation{background:linear-gradient(110deg,#211d35,#29223b)!important;border-color:#51456f!important}
+body.theme-sigilosa .babados-tabs button:not(.active){background:#211e36!important;color:#f5f0ff!important;border-color:#494064!important}
+body.theme-sigilosa .babados-story b{color:#f5f0ff}
 
 </style>
 
