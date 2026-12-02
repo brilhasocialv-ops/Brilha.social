@@ -2248,4 +2248,82 @@ img.avatar,
   overflow:hidden!important;
 }
 
+
+/* Feed — círculos de foto nos Stories e em "Compartilhe um momento" */
+.feed-screen .stories .story>.avatar{
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 58px!important;
+  width:58px!important;
+  min-width:58px!important;
+  max-width:58px!important;
+  height:58px!important;
+  min-height:58px!important;
+  max-height:58px!important;
+  aspect-ratio:1/1!important;
+  padding:3px!important;
+  margin:0 auto 6px!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .stories .story>.avatar>img{
+  position:absolute!important;
+  inset:3px!important;
+  display:block!important;
+  width:calc(100% - 6px)!important;
+  height:calc(100% - 6px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  border:2px solid #fff!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  transform:none!important;
+}
+.feed-screen .home-publish-avatar .avatar{
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 43px!important;
+  width:43px!important;
+  min-width:43px!important;
+  max-width:43px!important;
+  height:43px!important;
+  min-height:43px!important;
+  max-height:43px!important;
+  aspect-ratio:1/1!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .home-publish-avatar .avatar>img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  transform:none!important;
+}
+
 </style>
