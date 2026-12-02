@@ -1984,4 +1984,34 @@ body.theme-sigilosa .babados-inline-chat{background:linear-gradient(145deg,#1b19
   .feed-screen{width:100%;max-width:100%;margin:0 auto}
   body{overflow-x:hidden}
 }
+
+/* Feed mobile: corrigir largura útil, quebras de texto e alinhamento */
+.feed-main,.feed-screen,.feed-welcome,.feed-section-label,.feed-screen .post,.feed-screen .home-publish{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+.feed-welcome>div{min-width:0;flex:1 1 180px}
+.feed-welcome h1,.feed-welcome p,.feed-section-label b,.feed-section-label span{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.feed-section-label{min-width:0}
+.feed-section-label span{white-space:normal}
+@media(max-width:850px){
+  .app{width:100%;max-width:650px;padding:15px 14px;overflow-x:hidden}
+  .main,.feed-main{width:100%;max-width:100%;min-width:0;margin:0;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+  .feed-screen{width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0;box-sizing:border-box}
+  .feed-welcome{width:100%;gap:10px;align-items:center}
+  .feed-welcome>div{flex:1 1 150px;min-width:0}
+  .feed-welcome h1{font-size:clamp(20px,6vw,23px);line-height:1.18}
+  .feed-welcome p{font-size:11px;line-height:1.4}
+  .feed-discover{flex:0 0 auto;max-width:100%;white-space:nowrap}
+  .feed-section-label{width:100%;align-items:flex-start}
+  .feed-section-label b{flex:1 1 auto;min-width:0}
+  .feed-section-label span{flex:0 1 48%;min-width:0;text-align:right}
+  .feed-screen .stories{width:100%;max-width:100%;margin-left:0!important;margin-right:0!important}
+  .feed-screen .post{width:100%;max-width:100%;min-width:0}
+}
 </style>
