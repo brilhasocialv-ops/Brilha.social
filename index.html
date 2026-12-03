@@ -2669,7 +2669,16 @@ img.avatar,
 /* Capa animada do botão Seu story */
 .feed-screen .stories .story.add>.story-create-art{position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;overflow:hidden!important;padding:0!important;background:radial-gradient(circle at 22% 22%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 78% 72%,#fff8 0 2px,transparent 3px),linear-gradient(145deg,#ff8acb 0%,#a875ef 48%,#53c7ed 100%)!important;box-shadow:0 0 0 2px #fff,0 0 0 4px #e9b5f7,0 7px 18px #9a66c855!important;animation:storyCreateFloat 3.8s ease-in-out infinite!important}
 .feed-screen .stories .story.add>.story-create-art:before{content:'';position:absolute;inset:-35%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 20%,#ffffff55 25%,transparent 32% 55%,#fff5 62%,transparent 70%);animation:storyCreateShine 7s linear infinite}
-.feed-screen .stories .story.add>.story-create-art:after{content:'＋'!important;right:0!important;bottom:0!important;width:27px!important;height:27px!important;font-size:21px!important;border:2px solid #fff!important;z-index:5!important}
+.feed-screen .stories .story.add>.story-create-art:after{content:none!important;display:none!important}
+/* Elementos se alternam suavemente, sem símbolo de adicionar */
+.story-art-camera{animation:storyCameraCycle 5.4s ease-in-out infinite!important}
+.story-art-video{animation:storyVideoCycle 5.4s ease-in-out infinite!important}
+.story-art-star.star-one{animation:storyStarCycle 5.4s ease-in-out infinite!important}
+.story-art-star.star-two{animation:storyStarCycle 5.4s ease-in-out infinite!important;animation-delay:1.8s!important}
+.story-art-star.star-three{animation:storyStarCycle 5.4s ease-in-out infinite!important;animation-delay:3.6s!important}
+@keyframes storyCameraCycle{0%,28%,100%{opacity:1;transform:scale(1) rotate(-3deg)}38%,78%{opacity:0;transform:scale(.45) rotate(18deg)}88%{opacity:1;transform:scale(1.08) rotate(0)}}
+@keyframes storyVideoCycle{0%,28%,100%{opacity:0;transform:scale(.45) rotate(-18deg)}38%,68%{opacity:1;transform:scale(1.18) rotate(0)}78%,88%{opacity:0;transform:scale(.45) rotate(18deg)}}
+@keyframes storyStarCycle{0%,18%,100%{opacity:.25;transform:scale(.55) rotate(-18deg)}28%,58%{opacity:1;transform:scale(1.35) rotate(18deg)}68%,88%{opacity:.35;transform:scale(.7) rotate(35deg)}}
 .story-art-camera{position:relative;z-index:2;display:grid;place-items:center;width:39px;height:31px;border:2px solid #fff;border-radius:10px;background:linear-gradient(145deg,#ffffff65,#ffffff20);box-shadow:0 4px 12px #38204d55,inset 0 1px 3px #fff9;font-size:21px;line-height:1;animation:storyCameraPulse 2.8s ease-in-out infinite}
 .story-art-video{position:absolute;z-index:3;right:13px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;padding-left:2px;background:#fff;color:#a34fce;font-size:10px;box-shadow:0 2px 9px #42205c66;animation:storyVideoBlink 1.8s ease-in-out infinite}
 .story-art-star{position:absolute;z-index:3;color:#fff;font-style:normal;text-shadow:0 0 8px #fff;font-size:15px;animation:storyStarTwinkle 2.4s ease-in-out infinite}.story-art-star.star-one{left:10px;top:12px}.story-art-star.star-two{right:12px;bottom:15px;font-size:18px;animation-delay:.7s}.story-art-star.star-three{left:15px;bottom:17px;font-size:10px;animation-delay:1.2s}
