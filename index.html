@@ -2539,7 +2539,7 @@ img.avatar,
   max-width:none!important;max-height:none!important;object-position:center center!important;
 }
 
-/* Comentários de publicações: avatar quadrado, circular e sem deformação */
+/* Comentários de publicações: foto inteira dentro do círculo, sem recorte */
 .comments-modal .comment-rich .comment-avatar{
   flex:0 0 40px!important;
   width:40px!important;
@@ -2549,6 +2549,7 @@ img.avatar,
   display:block!important;
   overflow:hidden!important;
   border-radius:50%!important;
+  background:#f3eef8!important;
 }
 .comments-modal .comment-rich .comment-avatar>.avatar{
   position:relative!important;
@@ -2575,13 +2576,12 @@ img.avatar,
   height:100%!important;
   min-width:0!important;
   min-height:0!important;
-  max-width:none!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
   border:0!important;
   border-radius:50%!important;
   clip-path:circle(50% at 50% 50%)!important;
 }
-
 </style>
