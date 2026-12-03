@@ -1750,6 +1750,26 @@ if ("serviceWorker" in navigator) {
 }
 </style>
 
+
+<style id="story-player-over-photo">
+/* Player de música sobreposto à foto do Story */
+.story-viewer .story-view{position:relative!important}
+.story-viewer .story-view .story-music-player{
+  top:auto!important;
+  bottom:clamp(112px,16vh,158px)!important;
+  left:12px!important;
+  right:12px!important;
+  z-index:24!important;
+}
+@media(max-width:390px){
+  .story-viewer .story-view .story-music-player{
+    top:auto!important;
+    bottom:clamp(104px,15vh,138px)!important;
+    left:9px!important;
+    right:9px!important;
+  }
+}
+</style>
 </body></html>
 
 <style>
