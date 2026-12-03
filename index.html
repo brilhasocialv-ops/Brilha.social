@@ -830,6 +830,76 @@ body.theme-sigilosa input::placeholder,body.theme-sigilosa textarea::placeholder
   line-height:1!important;
 }
 
+
+/* Acabamento premium 3D: volume, reflexos e brilho em cada etapa da sequência */
+.feed-screen .stories .story.add>.story-create-art{
+  perspective:420px!important;
+  transform-style:preserve-3d!important;
+  background:radial-gradient(circle at 25% 18%,#fff9 0 3px,transparent 4px),radial-gradient(circle at 78% 76%,#fff8 0 2px,transparent 3px),linear-gradient(145deg,#ff9bd3 0%,#b17af4 48%,#54c9ed 100%)!important;
+  box-shadow:inset 0 2px 8px #fff9,inset 0 -7px 13px #57317b55,0 0 0 2px #fff,0 0 0 4px #e9b5f7,0 9px 20px #754a9b66!important;
+}
+.feed-screen .stories .story.add>.story-create-art:before{
+  content:""!important;inset:-55%!important;z-index:4!important;pointer-events:none!important;
+  background:linear-gradient(112deg,transparent 35%,#ffffff12 43%,#ffffffc9 49%,#ffffff35 54%,transparent 63%)!important;
+  transform:translateX(-75%) rotate(18deg)!important;
+  animation:storyPremiumReflection 3.2s ease-in-out infinite!important;
+}
+.story-sequence-item{
+  transform-style:preserve-3d!important;
+  backface-visibility:hidden;
+  text-shadow:0 2px 1px #49265c55,0 5px 9px #3d205c66!important;
+  filter:drop-shadow(0 4px 4px #3b205b66) drop-shadow(0 0 8px #fff8)!important;
+}
+.story-sequence-item:after{
+  content:""!important;position:absolute!important;inset:10% 18%!important;border-radius:50%!important;
+  background:linear-gradient(115deg,#ffffffb8 0%,#ffffff20 34%,transparent 58%)!important;
+  mix-blend-mode:screen!important;opacity:.8!important;pointer-events:none!important;
+}
+.story-seq-camera{font-size:31px!important;transform-origin:50% 65%!important;filter:drop-shadow(0 5px 2px #39204e88) drop-shadow(0 0 9px #fff)!important}
+.story-seq-shine{font-size:34px!important;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 13px #fff)!important}
+.story-seq-smile{font-size:33px!important;filter:drop-shadow(0 5px 2px #49245d88) drop-shadow(0 0 9px #fff)!important}
+.story-seq-plus{
+  width:36px!important;height:36px!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f9e9ff 18%,#d9a5ff 42%,#a75cde 70%,#6632a8 100%)!important;
+  border:1px solid #fff!important;
+  box-shadow:inset 0 3px 4px #fff,inset 0 -4px 7px #54237e88,0 2px 0 #f7dfff,0 5px 0 #6b369e,0 9px 15px #30134499,0 0 14px #fff9!important;
+  text-shadow:0 2px 0 #8750b4,0 4px 7px #301344aa!important;
+  filter:drop-shadow(0 0 7px #fff9)!important;
+}
+.story-seq-plus:before{
+  content:""!important;position:absolute!important;inset:2px!important;border-radius:9px!important;
+  background:linear-gradient(125deg,#ffffffd9 0%,#ffffff55 24%,transparent 48%,#ffffff18 100%)!important;
+  pointer-events:none!important;
+}
+@keyframes storyPremiumReflection{
+  0%,12%{transform:translateX(-85%) rotate(18deg);opacity:0}
+  25%{opacity:1}
+  62%{transform:translateX(85%) rotate(18deg);opacity:.9}
+  76%,100%{transform:translateX(85%) rotate(18deg);opacity:0}
+}
+@keyframes storySequenceCamera{
+  0%,19%{opacity:1;transform:translateY(0) translateZ(18px) scale(1.04) rotateY(-13deg) rotate(-7deg)}
+  23%,100%{opacity:0;transform:translateY(8px) translateZ(-12px) scale(.48) rotateY(35deg) rotate(18deg)}
+}
+@keyframes storySequenceShine{
+  0%,23%{opacity:0;transform:translateY(8px) translateZ(-10px) scale(.4) rotate(-25deg)}
+  27%,43%{opacity:1;transform:translateY(-2px) translateZ(22px) scale(1.18) rotate(12deg)}
+  47%,100%{opacity:0;transform:translateY(8px) translateZ(-12px) scale(.45) rotate(35deg)}
+}
+@keyframes storySequenceSmile{
+  0%,47%{opacity:0;transform:translateY(8px) translateZ(-10px) scale(.4) rotate(-12deg)}
+  51%,68%{opacity:1;transform:translateY(-2px) translateZ(22px) scale(1.14) rotateY(12deg) rotate(5deg)}
+  72%,100%{opacity:0;transform:translateY(8px) translateZ(-12px) scale(.45) rotate(14deg)}
+}
+@keyframes storySequencePlus{
+  0%,71%{opacity:0;transform:translate(-50%,-50%) translateZ(-18px) scale(.25) rotate(-35deg)}
+  76%,94%{opacity:1;transform:translate(-50%,-50%) translateZ(28px) scale(1.16) rotateY(-12deg) rotate(0)}
+  100%{opacity:0;transform:translate(-50%,-50%) translateZ(-12px) scale(.72) rotate(18deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .feed-screen .stories .story.add>.story-create-art:before{animation:none!important;opacity:.25!important;transform:none!important}
+}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
