@@ -2468,3 +2468,46 @@ img.avatar,
   max-width:none!important;max-height:none!important;object-position:center center!important;
 }
 </style>
+
+
+/* Feed: foto de perfil totalmente preenchida, sem borda interna ou formato oval */
+.feed-screen .post-head>.avatar{
+  position:relative!important;
+  box-sizing:border-box!important;
+  display:block!important;
+  flex:0 0 52px!important;
+  width:52px!important;
+  min-width:52px!important;
+  max-width:52px!important;
+  height:52px!important;
+  min-height:52px!important;
+  max-height:52px!important;
+  aspect-ratio:1/1!important;
+  padding:0!important;
+  margin:0!important;
+  border:2px solid #fff!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .post-head>.avatar>img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  transform:none!important;
+}
