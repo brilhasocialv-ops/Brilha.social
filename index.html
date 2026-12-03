@@ -2642,4 +2642,28 @@ img.avatar,
   clip-path:circle(50% at 50% 50%)!important;
   background:transparent!important;
 }
+
+/* Stories: foto preenche todo o círculo, sem faixa/fundo interno aparente */
+.feed-screen .stories .story>.avatar{
+  position:relative!important;
+  width:58px!important;height:58px!important;
+  min-width:58px!important;min-height:58px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.feed-screen .stories .story>.avatar>img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;
+  max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;
+  object-fit:cover!important;object-position:center center!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  background:transparent!important;
+}
 </style>
