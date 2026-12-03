@@ -2587,4 +2587,59 @@ img.avatar,
   object-fit:cover!important;object-position:center center!important;
   border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
 }
+
+/* Correção definitiva: a imagem ocupa toda a área interna do avatar circular */
+.avatar,
+.comment-avatar,
+.public-profile-avatar,
+.settings-avatar-button,
+.profile-avatar-wrap,
+.profile-avatar-wrap>button,
+.follow-list-identity,
+.friend-heart-photo,
+.babados-avatar-halo,
+.babados-conversation-avatar,
+.babados-popup-avatar,
+.babados-story-ring,
+.story-avatar,
+.home-publish-avatar{
+  position:relative!important;
+  box-sizing:border-box!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+}
+.avatar>img,
+.comment-avatar img,
+.public-profile-avatar>img,
+.settings-avatar-button>img,
+.settings-avatar-button .avatar>img,
+.profile-avatar-wrap img,
+.follow-list-identity>img,
+.follow-list-identity .avatar>img,
+.friend-heart-photo img,
+.babados-avatar-halo img,
+.babados-conversation-avatar img,
+.babados-popup-avatar img,
+.babados-story-ring img,
+.story-avatar img,
+.home-publish-avatar img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  object-fit:cover!important;
+  object-position:50% 50%!important;
+  border:0!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  background:transparent!important;
+}
 </style>
