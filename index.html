@@ -2839,3 +2839,31 @@ img.avatar,
 @media(prefers-reduced-motion:reduce){.story-sequence-item{animation:none!important;opacity:0!important}.story-seq-plus{opacity:1!important;transform:translate(-50%,-50%)!important}}
 
 </style>
+
+
+<style id="story-player-click-fix">
+/* Correção definitiva: player Spotify acima das camadas de navegação do Story */
+.story-viewer .story-view{isolation:isolate!important}
+.story-viewer .story-view .story-music-player{
+  position:absolute!important;
+  z-index:2147483646!important;
+  pointer-events:auto!important;
+  isolation:isolate!important;
+  transform:translateZ(0)!important;
+}
+.story-viewer .story-view .story-music-player-frame,
+.story-viewer .story-view .story-music-player-frame *,
+.story-viewer .story-view .story-music-player-frame iframe{
+  position:relative!important;
+  z-index:2147483647!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
+.story-viewer .story-view .story-hit{
+  z-index:3!important;
+}
+.story-viewer .story-view .story-music-player{bottom:clamp(112px,16vh,158px)!important;top:auto!important}
+@media(max-width:390px){
+  .story-viewer .story-view .story-music-player{bottom:clamp(104px,15vh,138px)!important;top:auto!important}
+}
+</style>
