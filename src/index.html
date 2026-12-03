@@ -199,6 +199,19 @@ body.auth-mode{background:#faf7f2}
 .story-viewer .story-prev:disabled,.story-viewer .story-next:disabled{opacity:.25;}
 .story-viewer .story-user .avatar{width:34px;height:34px;min-width:34px;min-height:34px;max-width:34px;max-height:34px;flex-basis:34px;}
 @media(max-width:520px){.story-viewer .story-prev{left:5px}.story-viewer .story-next{right:5px}}
+
+/* Compact holographic audio treatment */
+.audio-card{position:relative;isolation:isolate;padding:7px 9px!important;gap:8px!important;border:0!important;border-radius:17px!important;background:rgba(21,17,37,.055)!important;box-shadow:0 3px 12px rgba(111,79,165,.10),inset 0 1px 0 rgba(255,255,255,.72)!important;backdrop-filter:blur(12px) saturate(1.25)!important;-webkit-backdrop-filter:blur(12px) saturate(1.25)!important;overflow:hidden}
+.audio-card:before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:conic-gradient(from var(--audio-hue,0deg),#ff83c8,#ffd58a,#a9f5d4,#83dfff,#b8a0ff,#ff83c8);animation:audioHoloSpin 4.5s linear infinite;pointer-events:none;z-index:-1;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;opacity:.95}
+.audio-card:after{content:"";position:absolute;inset:1px;border-radius:16px;background:linear-gradient(110deg,rgba(255,235,250,.68),rgba(230,226,255,.56) 48%,rgba(218,246,255,.62));z-index:-2;pointer-events:none}
+.audio-card>div{min-width:0}
+.audio-card audio{height:32px!important;min-height:32px;width:100%;min-width:0}
+.audio-card b{font-size:13px;line-height:1.2}
+.audio-card .subtle{font-size:11px;line-height:1.2}
+.audio-card .play{width:34px;height:34px;min-width:34px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(135deg,rgba(255,139,205,.9),rgba(130,119,255,.9),rgba(91,211,225,.9));box-shadow:0 0 10px rgba(190,126,255,.35),inset 0 1px rgba(255,255,255,.75);animation:audioSymbolGlow 2.8s ease-in-out infinite}
+@keyframes audioHoloSpin{to{--audio-hue:360deg}}
+@keyframes audioSymbolGlow{0%,100%{filter:saturate(1) brightness(1);box-shadow:0 0 8px rgba(190,126,255,.28),inset 0 1px rgba(255,255,255,.75)}50%{filter:saturate(1.5) brightness(1.12);box-shadow:0 0 15px rgba(111,208,255,.5),inset 0 1px rgba(255,255,255,.9)}}
+@media(prefers-reduced-motion:reduce){.audio-card:before,.audio-card .play{animation:none}}
 </style></head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
