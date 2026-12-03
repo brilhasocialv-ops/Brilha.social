@@ -978,6 +978,29 @@ body.theme-sigilosa .create-mode,body.theme-sigilosa .create-caption-row,body.th
 </style><style>
 .comment-rich{align-items:flex-start;gap:9px;padding:13px 0}.comment-avatar .avatar{width:36px;height:36px}.comment-body{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}.comment-copy{min-width:0;overflow-wrap:anywhere}.comment-copy>b{font-size:13px}.comment-copy>div{margin-top:3px;white-space:pre-wrap}.comment-copy>small{display:block;margin-top:4px;color:var(--muted);font-size:11px}.comment-edit{align-self:start;padding:5px 9px;border-radius:999px;background:#f7f0ff;color:#8051bf;font-size:11px;font-weight:750}.comment-reactions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.comment-reaction{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #eee8f4;border-radius:999px;background:#fff;color:#51465e;font-size:14px;line-height:1.2}.comment-reaction.selected{background:#fff0f6;border-color:#f3a8c8;box-shadow:0 2px 8px #f16b9a20}.comment-reaction small{font-size:11px;font-weight:750;color:#8051bf}
 </style>
+<style id="story-comments-restored">
+/* Restaura os comentários flutuantes 3D no Story e a resposta junto ao rodapé */
+.story-viewer .story-bubbles{position:absolute!important;z-index:12!important;left:10px!important;right:66px!important;top:46%!important;bottom:105px!important;inset-inline:10px 66px!important;pointer-events:none!important;overflow:visible!important}
+.story-viewer .story-comment-bubble{position:absolute!important;display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;width:max-content!important;max-width:min(82%,270px)!important;padding:8px 12px 8px 8px!important;border-radius:19px 19px 19px 6px!important;background:linear-gradient(145deg,#fffefeff 0%,#f7eafff2 58%,#e9dcfff0 100%)!important;color:#39234e!important;border:1px solid #ffffffed!important;box-shadow:0 10px 24px #10092366,inset 0 2px 4px #fff,0 0 16px #e58cff55!important;backdrop-filter:blur(16px) saturate(1.15)!important;pointer-events:auto!important;animation:storyBubbleFloat 4.2s ease-in-out infinite!important}
+.story-viewer .story-comment-bubble.bubble-0{top:2%!important;left:2%!important}
+.story-viewer .story-comment-bubble.bubble-1{top:23%!important;left:auto!important;right:1%!important}
+.story-viewer .story-comment-bubble.bubble-2{top:45%!important;left:5%!important}
+.story-viewer .story-comment-bubble.bubble-3{top:67%!important;left:auto!important;right:0!important}
+.story-viewer .story-comment-bubble.bubble-4{top:34%!important;left:18%!important}
+.story-viewer .story-comment-bubble .bubble-avatar{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:50%!important;object-fit:cover!important}
+.story-viewer .story-comment-bubble .bubble-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important;padding-right:0!important}
+.story-viewer .story-comment-bubble .bubble-copy b{display:block!important;font-size:10px!important;color:#9250d2!important;margin:0!important}
+.story-viewer .story-comment-bubble .bubble-copy>span{display:block!important;font-size:12px!important;line-height:1.25!important;font-weight:650!important;overflow-wrap:anywhere!important}
+.story-viewer .story-comment-bubble .bubble-glint{color:#bd71e8!important;font-size:12px!important}
+.story-viewer .story-comment-bubble .story-comment-tools{right:5px!important;top:4px!important}
+.story-viewer .story-comment-bubble{padding-right:58px!important}
+.story-viewer .story-inline-comment{position:absolute!important;z-index:16!important;left:14px!important;right:66px!important;bottom:max(16px,env(safe-area-inset-bottom))!important;min-height:54px!important}
+.story-viewer .story-action-rail{position:absolute!important;z-index:15!important;right:12px!important;bottom:max(82px,calc(env(safe-area-inset-bottom) + 72px))!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+.story-viewer .story-menu{right:14px!important;bottom:max(17px,env(safe-area-inset-bottom))!important}
+.story-viewer .story-close{top:calc(max(14px,env(safe-area-inset-top)) + 18px)!important;right:14px!important}
+@media(max-width:380px){.story-viewer .story-bubbles{right:58px!important;bottom:100px!important}.story-viewer .story-inline-comment{right:60px!important}.story-viewer .story-comment-bubble{max-width:78%!important;padding:7px 9px 7px 7px!important}.story-viewer .story-comment-bubble .bubble-avatar{width:27px!important;height:27px!important;flex-basis:27px!important}}
+@media(prefers-reduced-motion:reduce){.story-viewer .story-comment-bubble{animation:none!important}}
+</style>
 </head>
 <body><div id="root"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
