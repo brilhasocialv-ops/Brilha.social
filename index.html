@@ -2435,31 +2435,45 @@ if ("serviceWorker" in navigator) {
 
 
 <style id="brilha-profile-cover-animated-username">
+/* Nome de usuário delicado, branco, luminoso e animado nas capas dos perfis */
 .profile-cover,.public-profile-cover{position:relative!important}
 .profile-cover-username{
  position:absolute;z-index:3;left:50%;top:50%;
  width:calc(100% - 44px);transform:translate(-50%,-50%);
  display:block;text-align:center;color:#fff!important;
- font-family:"Segoe Script","Brush Script MT",cursive;
- font-size:clamp(19px,4.4vw,27px);font-weight:500;
- line-height:1.15;letter-spacing:.8px;
+ font-family:"Comic Sans MS","Segoe Print","Bradley Hand",cursive!important;
+ font-size:clamp(20px,4.7vw,29px)!important;font-weight:800!important;
+ line-height:1.18;letter-spacing:.35px;
  overflow-wrap:anywhere;
- text-shadow:0 1px 3px #684a8b66,0 0 9px #fff,0 0 18px #ffffffb8;
+ -webkit-text-stroke:.25px rgba(255,255,255,.72);
+ text-shadow:0 1px 2px #74528a88,0 0 5px #fff,0 0 12px #fff,0 0 22px #ffffffd9,0 0 34px #ffe8ff;
+ filter:drop-shadow(0 3px 5px #684a8b55);
  pointer-events:none;
- animation:brilhaCoverNameFloat 3.8s ease-in-out infinite,brilhaCoverNameGlow 2.8s ease-in-out infinite;
+ animation:brilhaCoverNameFloat 3.6s ease-in-out infinite,brilhaCoverNameGlow 2.2s ease-in-out infinite;
 }
+.profile-cover-username:before,.profile-cover-username:after{
+ content:"✧";position:absolute;top:50%;color:#fff;font-size:.62em;
+ text-shadow:0 0 5px #fff,0 0 12px #fff,0 0 18px #ffe8ff;
+ animation:brilhaCoverNameTwinkle 1.8s ease-in-out infinite;
+}
+.profile-cover-username:before{left:2%;transform:translateY(-50%)}
+.profile-cover-username:after{right:2%;transform:translateY(-50%);animation-delay:-.9s}
 @keyframes brilhaCoverNameFloat{
  0%,100%{translate:0 2px;scale:.98}
- 50%{translate:0 -3px;scale:1.025}
+ 50%{translate:0 -3px;scale:1.035}
 }
 @keyframes brilhaCoverNameGlow{
- 0%,100%{filter:drop-shadow(0 0 2px #fff8);opacity:.88}
- 50%{filter:drop-shadow(0 0 8px #fff);opacity:1}
+ 0%,100%{opacity:.9;text-shadow:0 1px 2px #74528a88,0 0 5px #fff,0 0 12px #fff,0 0 22px #ffffffc9}
+ 50%{opacity:1;text-shadow:0 1px 2px #74528a88,0 0 8px #fff,0 0 17px #fff,0 0 28px #fff,0 0 38px #ffe8ff}
+}
+@keyframes brilhaCoverNameTwinkle{
+ 0%,100%{opacity:.45;scale:.72}
+ 50%{opacity:1;scale:1.18}
 }
 @media(max-width:560px){
- .profile-cover-username{width:calc(100% - 34px);font-size:clamp(17px,5vw,23px);letter-spacing:.45px}
+ .profile-cover-username{width:calc(100% - 34px);font-size:clamp(17px,5vw,24px)!important;letter-spacing:.2px}
 }
-@media(prefers-reduced-motion:reduce){.profile-cover-username{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.profile-cover-username,.profile-cover-username:before,.profile-cover-username:after{animation:none!important}}
 </style>
 
 </body></html>
