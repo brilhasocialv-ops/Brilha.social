@@ -2438,26 +2438,32 @@ if ("serviceWorker" in navigator) {
 .profile-cover,.public-profile-cover{position:relative!important}
 .profile-cover-username{
  position:absolute;z-index:3;left:50%;top:50%;
- width:calc(100% - 44px);transform:translate(-50%,-50%);
+ width:calc(100% - 30px);transform:translate(-50%,-50%);
  display:block;text-align:center;color:#fff!important;
  font-family:"Segoe Script","Brush Script MT",cursive;
- font-size:clamp(28px,6vw,38px);font-weight:600;
- line-height:1.15;letter-spacing:.8px;
+ font-size:clamp(34px,8vw,48px);font-weight:800;
+ line-height:1.08;letter-spacing:1px;
  overflow-wrap:anywhere;
- text-shadow:0 1px 3px #684a8b66,0 0 9px #fff,0 0 18px #ffffffb8;
+ -webkit-text-stroke:.45px rgba(255,255,255,.9);
+ text-shadow:
+  0 1px 0 #eee,0 2px 0 #d8d2e6,0 3px 0 #b8abc9,
+  0 4px 5px rgba(38,20,60,.48),
+  0 0 7px #fff,0 0 15px rgba(255,255,255,.95),
+  0 0 26px rgba(225,190,255,.9);
+ filter:drop-shadow(0 5px 5px rgba(20,10,35,.38));
  pointer-events:none;
- animation:brilhaCoverNameFloat 3.8s ease-in-out infinite,brilhaCoverNameGlow 2.8s ease-in-out infinite;
+ animation:brilhaCoverNameFloat 3.5s ease-in-out infinite,brilhaCoverNameGlow 2.4s ease-in-out infinite;
 }
 @keyframes brilhaCoverNameFloat{
- 0%,100%{translate:0 2px;scale:.98}
- 50%{translate:0 -3px;scale:1.025}
+ 0%,100%{translate:0 2px;scale:.99}
+ 50%{translate:0 -4px;scale:1.035}
 }
 @keyframes brilhaCoverNameGlow{
- 0%,100%{filter:drop-shadow(0 0 2px #fff8);opacity:.88}
- 50%{filter:drop-shadow(0 0 8px #fff);opacity:1}
+ 0%,100%{filter:drop-shadow(0 4px 4px rgba(20,10,35,.34)) brightness(1);opacity:.94}
+ 50%{filter:drop-shadow(0 7px 8px rgba(20,10,35,.42)) brightness(1.18);opacity:1}
 }
 @media(max-width:560px){
- .profile-cover-username{width:calc(100% - 28px);font-size:clamp(25px,7vw,34px);letter-spacing:.45px}
+ .profile-cover-username{width:calc(100% - 22px);font-size:clamp(30px,9vw,42px);letter-spacing:.55px}
 }
 @media(prefers-reduced-motion:reduce){.profile-cover-username{animation:none!important}}
 </style>
