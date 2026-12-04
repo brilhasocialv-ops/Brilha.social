@@ -2089,13 +2089,23 @@ if ("serviceWorker" in navigator) {
 
 <style id="post-clean-3d-tools">
 .post-head{position:relative;gap:10px!important}
-.post-tool-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.post-tool-btn{width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:linear-gradient(145deg,#fff 0%,#f8f5ff 58%,#f1edfa 100%)!important;border:1px solid #e9e1f3!important;box-shadow:0 3px 7px #46345a12,inset 0 1px 0 #fff,inset 0 -2px 3px #d9cde922!important;color:#796b91!important;font-size:16px!important;line-height:1!important;transition:transform .18s ease,box-shadow .18s ease!important}
-.post-tool-btn span{display:block;font-size:16px!important;line-height:1!important;filter:drop-shadow(0 1px 1px #39284b20)}
-.post-tool-btn:active{transform:translateY(1px) scale(.96)!important;box-shadow:0 1px 3px #46345a18,inset 0 1px 2px #d9cde933!important}
-.post-pin-btn.is-pinned{background:linear-gradient(145deg,#fff9e8,#ffefc9)!important;border-color:#f3d99a!important;box-shadow:0 3px 9px #e4b64a22,inset 0 1px 0 #fff!important}
-.post-delete-btn{background:linear-gradient(145deg,#fff,#fff3f6)!important;border-color:#f3dfe7!important;color:#c77991!important}
-@media(max-width:520px){.post-tool-actions{gap:6px}.post-tool-btn{width:35px!important;height:35px!important;min-width:35px!important;border-radius:12px!important}.post-tool-btn span{font-size:15px!important}}
+.post-tool-actions{margin-left:auto;display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.post-tool-btn{position:relative;isolation:isolate;overflow:hidden;width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:linear-gradient(145deg,#fff 0%,#fdfaff 28%,#eee8fa 72%,#e5def3 100%)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 7px 13px #55416c20,0 2px 4px #55416c12,inset 0 2px 2px #fff,inset 0 -3px 5px #cfc3e655!important;color:#796b91!important;font-size:17px!important;line-height:1!important;transform:translateY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,filter .28s ease!important;animation:postToolFloat 4.8s ease-in-out infinite}
+.post-tool-btn:before{content:"";position:absolute;inset:1px;border-radius:13px;background:linear-gradient(125deg,#ffffffc9 0%,#ffffff38 34%,transparent 57%,#cbb8ed25 100%);z-index:-1;pointer-events:none}
+.post-tool-btn:after{content:"";position:absolute;top:-55%;left:-80%;width:55%;height:210%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffffb8,transparent);opacity:0;pointer-events:none;animation:postToolShine 5.5s ease-in-out infinite}
+.post-tool-btn span{position:relative;display:block;font-size:18px!important;line-height:1!important;filter:drop-shadow(0 2px 1px #39284b38) drop-shadow(0 0 3px #ffffffaa);transform:translateY(-1px);transition:transform .25s ease,filter .25s ease}
+.post-tool-btn:active{transform:translateY(2px) scale(.92)!important;box-shadow:0 2px 4px #46345a20,inset 0 2px 5px #cfc3e677!important;filter:saturate(1.12)}
+.post-tool-btn:active span{transform:translateY(1px) scale(.94)}
+.post-tool-actions .post-tool-btn:nth-child(2){animation-delay:-1.7s}
+.post-pin-btn.is-pinned{background:linear-gradient(145deg,#fffef4 0%,#fff5d8 52%,#f5dfaa 100%)!important;border-color:#fff8dd!important;box-shadow:0 7px 14px #d7ad4c38,0 2px 4px #b78a2c1c,inset 0 2px 2px #fff,inset 0 -3px 5px #e9c76c77!important}
+.post-pin-btn.is-pinned span{filter:drop-shadow(0 2px 2px #b7832777) drop-shadow(0 0 4px #ffe7a5)}
+.post-delete-btn{background:linear-gradient(145deg,#fff 0%,#fff8fb 48%,#f5e3ec 100%)!important;border-color:#fff!important;color:#c77991!important;box-shadow:0 7px 13px #b76c8a22,0 2px 4px #6c354612,inset 0 2px 2px #fff,inset 0 -3px 5px #edcbd966!important}
+.post-delete-btn span{filter:drop-shadow(0 2px 2px #9b526b44) drop-shadow(0 0 3px #ffffffaa)}
+@keyframes postToolFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes postToolShine{0%,65%,100%{left:-80%;opacity:0}72%{opacity:.9}88%{left:135%;opacity:0}}
+@media(hover:hover){.post-tool-btn:hover{transform:translateY(-3px) scale(1.05)!important;box-shadow:0 11px 18px #55416c2a,0 3px 6px #55416c18,inset 0 2px 2px #fff!important}.post-tool-btn:hover span{transform:translateY(-1px) scale(1.08)}}
+@media(max-width:520px){.post-tool-actions{gap:7px}.post-tool-btn{width:37px!important;height:37px!important;min-width:37px!important;border-radius:14px!important}.post-tool-btn span{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.post-tool-btn,.post-tool-btn:after{animation:none!important;transition:none!important}}
 </style>
 
 </body></html>
