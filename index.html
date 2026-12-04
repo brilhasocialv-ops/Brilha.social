@@ -4006,3 +4006,88 @@ body.theme-sigilosa .home-option-content .upload-tile{
 }
 body.theme-sigilosa .home-publish :is(button,.home-option-arrow){color:#f4efff}
 </style>
+
+
+<style id="brilha-sigilosa-profile-contrast">
+/* Perfil Sigilosa: corrigir botões nativos claros e superfícies com baixo contraste */
+body.theme-sigilosa .profile-page{color:#f4efff!important}
+body.theme-sigilosa .profile-page .profile-hero,
+body.theme-sigilosa .profile-page .profile-identity{color:#f4efff!important}
+body.theme-sigilosa .profile-page :is(.profile-name,.profile-bio,.profile-section-head h2){color:#f4efff!important}
+body.theme-sigilosa .profile-page .profile-handle,
+body.theme-sigilosa .profile-page .profile-section-head>.subtle{color:#c2b8d2!important}
+
+/* Etiquetas de redes sociais */
+body.theme-sigilosa .profile-page .profile-social-links a{
+  background:linear-gradient(145deg,#30283e,#262133)!important;
+  color:#eee5ff!important;border:1px solid #554967!important;
+  box-shadow:0 3px 10px #0003!important
+}
+body.theme-sigilosa .profile-page .profile-social-links a span{color:#f4efff!important}
+
+/* Contadores: inclusive os dois botões de seguidores, que herdavam o fundo claro do navegador */
+body.theme-sigilosa .profile-page .profile-stats-modern{
+  background:linear-gradient(145deg,#211d2c,#282337)!important;
+  border:1px solid #494057!important;border-radius:22px!important;
+  box-shadow:0 9px 24px #0005,inset 0 1px 0 #ffffff10!important;
+  padding:13px 8px!important
+}
+body.theme-sigilosa .profile-page .profile-stat,
+body.theme-sigilosa .profile-page button.profile-stat,
+body.theme-sigilosa .profile-page .profile-stat.follow-stat{
+  appearance:none!important;-webkit-appearance:none!important;
+  background:transparent!important;color:#d0c7dc!important;
+  border:0!important;border-right:1px solid #494057!important;
+  box-shadow:none!important;font:inherit!important
+}
+body.theme-sigilosa .profile-page .profile-stat:last-child{border-right:0!important}
+body.theme-sigilosa .profile-page .profile-stat b{color:#fff!important}
+
+/* Ações do perfil: botão secundário deixa de ser branco */
+body.theme-sigilosa .profile-page .profile-action:not(.primary-action){
+  background:linear-gradient(145deg,#342b46,#292337)!important;
+  color:#f4efff!important;border:1px solid #5a4c70!important;
+  box-shadow:0 5px 13px #0004,inset 0 1px 0 #ffffff12!important
+}
+body.theme-sigilosa .profile-page .profile-action.primary-action{
+  color:#fff!important;border:1px solid #ffffff35!important
+}
+
+/* Abas e navegação das publicações */
+body.theme-sigilosa .profile-page .profile-tabs{
+  border-bottom:1px solid #494057!important
+}
+body.theme-sigilosa .profile-page .profile-tab{
+  background:transparent!important;color:#bdb3d0!important;
+  border-bottom-color:transparent!important
+}
+body.theme-sigilosa .profile-page .profile-tab.active{
+  color:#e6d5ff!important;border-bottom-color:#c18cff!important;
+  text-shadow:0 0 12px #b98aff55
+}
+body.theme-sigilosa .profile-page .profile-post-tile{
+  background:#252133!important;border-color:#494057!important
+}
+body.theme-sigilosa .profile-page .profile-post-tile .tile-type{
+  background:#171421d9!important;color:#fff!important
+}
+body.theme-sigilosa .profile-page .profile-edit-panel,
+body.theme-sigilosa .profile-page .profile-settings-body,
+body.theme-sigilosa .profile-page .profile-edit-group{
+  background:#211d2c!important;color:#f4efff!important;
+  border-color:#494057!important
+}
+body.theme-sigilosa .profile-page .profile-settings-toggle,
+body.theme-sigilosa .profile-page .profile-settings-toggle :is(strong,small,span){
+  color:#f4efff!important
+}
+body.theme-sigilosa .profile-page .profile-settings-toggle-copy small{color:#bdb3d0!important}
+body.theme-sigilosa .profile-page .profile-edit-group>summary{color:#f4efff!important}
+body.theme-sigilosa .profile-page .profile-edit-group>summary small{color:#bdb3d0!important}
+body.theme-sigilosa .profile-page .profile-form :is(input,textarea,select,.field){
+  background:#302a3e!important;color:#f7f1ff!important;border-color:#554967!important
+}
+body.theme-sigilosa .profile-page .profile-form :is(input,textarea,select)::placeholder{color:#bdb3d0!important;opacity:1!important}
+body.theme-sigilosa .profile-page .profile-form label{color:#d0c7dc!important}
+body.theme-sigilosa .profile-page .profile-form .subtle{color:#bdb3d0!important}
+</style>
