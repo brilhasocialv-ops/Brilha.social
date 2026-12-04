@@ -1910,22 +1910,44 @@ function readProfileImage(file,done){if(!file){done(null);return}let r=new FileR
 function validateStoryMediaFile(file){if(!file)return true;if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){toast('Escolha uma foto ou vídeo compatível.');return false}if(file.type.startsWith('video/')&&file.size>104857600){toast('O vídeo deve ter no máximo 100 MB.');return false}return true} async function publishStory(){const text=$('#storyText').value.trim(),files=[...($('#storyMedia')?.files||[])];if(!files.length){const single=$('#storyCamera')?.files?.[0]||$('#storyVideo')?.files?.[0];if(single)files.push(single)}const spotifyRaw=$('#storySpotifyUrl')?.value.trim();if(files.some(f=>!validateStoryMediaFile(f)))return;if(!text&&!files.length){toast('Adicione uma mensagem ou selecione fotos/vídeos para o Story.');return}try{let spotify=null;if(spotifyRaw){spotify=parseSpotifyShareUrl(spotifyRaw);if(!spotify){toast('Cole um link válido de faixa ou playlist do Spotify.');return}if(!files.length){toast('Escolha uma foto ou vídeo para colocar a música por cima.');return}}for(const file of files){let media=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}),videoUrl=null;if(file.type.startsWith('video/')){videoUrl=await uploadCloudMedia(media,'brilha-media',state.current);media=null}const ok=await addPost({text,image:media,videoUrl,spotify,type:'story'});if(!ok)throw new Error('Não foi possível publicar um dos Stories.')}if(!files.length){const ok=await addPost({text,spotify,type:'story'});if(!ok)throw new Error('Não foi possível publicar o Story.')}go('feed');toast(files.length>1?files.length+' Stories publicados separadamente! 🌈✨':'Story publicado! 🎧✨')}catch(err){toast(err.message||'Não foi possível publicar os Stories.')}}
 
 async function registerStoryView(story){
- if(!story||!state.current||story.email===state.current)return;
- try{const {error}=await cloud.from('story_views').upsert({story_id:story.id,viewer_id:state.current},{onConflict:'story_id,viewer_id',ignoreDuplicates:true});if(error)console.warn('Brilha: não foi possível registrar visualização do Story:',error)}
- catch(error){console.warn('Brilha: falha ao registrar visualização do Story:',error)}
+ if(!story||!state.current||String(story.email)===String(state.current))return false;
+ try{
+  const {error}=await cloud.from('story_views').upsert({story_id:story.id,viewer_id:state.current},{onConflict:'story_id,viewer_id',ignoreDuplicates:true});
+  if(error){console.warn('Brilha: não foi possível registrar visualização do Story:',error);return false}
+  return true;
+ }catch(error){console.warn('Brilha: falha ao registrar visualização do Story:',error);return false}
+}
+async function getStoryViewers(storyId){
+ const {data,error}=await cloud.from('story_views').select('viewer_id,viewed_at').eq('story_id',storyId).order('viewed_at',{ascending:false});
+ if(error)throw error;
+ const rows=data||[],ids=[...new Set(rows.map(v=>v.viewer_id).filter(Boolean))];
+ let profiles=[];
+ if(ids.length){
+  const result=await cloud.from('profiles').select('id,username,display_name,avatar_url').in('id',ids);
+  if(result.error)console.warn('Brilha: não foi possível carregar os perfis de quem visualizou:',result.error);
+  else profiles=result.data||[];
+ }
+ const profileById=new Map(profiles.map(u=>[u.id,u]));
+ return rows.map(v=>{
+  const cached=(state.users||[]).find(x=>String(x.id)===String(v.viewer_id));
+  const profile=profileById.get(v.viewer_id);
+  return {id:v.viewer_id,viewer_id:v.viewer_id,viewed_at:v.viewed_at,viewedAt:v.viewed_at,
+   name:profile?.display_name||profile?.username||cached?.name||'Pessoa Brilha',
+   username:profile?.username||cached?.username||'',
+   photo:profile?.avatar_url||cached?.photo||null};
+ });
 }
 async function refreshStoryViews(storyId){
- const story=(state.stories||[]).find(item=>String(item.id)===String(storyId));if(!story||story.email!==state.current)return;
- const {data,error}=await cloud.from('story_views').select('viewer_id,viewed_at').eq('story_id',storyId).order('viewed_at',{ascending:false});
- if(error){console.warn('Brilha: não foi possível atualizar visualizações:',error);return}
- story.views=(data||[]).map(v=>{const u=state.users.find(x=>x.id===v.viewer_id);return {viewer_id:v.viewer_id,viewed_at:v.viewed_at,name:u?.name||'Pessoa Brilha',username:u?.username||'',photo:u?.photo||null}});
- const button=document.querySelector('[data-story-views="'+storyId+'"]');if(button){const count=button.querySelector('b');if(count)count.textContent=String(story.views.length)}
+ const story=(state.stories||[]).find(item=>String(item.id)===String(storyId));if(!story||String(story.email)!==String(state.current))return;
+ try{
+  story.views=await getStoryViewers(storyId);
+  const button=document.querySelector('[data-story-views="'+storyId+'"]');if(button){const count=button.querySelector('b');if(count)count.textContent=String(story.views.length)}
+ }catch(error){console.warn('Brilha: não foi possível atualizar visualizações:',error)}
 }
 async function openStoryViews(storyId){
- const story=(state.stories||[]).find(item=>String(item.id)===String(storyId));if(!story||story.email!==state.current)return;
- const {data,error}=await cloud.from('story_views').select('viewer_id,viewed_at').eq('story_id',storyId).order('viewed_at',{ascending:false});
- if(error){toast('Não foi possível carregar as visualizações.');console.warn(error);return}
- const viewers=(data||[]).map(v=>{const u=state.users.find(x=>x.id===v.viewer_id);return {id:v.viewer_id,name:u?.name||'Pessoa Brilha',username:u?.username||'',photo:u?.photo||null,viewedAt:v.viewed_at}});
+ const story=(state.stories||[]).find(item=>String(item.id)===String(storyId));if(!story||String(story.email)!==String(state.current))return;
+ let viewers=[];
+ try{viewers=await getStoryViewers(storyId)}catch(error){toast('Não foi possível carregar as visualizações.');console.warn(error);return}
  story.views=viewers;
  const layer=document.createElement('div');layer.className='modal-back story-views-backdrop';
  layer.innerHTML='<section class="modal story-views-modal"><header><div><h3>👁 Visualizações</h3><p class="subtle">'+viewers.length+' '+(viewers.length===1?'pessoa visualizou':'pessoas visualizaram')+' seu Story</p></div><button type="button" class="iconbtn" aria-label="Fechar">×</button></header>'+(viewers.length?'<div class="story-views-list">'+viewers.map(v=>'<div class="story-viewer-row">'+(v.photo?'<img src="'+esc(v.photo)+'" alt="">':'<span class="avatar">'+esc(initials(v.name))+'</span>')+'<span class="story-viewer-name"><b>'+esc(v.name)+'</b>'+(v.username?'<small>@'+esc(v.username)+'</small>':'')+'</span><time>'+new Date(v.viewedAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</time></div>').join('')+'</div>':'<div class="empty">Ainda não há visualizações neste Story. ✨</div>')+'</section>';
