@@ -2031,6 +2031,39 @@ if ("serviceWorker" in navigator) {
   }
 }
 </style>
+
+<style id="babados-chat-compose-clearance">
+/* Mantém o campo de mensagem acima da navegação fixa no celular */
+@media(max-width:600px){
+ .babados-chat-overlay{
+  inset:0 0 calc(88px + env(safe-area-inset-bottom)) 0!important;
+  align-items:flex-end!important;
+  padding:0!important;
+ }
+ .babados-chat-popup{
+  width:100%!important;
+  height:min(78dvh,700px)!important;
+  max-height:calc(100dvh - 112px - env(safe-area-inset-bottom))!important;
+  min-height:300px!important;
+  margin:0!important;
+  padding-bottom:0!important;
+  border-radius:25px 25px 0 0!important;
+ }
+ .babados-chat-popup .chat-messages{
+  min-height:0!important;
+  flex:1 1 auto!important;
+  overflow-y:auto!important;
+ }
+ .babados-popup-compose{
+  position:relative!important;
+  flex:0 0 auto!important;
+  min-height:70px!important;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;
+  margin:0!important;
+ }
+}
+</style>
+
 </body></html>
 
 <style>
