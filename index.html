@@ -4125,3 +4125,33 @@ body.theme-sigilosa .explore-featured-card .explore-caption b{
 body.theme-sigilosa .explore-page .subtle,
 body.theme-sigilosa .explore-page .page-title{color:#f4efff!important}
 </style>
+
+
+<style id="brilha-bozo-slow-cry-animation">
+/* Animação de choro lento na imagem do Bozo em Espiar */
+.bozo-punch-photo-wrap{isolation:isolate}
+.bozo-punch-photo-wrap:before,
+.bozo-punch-photo-wrap:after{
+ content:"";position:absolute;z-index:2;top:43%;width:5px;height:0;
+ border-radius:50% 50% 65% 65%;
+ pointer-events:none;opacity:0;
+ background:linear-gradient(180deg,#e8faff 0%,#9ce8ff 35%,#55bfe9 100%);
+ box-shadow:0 0 5px #b5edffb8,0 0 10px #65caff75;
+ animation:bozoSlowTear 4.8s ease-in infinite;
+}
+.bozo-punch-photo-wrap:before{left:35%;animation-delay:.35s}
+.bozo-punch-photo-wrap:after{left:64%;animation-delay:1.15s}
+@keyframes bozoSlowTear{
+ 0%{height:0;opacity:0;transform:translateY(-2px) scaleX(.8)}
+ 13%{height:8px;opacity:.9}
+ 42%{height:29px;opacity:.95;transform:translateY(8px) scaleX(1)}
+ 68%{height:43px;opacity:.85;transform:translateY(18px) scaleX(.95)}
+ 84%{height:5px;opacity:.95;transform:translateY(62px) scale(.9)}
+ 100%{height:0;opacity:0;transform:translateY(72px) scale(.7)}
+}
+.bozo-punch-photo-wrap .bozo-punch-photo{position:relative;z-index:1}
+.bozo-punch-card h2{position:relative;z-index:3}
+@media(prefers-reduced-motion:reduce){
+ .bozo-punch-photo-wrap:before,.bozo-punch-photo-wrap:after{animation:none!important;opacity:.75;height:22px}
+}
+</style>
