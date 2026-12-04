@@ -1592,6 +1592,48 @@ body.theme-sigilosa #commentsOverlay .comment-replies>.comment-thread{background
 @media(max-width:560px){.profile-cover{height:88px!important}.public-profile-cover{height:84px!important}.profile-identity{padding-bottom:10px!important}.public-profile-info{padding-bottom:10px!important}.profile-stats-modern{margin:9px 0!important}.profile-actions,.public-profile-actions{margin-top:9px!important}.profile-bio{margin:5px 0!important}.profile-social-links{margin-top:6px!important}.profile-section-head{margin-top:8px!important}.profile-post-grid{margin-top:7px!important}}
 .profile-grid-first-layout-placeholder{display:none}
 </style>
+
+<style id="public-profile-clean-refinement">
+/* Perfil público: hierarquia mais leve, compacta e elegante */
+.public-profile{gap:10px!important}
+.public-profile>.auth-link{justify-self:start;font-size:14px!important;font-weight:650!important;padding:7px 10px!important;margin:0 0 1px!important}
+.public-profile-head{border-radius:22px!important;box-shadow:0 8px 24px rgba(116,82,132,.075)!important;border:1px solid rgba(232,220,239,.72)!important}
+.public-profile-cover{height:78px!important;background-size:180% 180%!important;box-shadow:inset 0 -4px 12px #fff5!important}
+.public-profile-cover:before{opacity:.48}
+.public-profile-cover:after{font-size:17px!important;letter-spacing:4px!important;right:14px!important;top:14px!important}
+.public-profile-info{padding:0 18px 15px!important}
+.public-profile-avatar{width:76px!important;height:76px!important;margin-top:-38px!important;border-width:4px!important;box-shadow:0 3px 12px #00000018!important}
+.public-profile-name{font-size:22px!important;line-height:1.2!important;font-weight:850!important;margin:8px 0 0!important;letter-spacing:-.45px}
+.public-profile-info .profile-handle{font-size:14px!important;margin-top:2px!important;color:var(--muted)!important}
+.public-profile-info .profile-bio{font-size:15px!important;line-height:1.45!important;margin:7px 0 8px!important;max-width:54ch}
+.public-profile-info .profile-social-links{gap:6px!important;margin:6px 0!important}
+.public-profile-info .profile-social-links a{font-size:12px!important;padding:6px 9px!important;border-radius:10px!important}
+.public-profile-info .profile-stats-modern{margin:10px 0 11px!important;padding:9px 0!important;border-top:1px solid #eee8f1;border-bottom:1px solid #eee8f1}
+.public-profile-info .profile-stat{font-size:12px!important;line-height:1.25!important;padding:0 5px!important}
+.public-profile-info .profile-stat b{font-size:18px!important;margin-bottom:2px!important}
+.public-profile-actions{gap:8px!important;margin-top:10px!important}
+.public-profile-actions button{min-width:0!important;min-height:42px!important;padding:9px 11px!important;border-radius:13px!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap!important;box-shadow:none!important}
+.public-profile-actions .public-profile-follow{box-shadow:0 3px 9px #d88db422!important}
+.public-profile-actions .profile-action{font-weight:700!important}
+.public-profile>.profile-section-head{margin:1px 3px 0!important;align-items:center}
+.public-profile>.profile-section-head h2{font-size:17px!important;font-weight:800!important;letter-spacing:-.25px}
+.public-profile>.profile-tabs{padding:0 3px!important}
+.public-profile .profile-post-grid{gap:5px!important;margin-top:5px!important}
+@media(max-width:560px){
+ .public-profile{gap:9px!important}
+ .public-profile-cover{height:72px!important}
+ .public-profile-info{padding:0 14px 13px!important}
+ .public-profile-avatar{width:70px!important;height:70px!important;margin-top:-35px!important}
+ .public-profile-name{font-size:21px!important}
+ .public-profile-info .profile-bio{font-size:14px!important}
+ .public-profile-info .profile-stats-modern{margin:8px 0 9px!important;padding:8px 0!important}
+ .public-profile-info .profile-stat{font-size:11px!important}
+ .public-profile-info .profile-stat b{font-size:17px!important}
+ .public-profile-actions button{font-size:13px!important;min-height:40px!important;padding:8px 7px!important}
+ .public-profile>.auth-link{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){.public-profile-cover,.public-profile-cover:before,.public-profile-cover:after{animation:none!important}}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
