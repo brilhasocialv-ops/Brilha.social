@@ -1466,70 +1466,30 @@ body.theme-sigilosa #commentsOverlay .comment-replies>.comment-thread{background
 
 
 <style id="brilha-featured-layout-final">
-/* Publicações em destaque: imagem limpa dentro do coração e nome fora, abaixo */
-.explore-grid{
- display:grid!important;
- grid-template-columns:repeat(3,minmax(0,1fr))!important;
- align-items:start!important;
- gap:25px 20px!important;
- width:100%!important;
- max-width:690px!important;
- margin:22px auto 0!important;
- padding:18px 12px 28px!important;
-}
-.explore-featured-card{
- display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:flex-start!important;gap:12px!important;min-width:0!important;
- position:relative!important;perspective:1000px!important;
- animation:featuredHeartDrift 5s ease-in-out infinite!important;
-}
-.explore-featured-card:nth-child(3n+2){animation-delay:-1.6s!important}
-.explore-featured-card:nth-child(3n){animation-delay:-3.2s!important}
-.explore-featured-card .explore-item{
- position:relative!important;display:block!important;
- width:100%!important;max-width:190px!important;aspect-ratio:1/1!important;
- flex:none!important;padding:0!important;border:0!important;
- overflow:visible!important;background:transparent!important;
- transform-style:preserve-3d!important;
- filter:drop-shadow(0 3px 1px #6e477d88) drop-shadow(0 9px 7px #a85fb477) drop-shadow(0 16px 15px #bd70c655) drop-shadow(0 0 12px #efa8e966)!important;
- transition:transform .35s ease,filter .35s ease!important;
-}
-.explore-featured-card .explore-item .explore-caption{display:none!important}
-.explore-featured-card .explore-item img{
- display:block!important;width:100%!important;height:100%!important;
- object-fit:cover!important;object-position:center!important;
- border-radius:0!important;transform:translateZ(8px)!important;
-}
-.explore-featured-card .explore-featured-name{
- position:relative!important;display:flex!important;align-items:center!important;
- justify-content:center!important;width:min(100%,190px)!important;min-height:31px!important;
- padding:6px 12px!important;margin:0!important;
- border:1px solid #fff!important;border-radius:999px!important;
- background:linear-gradient(145deg,#fff 0%,#fff8fd 48%,#f0e6ff 100%)!important;
- color:#754b96!important;
- font-family:ui-rounded,"Nunito","Arial Rounded MT Bold",system-ui,sans-serif!important;
- font-size:clamp(10px,2.5vw,13px)!important;font-weight:850!important;
- line-height:1.2!important;letter-spacing:.2px!important;text-align:center!important;
- overflow-wrap:anywhere!important;
- box-shadow:0 3px 0 #d9c1e8,0 7px 14px #86609c30,inset 0 1px 3px #fff!important;
-}
-.explore-featured-card .explore-item:active{
- transform:translateY(-3px) rotateX(5deg) scale(.96)!important;
- filter:drop-shadow(0 5px 2px #6e477d88) drop-shadow(0 13px 12px #a85fb499) drop-shadow(0 20px 18px #bd70c677)!important;
-}
-@keyframes featuredHeartDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media(hover:hover){
- .explore-featured-card .explore-item:hover{transform:translateY(-6px) rotateX(5deg) scale(1.035)!important;filter:drop-shadow(0 5px 2px #6e477d99) drop-shadow(0 15px 13px #a85fb499) drop-shadow(0 23px 20px #bd70c677)!important}
- .explore-featured-card .explore-featured-name{transition:transform .25s ease,box-shadow .25s ease!important}
- .explore-featured-card:hover .explore-featured-name{transform:translateY(-2px)!important;box-shadow:0 4px 0 #d9c1e8,0 10px 18px #86609c45,inset 0 1px 3px #fff!important}
-}
-@media(max-width:520px){
- .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 13px!important;padding:14px 5px 24px!important}
- .explore-featured-card{gap:9px!important}
- .explore-featured-card .explore-item,.explore-featured-card .explore-featured-name{max-width:160px!important}
- .explore-featured-card .explore-featured-name{min-height:28px!important;font-size:11px!important}
-}
-@media(prefers-reduced-motion:reduce){.explore-featured-card,.explore-featured-card .explore-item,.explore-featured-card .explore-featured-name{animation:none!important;transition:none!important}}
+/* Redesign isolado de Publicações em destaque */
+.explore-featured-section{position:relative;width:100%;margin:30px auto 8px;padding:20px 14px 10px;border:1px solid #eadcf5;border-radius:25px;background:linear-gradient(145deg,#fff 0%,#fffaff 52%,#f8f1ff 100%);box-shadow:0 12px 30px #8760a018,inset 0 1px 0 #fff;overflow:hidden}
+.explore-featured-section:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#b98be9,#f3a9d8,#9bcdf2,#c5a2f4)}
+.explore-featured-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
+.explore-featured-heading-copy{min-width:0}
+.explore-featured-kicker{display:inline-flex;align-items:center;gap:5px;margin-bottom:5px;color:#a16cbd;font:850 9px/1.2 ui-rounded,"Nunito",system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.explore-featured-heading h2{margin:0!important;color:#49345f;font:900 clamp(19px,4.5vw,25px)/1.12 ui-rounded,"Nunito","Arial Rounded MT Bold",system-ui,sans-serif!important;letter-spacing:-.65px;text-shadow:0 2px 0 #fff}
+.explore-featured-heading p{margin:6px 0 0;color:#907e9e;font:600 11px/1.4 ui-rounded,"Nunito",system-ui,sans-serif}
+.explore-featured-spark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #fff;border-radius:15px;background:linear-gradient(145deg,#fff,#f1e4ff);color:#b77ed4;font-size:21px;box-shadow:0 4px 0 #dfc9ed,0 8px 16px #9b6cba24,inset 0 1px 3px #fff;animation:featuredSparkPulse 3.2s ease-in-out infinite}
+.explore-featured-section .explore-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start!important;gap:24px 15px!important;width:100%!important;max-width:680px!important;margin:10px auto 0!important;padding:12px 2px 22px!important}
+.explore-featured-section .explore-featured-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;min-width:0!important;position:relative!important;perspective:900px!important;animation:featuredCardBob 5.6s ease-in-out infinite!important}
+.explore-featured-section .explore-featured-card:nth-child(3n+2){animation-delay:-1.8s!important}
+.explore-featured-section .explore-featured-card:nth-child(3n){animation-delay:-3.6s!important}
+.explore-featured-section .explore-featured-card .explore-item{position:relative!important;display:block!important;width:100%!important;max-width:170px!important;aspect-ratio:1!important;flex:none!important;padding:0!important;border:0!important;overflow:visible!important;background:transparent!important;transform-style:preserve-3d!important;filter:drop-shadow(0 4px 2px #72508455) drop-shadow(0 11px 9px #b77bc65c)!important;transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .42s ease!important}
+.explore-featured-section .explore-featured-card .explore-item .explore-caption{display:none!important}
+.explore-featured-section .explore-featured-card .explore-item img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;transform:translateZ(7px)!important;transition:transform .5s ease!important}
+.explore-featured-section .explore-featured-card .explore-featured-name{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:min(100%,170px)!important;min-height:30px!important;padding:6px 10px!important;margin:0!important;border:1px solid #fff!important;border-radius:12px!important;background:linear-gradient(135deg,#fff 0%,#fff8fd 50%,#f0e8ff 100%)!important;color:#76518e!important;font:850 clamp(10px,2.4vw,12px)/1.2 ui-rounded,"Nunito","Arial Rounded MT Bold",system-ui,sans-serif!important;letter-spacing:.25px!important;text-align:center!important;overflow-wrap:anywhere!important;box-shadow:0 3px 0 #dfcce9,0 7px 13px #87609c22,inset 0 1px 3px #fff!important;transition:transform .3s ease,box-shadow .3s ease!important}
+.explore-featured-section .explore-featured-card:active .explore-item{transform:translateY(-3px) scale(.96)!important}
+.explore-featured-section .explore-featured-card:active .explore-featured-name{transform:translateY(-2px)!important}
+@keyframes featuredCardBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes featuredSparkPulse{0%,100%{transform:translateY(0) rotate(-4deg);filter:brightness(1)}50%{transform:translateY(-3px) rotate(4deg);filter:brightness(1.08)}}
+@media(hover:hover){.explore-featured-section .explore-featured-card .explore-item:hover{transform:translateY(-7px) rotateX(5deg) scale(1.035)!important;filter:drop-shadow(0 6px 3px #72508466) drop-shadow(0 16px 13px #b77bc680)!important}.explore-featured-section .explore-featured-card .explore-item:hover img{transform:translateZ(10px) scale(1.035)!important}.explore-featured-section .explore-featured-card:hover .explore-featured-name{transform:translateY(-2px)!important;box-shadow:0 4px 0 #dfcce9,0 10px 17px #87609c38,inset 0 1px 3px #fff!important}}
+@media(max-width:520px){.explore-featured-section{margin-top:24px;padding:17px 10px 7px;border-radius:21px}.explore-featured-section .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 12px!important;padding:10px 2px 18px!important}.explore-featured-section .explore-featured-card{gap:8px!important}.explore-featured-section .explore-featured-card .explore-item,.explore-featured-section .explore-featured-card .explore-featured-name{max-width:150px!important}.explore-featured-section .explore-featured-card .explore-featured-name{min-height:28px!important;font-size:10px!important}.explore-featured-spark{flex-basis:37px;width:37px;height:37px;border-radius:13px}}
+@media(prefers-reduced-motion:reduce){.explore-featured-section .explore-featured-card,.explore-featured-spark{animation:none!important;transition:none!important}}
 </style>
 
 </head>
@@ -1726,7 +1686,7 @@ function explorePage(){
   const heading='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h1 class="page-title">Espiar</h1><p class="subtle">Descubra pessoas, faça conexões e veja o que elas compartilham.</p></div><button id="exploreSearchToggle" class="iconbtn" type="button" aria-label="Pesquisar usuário" aria-expanded="false" onclick="toggleExploreSearch()">🔍</button></div>';
   const search='<section id="exploreSearchPanel" class="panel hidden" style="padding:15px;margin-top:14px"><label for="exploreUserSearch" style="display:block;font-weight:750;margin-bottom:9px">Pesquisar por @usuário</label><div style="display:flex;gap:9px;align-items:center"><input id="exploreUserSearch" class="field" style="border-radius:15px" type="search" placeholder="Digite o @ ou nome de usuário" autocomplete="off" oninput="searchExploreUsers()"><button class="iconbtn" type="button" aria-label="Buscar" onclick="searchExploreUsers()">⌕</button></div><div id="exploreUserResults"><div class="subtle" style="padding:12px 2px">Digite o @usuário para encontrar uma pessoa.</div></div></section>';
   const cards=posts.map(p=>'<article class="explore-featured-card"><button type="button" class="explore-item" onclick="openImage(this.querySelector(\\'img\\').src)" aria-label="Ver publicação de '+esc(p.author)+'"><img src="'+p.image+'" alt="Publicação de '+esc(p.author)+'"></button><div class="explore-featured-name">'+esc(p.author)+'</div></article>').join('');
-  return heading+bozo+search+friendSuggestionsSection()+shoutSection+spotify+(cards?'<h2 style="font-size:18px;margin-top:24px">Publicações em destaque</h2><section class="explore-grid">'+cards+'</section>':'<div class="panel empty explore-empty">As fotos das suas conexões aparecerão aqui. 🌈</div>');
+  return heading+bozo+search+friendSuggestionsSection()+shoutSection+spotify+(cards?'<section class="explore-featured-section"><header class="explore-featured-heading"><div class="explore-featured-heading-copy"><span class="explore-featured-kicker">✦ MOMENTOS QUE BRILHAM</span><h2>Publicações em destaque</h2><p>Um cantinho especial para fotos das suas conexões.</p></div><span class="explore-featured-spark" aria-hidden="true">✧</span></header><div class="explore-grid">'+cards+'</div></section>':'<div class="panel empty explore-empty">As fotos das suas conexões aparecerão aqui. 🌈</div>');
 }
 function createPage(){return `<div class="create-hub"><header class="create-hub-head"><div><span class="create-eyebrow">SEU MOMENTO, SEU JEITO ✨</span><h1 class="page-title">Criar publicação</h1><p class="subtle">Escolha como quer brilhar hoje.</p></div><div class="create-user-chip">${avatar(me().name)}<span><b>${esc(me().name||'Você')}</b><small>Publicando no seu perfil</small></span></div></header><section class="create-mode-grid" role="group" aria-label="Tipo de publicação"><button type="button" class="create-mode active" data-create-mode="photo" onclick="setCreateMode('photo')"><span class="create-mode-icon">📸</span><b>Foto / vídeo</b><small>Compartilhe um registro</small></button><button type="button" class="create-mode" data-create-mode="text" onclick="setCreateMode('text')"><span class="create-mode-icon">💬</span><b>Texto</b><small>Conte o que pensa</small></button><button type="button" class="create-mode" data-create-mode="audio" onclick="setCreateMode('audio')"><span class="create-mode-icon">🎙️</span><b>Áudio</b><small>Até 10 segundos</small></button><button type="button" class="create-mode" data-create-mode="story" onclick="setCreateMode('story')"><span class="create-mode-icon">🌈</span><b>Story</b><small>Some em 24 horas</small></button><button type="button" class="create-mode" data-create-mode="spotify" onclick="setCreateMode('spotify')"><span class="create-mode-icon">🎧</span><b>Faixas</b><small>Música ou playlist</small></button></section><section class="composer create-composer"><input id="createMode" type="hidden" value="photo"><div class="create-section-heading"><div><b id="createStepTitle">Sua foto ou vídeo</b><small id="createStepHint">Adicione uma mídia e escreva uma legenda se quiser.</small></div><span class="create-step-pill">01 · CRIAR</span></div><div class="compose-row create-caption-row">${avatar(me().name)}<div class="mention-wrap"><textarea id="postText" rows="4" maxlength="1000" placeholder="Escreva uma legenda… Use @ para mencionar alguém." oninput="mentionInput(this);updateCreateCounter()" onkeydown="mentionKeydown(event,this)"></textarea><div id="postMentionSuggestions" class="mention-suggestions hidden"></div><div class="create-caption-meta"><small>Compartilhe do seu jeito ✨</small><small id="createCharCount">0 / 1.000</small></div></div></div><div id="createMediaTools" class="create-tools"><div class="create-media-choices"><button type="button" class="upload-tile create-upload-main" onclick="document.getElementById(\'photo\').click()"><span class="upload-emoji">🖼️</span><span><b>Escolher da galeria</b><small>Selecione foto ou vídeo do aparelho</small></span><span class="upload-plus">＋</span></button><button type="button" class="upload-tile create-upload-main" onclick="document.getElementById(\'photoCamera\').click()"><span class="upload-emoji">📷</span><span><b>Abrir câmera</b><small>Tirar uma foto agora</small></span><span class="upload-plus">＋</span></button><input id="photo" type="file" accept="image/*,video/*" hidden><input id="photoCamera" type="file" accept="image/*" capture="environment" hidden></div><div class="create-upload-note">A prévia mantém a proporção original da sua mídia.</div></div><div id="createAudioTools" class="hidden"><label class="upload-tile create-upload-main"><span class="upload-emoji">🎙️</span><span><b>Escolher arquivo de áudio</b><small>MP3, M4A ou outro formato compatível · até 10s</small></span><span class="upload-plus">＋</span><input id="audio" type="file" accept="audio/*"></label></div><div id="fileName" class="subtle create-file-name">Nenhum arquivo selecionado</div><div id="mediaPreview" class="create-preview"><div class="create-preview-empty"><span>✨</span><b>Sua prévia aparecerá aqui</b><small>O conteúdo será exibido antes de publicar.</small></div></div><section id="createSpotifyPanel" class="create-spotify-panel"><div class="create-spotify-icon">♫</div><div class="create-spotify-copy"><b>Adicionar música do Spotify</b><small>Deixe sua publicação com a sua trilha sonora.</small></div><input id="createSpotifyUrl" class="field" type="url" placeholder="Cole o link da faixa ou playlist"><small class="create-spotify-foot">Disponível para foto e Story com imagem ou vídeo.</small></section><section id="createSpotifyShareTools" class="create-spotify-panel hidden"><div class="create-spotify-icon">🎧</div><div class="create-spotify-copy"><b>Compartilhar no Espiar</b><small>Adicione uma faixa ou playlist para suas conexões descobrirem e ouvirem.</small></div><input id="createSpotifyShareUrl" class="field" type="url" placeholder="https://open.spotify.com/track/... ou /playlist/..."><div id="createSpotifySharePreview" class="create-preview"><div class="create-preview-empty"><span>🎶</span><b>Sua prévia aparecerá aqui</b><small>Cole um link do Spotify para visualizar.</small></div></div><small class="create-spotify-foot">A publicação ficará disponível no Espiar por 24 horas.</small></section><div id="createStoryHint" class="create-story-hint hidden"><span>⏳</span><div><b>Seu Story fica por 24 horas</b><small>Ele aparece na área de Stories e desaparece automaticamente.</small></div></div><div class="create-publish-footer"><button type="button" class="pill" onclick="clearCreateForm()">Limpar tudo</button><button type="button" class="primary create-publish-button" id="createPublishButton" onclick="publish()"><span>Publicar</span><span>✦</span></button></div><input type="checkbox" id="temporary" class="hidden" aria-hidden="true"></section></div>`}
 function setCreateMode(mode){const allowed=['photo','text','audio','story','spotify'];if(!allowed.includes(mode))return;const input=$('#createMode');if(input)input.value=mode;document.querySelectorAll('[data-create-mode]').forEach(btn=>btn.classList.toggle('active',btn.dataset.createMode===mode));const media=$('#createMediaTools'),audio=$('#createAudioTools'),spotify=$('#createSpotifyPanel'),spotifyShare=$('#createSpotifyShareTools'),story=$('#createStoryHint'),temporary=$('#temporary'),file=$('#photo'),title=$('#createStepTitle'),hint=$('#createStepHint'),upload=$('#createUploadTitle'),publishButton=$('#createPublishButton');if(media)media.classList.toggle('hidden',!['photo','story'].includes(mode));if(audio)audio.classList.toggle('hidden',mode!=='audio');if(spotify)spotify.classList.toggle('hidden',!['photo','story'].includes(mode));if(spotifyShare)spotifyShare.classList.toggle('hidden',mode!=='spotify');if(story)story.classList.toggle('hidden',mode!=='story');if(temporary)temporary.checked=mode==='story';if(file)file.accept=mode==='story'?'image/*,video/*':'image/*';if(title)title.textContent=({photo:'Sua foto',text:'Sua mensagem',audio:'Seu áudio',story:'Seu Story',spotify:'Sua faixa ou playlist'})[mode];if(hint)hint.textContent=({photo:'Escolha uma foto e conte a história por trás dela.',text:'Uma ideia, um recado ou aquele pensamento que merece ser compartilhado.',audio:'Grave ou escolha um áudio curtinho para compartilhar.',story:'Prepare um momento especial que ficará disponível por 24 horas.',spotify:'Cole um link do Spotify e compartilhe diretamente no painel Espiar.'})[mode];if(upload)upload.textContent=mode==='story'?'Escolher foto ou vídeo para o Story':'Escolher foto';if(publishButton){publishButton.querySelector('span').textContent=mode==='story'?'Publicar Story':mode==='spotify'?'Compartilhar no Espiar':'Publicar';}if(mode==='text'||mode==='audio'||mode==='spotify'){if(file)file.value='';if($('#photo'))$('#photo').value='';if($('#mediaPreview'))$('#mediaPreview').innerHTML='<div class="create-preview-empty"><span>✨</span><b>Sua prévia aparecerá aqui</b><small>O conteúdo será exibido antes de publicar.</small></div>';if($('#fileName'))$('#fileName').textContent='Nenhum arquivo selecionado'}if(mode!=='audio'&&$('#audio'))$('#audio').value='';if(mode!=='story'&&mode!=='photo'&&$('#createSpotifyUrl'))$('#createSpotifyUrl').value='';}
