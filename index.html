@@ -1354,26 +1354,45 @@ body.theme-sigilosa #commentsOverlay .comment-reaction-picker button{background:
 @media(max-width:600px){#commentsOverlay .comments-modal{border-radius:24px}#commentsOverlay .comments-list>.comment-thread{padding:9px;border-radius:16px}#commentsOverlay .comment-reaction-picker{gap:3px;padding:6px}#commentsOverlay .comment-reaction-picker button{width:32px;height:32px;font-size:19px}}
 
 <style id="comments-layout-refined">
-/* Cartões de comentários finos, clean e holográficos */
+/* Comentários ultrafinos, dinâmicos e com holografia arco-íris */
 @property --comment-holo-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-#commentsOverlay .comments-list{gap:9px!important;padding:12px!important}
-#commentsOverlay .comments-list>.comment-thread{position:relative!important;isolation:isolate!important;display:flex!important;align-items:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:9px 10px!important;border:1px solid transparent!important;border-radius:15px!important;background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,conic-gradient(from var(--comment-holo-angle),#ff69c9,#b18aff,#55dcf2,#83edc1,#ffe58a,#ff69c9) border-box!important;box-shadow:0 2px 7px #7c55a510,0 0 7px #d77cff20,inset 0 1px 0 #ffffffc9!important;animation:commentHoloBorder 6s linear infinite!important}
+#commentsOverlay .comments-list{gap:8px!important;padding:11px!important}
+#commentsOverlay .comments-list>.comment-thread{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:flex!important;align-items:flex-start!important;gap:8px!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:8px 9px!important;
+ border:1px solid transparent!important;border-radius:14px!important;
+ background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,
+ conic-gradient(from var(--comment-holo-angle),#ff48c8,#b05cff,#4ccfff,#52e8bb,#f6ed62,#ff8b45,#ff48c8) border-box!important;
+ box-shadow:0 2px 6px #8060a510,0 0 8px #d56cff24,inset 0 1px 0 #ffffffc9!important;
+ animation:commentHoloBorder 4.5s linear infinite,commentCardFloat 3.8s ease-in-out infinite!important;
+ transition:transform .22s ease,box-shadow .22s ease!important;
+}
+#commentsOverlay .comments-list>.comment-thread:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ border-radius:inherit!important;
+ background:linear-gradient(115deg,transparent 20%,#ffffff38 42%,#ffffff08 54%,transparent 72%)!important;
+ background-size:220% 100%!important;animation:commentHoloShimmer 5s ease-in-out infinite!important;
+}
 @keyframes commentHoloBorder{to{--comment-holo-angle:360deg}}
-#commentsOverlay .comment-thread-body{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+@keyframes commentHoloShimmer{0%,100%{background-position:130% 0}50%{background-position:-30% 0}}
+@keyframes commentCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+#commentsOverlay .comment-thread-body{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
 #commentsOverlay .comment-copy{width:100%!important;min-width:0!important;overflow-wrap:anywhere!important}
-#commentsOverlay .comment-copy>b{font-size:12.5px!important;font-weight:750!important}
-#commentsOverlay .comment-copy>small.comment-handle{display:inline!important;margin-left:5px!important;font-size:10.5px!important}
-#commentsOverlay .comment-copy .comment-text{margin:4px 0 0!important;font-size:12.5px!important;line-height:1.42!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;color:var(--ink)!important}
-#commentsOverlay .comment-tools{display:flex!important;gap:10px!important;margin:0!important}
-#commentsOverlay .comment-tools button{padding:2px 0!important;background:transparent!important;color:var(--muted)!important;font-size:10.5px!important;font-weight:650!important}
-#commentsOverlay .comment-reactions{display:flex!important;align-items:center!important;gap:5px!important;margin:0!important}
-#commentsOverlay .comment-replies{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important;margin:2px 0 0!important;padding:0 0 0 9px!important;border-left:1px solid #c9a5f477!important}
-#commentsOverlay .comment-replies>.comment-thread{padding:8px 9px!important;border-radius:13px!important;box-shadow:0 2px 6px #7c55a50c,0 0 6px #d77cff18,inset 0 1px 0 #ffffffb8!important}
+#commentsOverlay .comment-copy>b{font-size:12px!important;font-weight:700!important}
+#commentsOverlay .comment-copy>small.comment-handle{display:inline!important;margin-left:5px!important;font-size:10px!important}
+#commentsOverlay .comment-copy .comment-text{margin:3px 0 0!important;font-size:12px!important;line-height:1.4!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;color:var(--ink)!important}
+#commentsOverlay .comment-tools{display:flex!important;gap:9px!important;margin:0!important}
+#commentsOverlay .comment-tools button{padding:2px 0!important;background:transparent!important;color:var(--muted)!important;font-size:10px!important;font-weight:650!important}
+#commentsOverlay .comment-reactions{display:flex!important;align-items:center!important;gap:4px!important;margin:0!important}
+#commentsOverlay .comment-replies{display:flex!important;flex-direction:column!important;gap:6px!important;width:100%!important;min-width:0!important;margin:2px 0 0!important;padding:0 0 0 8px!important;border-left:1px solid #c9a5f477!important}
+#commentsOverlay .comment-replies>.comment-thread{padding:7px 8px!important;border-radius:12px!important;box-shadow:0 2px 6px #8060a510,0 0 7px #d56cff20,inset 0 1px 0 #ffffffb8!important}
 #commentsOverlay .comment-form{background:var(--card,#fff)!important}
-body.theme-sigilosa #commentsOverlay .comments-list>.comment-thread{background:linear-gradient(#1b1930,#1b1930) padding-box,conic-gradient(from var(--comment-holo-angle),#f17bc9,#b39aff,#5de1ec,#91efc5,#ffe58a,#f17bc9) border-box!important;box-shadow:0 2px 8px #0003,0 0 8px #c77bff24,inset 0 1px 0 #ffffff16!important}
-body.theme-sigilosa #commentsOverlay .comment-replies>.comment-thread{background:linear-gradient(#202039,#202039) padding-box,conic-gradient(from var(--comment-holo-angle),#f17bc9,#b39aff,#5de1ec,#91efc5,#ffe58a,#f17bc9) border-box!important}
-@media(max-width:600px){#commentsOverlay .comments-list{gap:8px!important;padding:10px!important}#commentsOverlay .comments-list>.comment-thread{padding:8px 9px!important;border-radius:14px!important}#commentsOverlay .comment-copy .comment-text{font-size:12px!important;line-height:1.4!important}}
-@media(prefers-reduced-motion:reduce){#commentsOverlay .comments-list>.comment-thread{animation:none!important}}
+body.theme-sigilosa #commentsOverlay .comments-list>.comment-thread{background:linear-gradient(#1b1930,#1b1930) padding-box,conic-gradient(from var(--comment-holo-angle),#ff70d0,#bd83ff,#61dcff,#72efc8,#fff18b,#ff9b70,#ff70d0) border-box!important;box-shadow:0 2px 8px #0003,0 0 9px #ce80ff30,inset 0 1px 0 #ffffff18!important}
+body.theme-sigilosa #commentsOverlay .comment-replies>.comment-thread{background:linear-gradient(#202039,#202039) padding-box,conic-gradient(from var(--comment-holo-angle),#ff70d0,#bd83ff,#61dcff,#72efc8,#fff18b,#ff9b70,#ff70d0) border-box!important}
+@media(hover:hover){#commentsOverlay .comments-list>.comment-thread:hover{transform:translateY(-2px) scale(1.003)!important;box-shadow:0 4px 12px #8060a51b,0 0 12px #d56cff38!important}}
+@media(max-width:600px){#commentsOverlay .comments-list{gap:7px!important;padding:9px!important}#commentsOverlay .comments-list>.comment-thread{padding:7px 8px!important;border-radius:13px!important}#commentsOverlay .comment-copy .comment-text{font-size:11.8px!important;line-height:1.38!important}}
+@media(prefers-reduced-motion:reduce){#commentsOverlay .comments-list>.comment-thread,#commentsOverlay .comments-list>.comment-thread:before{animation:none!important;transition:none!important}}
 </style></style></head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
