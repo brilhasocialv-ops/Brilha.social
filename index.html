@@ -3765,3 +3765,72 @@ img.avatar,
 @media(max-width:560px){.profile-post-grid{gap:6px!important;padding:4px!important;border-radius:18px!important}.profile-post-tile{border-radius:11px!important}}
 @media(prefers-reduced-motion:reduce){.profile-post-tile,.profile-post-tile img,.profile-post-tile:after{transition:none!important}}
 </style>
+
+
+<style id="brilha-theme-contrast-final-fix">
+/* Contraste consistente nos seis temas: texto sempre acompanha a luminosidade da superfície. */
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro){
+  color:var(--ink)!important;
+}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro)
+:is(.panel,.composer,.post,.auth-card,.setting,.chat-user,.chat-window,.chat-users,.comment,.profile-edit-group,.profile-group-content,.theme-cards button,.profile-stats-modern,.profile-stat,.profile-shout-card,.modal,.comments-modal,.profile-post-dialog,.spotify-profile-item){
+  color:var(--ink)!important;
+}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro)
+:is(.panel,.composer,.post,.auth-card,.setting,.chat-user,.chat-window,.chat-users,.comment,.profile-edit-group,.profile-group-content,.theme-cards button,.profile-stats-modern,.profile-stat,.profile-shout-card,.modal,.comments-modal,.profile-post-dialog,.spotify-profile-item)
+:is(p,b,strong,small,label,h1,h2,h3,summary,legend,a,span):not(.theme-preview){
+  color:inherit!important;
+}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro)
+:is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,.field,.comment-form input,.chat-compose input){
+  color:var(--ink)!important;
+  background-color:var(--card)!important;
+  border-color:var(--line)!important;
+  caret-color:var(--ink)!important;
+}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro)
+:is(input,textarea,select)::placeholder{
+  color:var(--muted)!important;
+  opacity:1!important;
+}
+
+/* Sigilosa é o único tema escuro: superfícies e campos usam texto claro. */
+body.theme-sigilosa{color:var(--ink)!important;color-scheme:dark}
+body.theme-sigilosa
+:is(.panel,.composer,.post,.auth-card,.setting,.chat-user,.chat-window,.chat-users,.comment,.profile-edit-group,.profile-group-content,.theme-cards button,.profile-stats-modern,.profile-stat,.profile-shout-card,.modal,.comments-modal,.profile-post-dialog,.spotify-profile-item){
+  color:var(--ink)!important;
+}
+body.theme-sigilosa
+:is(.panel,.composer,.post,.auth-card,.setting,.chat-user,.chat-window,.chat-users,.comment,.profile-edit-group,.profile-group-content,.theme-cards button,.profile-stats-modern,.profile-stat,.profile-shout-card,.modal,.comments-modal,.profile-post-dialog,.spotify-profile-item)
+:is(p,b,strong,small,label,h1,h2,h3,summary,legend,a,span):not(.theme-preview){
+  color:inherit!important;
+}
+body.theme-sigilosa
+:is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,.field,.comment-form input,.chat-compose input){
+  color:#f4efff!important;
+  background-color:#252133!important;
+  border-color:var(--line)!important;
+  caret-color:#f4efff!important;
+}
+body.theme-sigilosa :is(input,textarea,select)::placeholder{
+  color:#b5adc7!important;opacity:1!important;
+}
+
+/* Os cartões de escolha mantêm amostras próprias e rótulos legíveis, inclusive selecionados. */
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro) .theme-cards button,
+body.theme-sigilosa .theme-cards button{
+  background:var(--card)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro) .theme-cards button :is(strong,small),
+body.theme-sigilosa .theme-cards button :is(strong,small){
+  color:var(--ink)!important;
+}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro) .theme-cards button small,
+body.theme-sigilosa .theme-cards button small{opacity:.78}
+body:is(.theme-padrao,.theme-padraozinha,.theme-cdzinha,.theme-foradomeio,.theme-cheirodecouro) .subtle{
+  color:var(--muted)!important;
+}
+body.theme-sigilosa .subtle{color:var(--muted)!important}
+</style>
