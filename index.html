@@ -2394,6 +2394,45 @@ if ("serviceWorker" in navigator) {
 @media(prefers-reduced-motion:reduce){.post-tool-btn,.post-tool-btn:after{animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="brilha-feed-uniform-photo-frame">
+/* Feed: todas as fotos ocupam o mesmo quadro; abrir mantém o arquivo original */
+.post .post-media,
+.post .spotify-media-wrap > .post-media {
+  display:block!important;
+  width:100%!important;
+  height:clamp(250px, 52vw, 360px)!important;
+  max-height:none!important;
+  aspect-ratio:4/3!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.post .post-carousel-slide {
+  height:clamp(250px, 52vw, 360px)!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+.post .post-carousel-slide img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:850px){
+  .post .post-media,
+  .post .spotify-media-wrap > .post-media,
+  .post .post-carousel-slide {
+    height:clamp(230px, 78vw, 310px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .post .post-media{transition:none!important}
+}
+</style>
+
 </body></html>
 
 <style>
