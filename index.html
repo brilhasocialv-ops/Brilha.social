@@ -1199,7 +1199,134 @@ body.theme-sigilosa .create-mode,body.theme-sigilosa .create-caption-row,body.th
 #boot-screen p{color:#77728c;margin:8px 0 18px}
 #boot-screen button{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(105deg,#ff8a63,#ffc64e,#9bd76f,#54c9d8,#8874ec,#dc70c7);color:white;font-weight:800}
 </style>
-</head>
+<style id="feed-comments-holographic-refresh">
+/* Visual exclusivo da janela de comentários do feed */
+#commentsOverlay .comments-modal{
+  width:min(100%,640px);max-height:min(88dvh,840px);border-radius:30px;
+  border:1px solid #ffffffd9;
+  background:linear-gradient(155deg,#fffffffa 0%,#f8f5ff 52%,#f1fbff 100%);
+  box-shadow:0 28px 80px #31204b35,0 8px 24px #9b79c933,inset 0 1px 0 #fff;
+  overflow:hidden
+}
+#commentsOverlay .comments-modal .modal-head{
+  padding:19px 20px 16px;border:0;
+  background:linear-gradient(110deg,#fff8fd,#f5f4ff 55%,#edfbff);
+  box-shadow:0 5px 18px #9c7bc51c
+}
+#commentsOverlay .comments-modal .modal-head b{font-size:17px;letter-spacing:-.2px;color:#47345f}
+#commentsOverlay .comments-modal .modal-head .subtle{font-size:11px;margin-top:3px;color:#9585aa}
+#commentsOverlay .comments-modal .modal-head .iconbtn{
+  width:38px;height:38px;border-radius:50%;border:1px solid #ffffff;
+  background:linear-gradient(145deg,#fff,#f0eaff);color:#7953a5;
+  box-shadow:0 5px 13px #7d59a526,inset 0 1px 1px #fff
+}
+#commentsOverlay .comments-modal .comments-list{
+  padding:13px 14px 18px;gap:11px;background:linear-gradient(180deg,#fbfaff,#f7fbff)
+}
+#commentsOverlay .comments-list>.comment-thread{
+  position:relative;display:flex;align-items:flex-start;gap:10px;
+  margin:2px 0;padding:13px 13px 12px;border:1px solid transparent;border-radius:22px;
+  background:linear-gradient(145deg,#fff 0%,#fffaff 55%,#f5fcff 100%) padding-box,
+    linear-gradient(125deg,#ff9bd4,#b69cff 35%,#73e4e8 68%,#ffe08e) border-box;
+  box-shadow:0 8px 19px #6d4d9820,0 2px 5px #fff,inset 0 1px 0 #fff;
+  transition:transform .18s ease,box-shadow .18s ease
+}
+#commentsOverlay .comment-thread .comment-avatar .avatar{
+  width:39px;height:39px;border:2px solid #fff;
+  box-shadow:0 4px 12px #8c68b33b,0 0 0 2px #d9c5f4
+}
+#commentsOverlay .comment-thread-body .comment-copy>b{font-size:13px;color:#49365f}
+#commentsOverlay .comment-thread-body .comment-handle{color:#a18ab8}
+#commentsOverlay .comment-thread-body .comment-text{color:#554b61;line-height:1.48;font-size:13px}
+#commentsOverlay .comment-thread-body .comment-tools button,
+#commentsOverlay .comment-thread-body .comment-edit{color:#8b59bd}
+#commentsOverlay .comment-thread-body .comment-edit{
+  background:linear-gradient(145deg,#fff,#f8efff);border:1px solid #eadcf7;
+  box-shadow:0 3px 8px #9567b21c
+}
+#commentsOverlay .comment-thread-body .comment-reactions{gap:7px;margin-top:7px}
+#commentsOverlay .comment-thread-body .comment-reaction{
+  min-width:35px;justify-content:center;padding:6px 9px;border:1px solid #eadff5;
+  border-radius:999px;background:linear-gradient(145deg,#fff,#f7f2ff);
+  box-shadow:0 3px 7px #72528b16,inset 0 1px 0 #fff
+}
+#commentsOverlay .comment-thread-body .comment-reaction.selected{
+  border-color:#e7a9d0;background:linear-gradient(145deg,#fff0f8,#f1eaff);
+  box-shadow:0 4px 12px #d783b52c
+}
+#commentsOverlay .comment-replies{
+  margin:9px 0 0 5px;padding:8px 0 0 10px;border:0;
+  border-left:2px solid transparent;border-image:linear-gradient(#f49bd1,#a99bfa,#72dfe2) 1
+}
+#commentsOverlay .comment-replies .comment-thread{
+  margin:5px 0;padding:10px;border:1px solid #e9e0f5;border-radius:18px;
+  background:linear-gradient(145deg,#fff,#f8f5ff);
+  box-shadow:0 4px 12px #72528b12
+}
+#commentsOverlay .comment-form{
+  gap:9px;padding:13px 14px max(14px,env(safe-area-inset-bottom));
+  border:0;background:linear-gradient(110deg,#fff8fd,#f5f4ff 55%,#effcff);
+  box-shadow:0 -6px 18px #8b70ad13
+}
+#commentsOverlay .comment-form input{
+  min-height:46px;padding:12px 17px;border:1px solid transparent;border-radius:999px;
+  background:linear-gradient(white,white) padding-box,
+    linear-gradient(110deg,#f59acb,#b39bfa,#72dfe2) border-box;
+  color:#493b59;box-shadow:0 5px 13px #6e50921c,inset 0 1px 2px #fff
+}
+#commentsOverlay .comment-form input:focus{
+  outline:none;box-shadow:0 0 0 3px #d8c5f7a6,0 7px 17px #6e509226
+}
+#commentsOverlay .comment-form .primary{
+  min-height:44px;padding:0 19px;border-radius:999px;
+  background:linear-gradient(110deg,#f18bc6,#a88bf1 55%,#62d4dc);
+  color:#fff;border:1px solid #ffffffa8;
+  box-shadow:0 6px 15px #9a70c54a,inset 0 1px 1px #ffffffa8;
+  text-shadow:0 1px 2px #66428a55
+}
+#commentsOverlay .mention-suggestions{
+  border:1px solid transparent;border-radius:20px;
+  background:linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(120deg,#f49bce,#b39af7,#72dfe2) border-box;
+  box-shadow:0 12px 28px #513d702b
+}
+body.theme-sigilosa #commentsOverlay .comments-modal{
+  background:linear-gradient(150deg,#211b35,#171a30 65%,#152735);
+  border-color:#8c79b7;box-shadow:0 28px 80px #0009,0 0 30px #a88cff20
+}
+body.theme-sigilosa #commentsOverlay .modal-head,
+body.theme-sigilosa #commentsOverlay .comment-form{
+  background:linear-gradient(110deg,#21192f,#20203b 55%,#162b39)
+}
+body.theme-sigilosa #commentsOverlay .modal-head b,
+body.theme-sigilosa #commentsOverlay .comment-thread-body .comment-copy>b{color:#f4eaff}
+body.theme-sigilosa #commentsOverlay .comments-list{background:linear-gradient(180deg,#151528,#121d2b)}
+body.theme-sigilosa #commentsOverlay .comments-list>.comment-thread{
+  background:linear-gradient(145deg,#211d35,#1b2037 60%,#172b38) padding-box,
+    linear-gradient(125deg,#d77ebc,#a58af4 40%,#55d5df 75%,#e8cb83) border-box;
+  box-shadow:0 8px 20px #0005,inset 0 1px 0 #ffffff12
+}
+body.theme-sigilosa #commentsOverlay .comment-thread-body .comment-text{color:#e7def4}
+body.theme-sigilosa #commentsOverlay .comment-replies .comment-thread{
+  background:linear-gradient(145deg,#24203b,#192b3b);border-color:#51476b
+}
+body.theme-sigilosa #commentsOverlay .comment-form input{
+  background:linear-gradient(#211d35,#211d35) padding-box,
+    linear-gradient(110deg,#d77ebc,#a58af4,#55d5df) border-box;color:#f5efff
+}
+body.theme-sigilosa #commentsOverlay .comment-form .primary{color:#171226}
+@media(max-width:600px){
+  #commentsOverlay.modal-back{padding:9px;align-items:end}
+  #commentsOverlay .comments-modal{width:100%;max-height:88dvh;border-radius:27px}
+  #commentsOverlay .comments-modal .modal-head{padding:15px 16px}
+  #commentsOverlay .comments-modal .comments-list{padding:10px 9px 14px}
+  #commentsOverlay .comments-list>.comment-thread{padding:11px 10px;border-radius:19px}
+  #commentsOverlay .comment-form{padding:11px 10px max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+  #commentsOverlay .comments-list>.comment-thread:active{transform:scale(.992)}
+}
+</style></head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
 (function(){
