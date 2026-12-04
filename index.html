@@ -3134,11 +3134,11 @@ img.avatar,
 .follow-list-modal .modal-head{padding:2px 2px 13px!important;border-bottom:1px solid var(--line)!important}
 .follow-list-items{display:flex!important;flex-direction:column!important;gap:2px!important;padding:5px 1px 2px!important}
 .follow-list-item{min-height:68px!important;padding:9px 5px!important;gap:10px!important;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important}
-.follow-list-identity{flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;padding:3px 4px!important;min-height:48px!important}
+.follow-list-identity{display:grid!important;grid-template-columns:50px minmax(0,1fr)!important;align-items:center!important;column-gap:16px!important;row-gap:0!important;flex-direction:unset!important;justify-content:unset!important;padding:3px 4px!important;min-height:48px!important;width:100%!important;box-sizing:border-box!important}
 .follow-list-modal .follow-list-identity>img,
-.follow-list-modal .follow-list-identity>.avatar{order:0!important;margin:0!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;border-radius:50%!important;object-fit:cover!important}
+.follow-list-modal .follow-list-identity>.avatar{grid-column:1!important;grid-row:1!important;order:0!important;position:relative!important;z-index:2!important;margin:0!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;border-radius:50%!important;object-fit:cover!important}
 .follow-list-modal .follow-list-identity>span:last-child{order:1!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;text-align:left!important;min-width:0!important}
-.follow-list-modal .follow-list-identity>span:last-child{margin-left:8px!important}
+.follow-list-modal .follow-list-identity>span:last-child{grid-column:2!important;grid-row:1!important;margin:0!important;position:relative!important;z-index:1!important;min-width:0!important}
 .follow-list-modal .follow-list-identity>span:last-child b{font-size:14px!important;font-weight:750!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 .follow-list-modal .follow-list-identity>span:last-child small{font-size:12px!important;line-height:1.2!important;opacity:.78!important}
 .follow-list-item>.pill{flex:none!important;min-width:82px!important;padding:8px 12px!important;border-radius:999px!important;font-size:12px!important}
