@@ -3697,3 +3697,47 @@ img.avatar,
 @media(max-width:560px){.profile-post-grid{gap:6px!important;padding:4px!important;border-radius:18px!important}.profile-post-tile{border-radius:11px!important}}
 @media(prefers-reduced-motion:reduce){.profile-post-tile,.profile-post-tile img,.profile-post-tile:after{transition:none!important}}
 </style>
+
+<style id="brilha-feed-uniform-photo-frame">
+/* Somente o feed: quadro uniforme; a visualização ampliada continua usando a foto original */
+.feed-screen .post .spotify-media-wrap {
+  width:100%!important;
+  aspect-ratio:4/5!important;
+  height:auto!important;
+  overflow:hidden!important;
+}
+.feed-screen .post .spotify-media-wrap > .post-media {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  aspect-ratio:4/5!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.feed-screen .post .post-carousel-shell {
+  width:100%!important;
+  aspect-ratio:4/5!important;
+  height:auto!important;
+}
+.feed-screen .post .post-carousel {
+  width:100%!important;
+  height:100%!important;
+}
+.feed-screen .post .post-carousel-slide {
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:4/5!important;
+}
+.feed-screen .post .post-carousel-slide img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+</style>
