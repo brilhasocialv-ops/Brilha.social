@@ -1912,30 +1912,20 @@ function validateStoryMediaFile(file){if(!file)return true;if(!file.type.startsW
 async function registerStoryView(story){
  if(!story||!state.current||String(story.email)===String(state.current))return false;
  try{
-  const {error}=await cloud.from('story_views').upsert({story_id:story.id,viewer_id:state.current},{onConflict:'story_id,viewer_id',ignoreDuplicates:true});
+  const {error}=await cloud.rpc('register_story_view',{p_story_id:story.id});
   if(error){console.warn('Brilha: não foi possível registrar visualização do Story:',error);return false}
   return true;
  }catch(error){console.warn('Brilha: falha ao registrar visualização do Story:',error);return false}
 }
 async function getStoryViewers(storyId){
- const {data,error}=await cloud.from('story_views').select('viewer_id,viewed_at').eq('story_id',storyId).order('viewed_at',{ascending:false});
+ const {data,error}=await cloud.rpc('get_story_viewers',{p_story_id:storyId});
  if(error)throw error;
- const rows=data||[],ids=[...new Set(rows.map(v=>v.viewer_id).filter(Boolean))];
- let profiles=[];
- if(ids.length){
-  const result=await cloud.from('profiles').select('id,username,display_name,avatar_url').in('id',ids);
-  if(result.error)console.warn('Brilha: não foi possível carregar os perfis de quem visualizou:',result.error);
-  else profiles=result.data||[];
- }
- const profileById=new Map(profiles.map(u=>[u.id,u]));
- return rows.map(v=>{
-  const cached=(state.users||[]).find(x=>String(x.id)===String(v.viewer_id));
-  const profile=profileById.get(v.viewer_id);
-  return {id:v.viewer_id,viewer_id:v.viewer_id,viewed_at:v.viewed_at,viewedAt:v.viewed_at,
-   name:profile?.display_name||profile?.username||cached?.name||'Pessoa Brilha',
-   username:profile?.username||cached?.username||'',
-   photo:profile?.avatar_url||cached?.photo||null};
- });
+ return (data||[]).map(v=>({
+  id:v.viewer_id,viewer_id:v.viewer_id,viewed_at:v.viewed_at,viewedAt:v.viewed_at,
+  name:v.display_name||v.username||'Pessoa Brilha',
+  username:v.username||'',
+  photo:v.avatar_url||null
+ }));
 }
 async function refreshStoryViews(storyId){
  const story=(state.stories||[]).find(item=>String(item.id)===String(storyId));if(!story||String(story.email)!==String(state.current))return;
