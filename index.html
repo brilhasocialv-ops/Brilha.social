@@ -953,8 +953,8 @@ function notificationEntries(){const rows=(state.notifications||[]).map(n=>({kin
  return [...rows,...requests,...accepted,...dms].sort((x,y)=>(Date.parse(y.createdAt||0)||0)-(Date.parse(x.createdAt||0)||0));
 }
 function notificationsPage(){
- const all=notificationEntries(),filters=['Todas','Não lidas','Seguidores','Mensagens','Interações'];
- const match=n=>notificationFilter==='Todas'||notificationFilter==='Não lidas'&&!n.read||notificationFilter==='Seguidores'&&(n.kind==='request'||n.type==='follow')||notificationFilter==='Mensagens'&&n.kind==='message'||notificationFilter==='Interações'&&n.kind==='feed'&&!['follow','message'].includes(n.type);
+ const all=notificationEntries(),filters=['Mensagens','Todas'];
+ const match=n=>notificationFilter==='Mensagens'?n.kind==='message':true;
  const chips=filters.map(x=>"<button class=\"notification-filter "+(notificationFilter===x?'active':'')+"\" onclick='setNotificationFilter("+JSON.stringify(x)+")'>"+x+"</button>").join('');
  const cards=all.filter(match).map(n=>{const u=state.users.find(x=>x.id===n.actorId),photo=u?.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span>'+esc(initials(u?.name||'B'))+'</span>';let action='';
  if(n.kind==='request')action='<div class="notification-actions"><button class="pill" onclick="respondFollowRequest(\''+n.id+'\',false)">Recusar</button><button class="primary" onclick="respondFollowRequest(\''+n.id+'\',true)">Aceitar</button></div>';
