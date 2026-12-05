@@ -3493,3 +3493,49 @@ html body nav.mobile-nav>button.create .ico{
  html body nav.nav>button .ico:before,html body nav.nav>button .ico:after{animation:none!important}
 }
 </style>
+
+<style id="brilha-menu-border-alignment-fix">
+/* Borda pastel contínua e alinhada: remove o aro conic externo que parecia torto. */
+html body nav.mobile-nav>button .ico,
+html body nav.mobile-nav>button.create .ico,
+html body nav.nav>button .ico{
+  box-sizing:border-box!important;
+  border:1px solid transparent!important;
+  border-radius:15px!important;
+  background:
+    linear-gradient(145deg,#fff 0%,#faf7ff 52%,#f0edf8 100%) padding-box,
+    linear-gradient(135deg,#efd8ee 0%,#d9d0f1 34%,#cce8ef 68%,#eee2ef 100%) border-box!important;
+  box-shadow:0 4px 0 #c8b9d9,0 8px 15px #77618e24,
+    inset 0 1px 2px #fff,inset 0 -3px 6px #b9a5d944!important;
+}
+html body nav.mobile-nav>button .ico:before,
+html body nav.nav>button .ico:before{
+  content:none!important;display:none!important;
+}
+html body nav.mobile-nav>button .ico:after,
+html body nav.nav>button .ico:after{
+  inset:2px!important;border-radius:11px!important;
+  background:linear-gradient(112deg,transparent 0%,transparent 40%,#ffffffc9 50%,#ffffff28 58%,transparent 74%)!important;
+  background-size:240% 100%!important;background-position:-160% 0!important;
+  animation:brilhaMenuGlassSweep 7s ease-in-out infinite!important;
+}
+html body nav.mobile-nav>button.active .ico,
+html body nav.nav>button.active .ico{
+  border-color:#fff!important;
+  box-shadow:0 4px 0 #bda9d3,0 9px 17px #8666a632,
+    inset 0 1px 3px #fff,inset 0 -3px 6px #ad97ca55!important;
+}
+html body nav.mobile-nav>button.create .ico{
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#fff 0%,#faf7ff 52%,#f0edf8 100%) padding-box,
+    linear-gradient(135deg,#efd8ee,#d9d0f1,#cce8ef,#eee2ef) border-box!important;
+}
+@media(max-width:380px){
+  html body nav.mobile-nav>button .ico,
+  html body nav.mobile-nav>button.create .ico{border-radius:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body nav.mobile-nav>button .ico:after,
+  html body nav.nav>button .ico:after{animation:none!important}
+}
+</style>
