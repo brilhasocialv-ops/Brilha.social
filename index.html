@@ -3970,4 +3970,49 @@ html body nav.nav>button:active .ico{
   .mobile-nav button:active .ico{transform:scale(.95)!important}
 }
 @media(prefers-reduced-motion:reduce){.mobile-nav button .ico{transition:none!important}}
+
+/* Force-refresh dock styling: overrides legacy nav button and icon skins */
+@media (max-width:760px){
+  body nav.mobile-nav{
+    height:82px!important;min-height:82px!important;max-height:82px!important;
+    padding:9px 11px!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;
+    background:rgba(255,255,255,.96)!important;
+    border:1px solid #eadff1!important;border-radius:27px!important;
+    box-shadow:0 7px 22px rgba(75,55,94,.09),inset 0 1px 0 #fff!important;
+  }
+  body nav.mobile-nav>button,
+  body nav.mobile-nav>button.active,
+  body nav.mobile-nav>button.create{
+    all:unset!important;box-sizing:border-box!important;
+    flex:1 1 0!important;min-width:0!important;height:60px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    border-radius:18px!important;cursor:pointer!important;
+  }
+  body nav.mobile-nav>button>.ico{
+    all:unset!important;box-sizing:border-box!important;
+    width:47px!important;height:47px!important;min-width:47px!important;
+    display:grid!important;place-items:center!important;
+    border:1px solid #e8dff0!important;border-radius:16px!important;
+    color:#947eaa!important;background:linear-gradient(145deg,#fff,#fbf8ff)!important;
+    box-shadow:0 3px 8px rgba(91,69,111,.055),inset 0 1px 0 #fff!important;
+  }
+  body nav.mobile-nav>button>.ico svg{
+    width:26px!important;height:26px!important;
+    filter:saturate(.42) brightness(1.12)!important;
+  }
+  body nav.mobile-nav>button.active>.ico{
+    border-color:#d9c8e8!important;
+    background:linear-gradient(145deg,#fcf8ff,#f5faff)!important;
+    box-shadow:0 3px 10px rgba(111,83,139,.10),inset 0 1px 0 #fff!important;
+  }
+  body nav.mobile-nav>button.create>.ico{
+    width:50px!important;height:50px!important;min-width:50px!important;
+    border-color:#d9c8e8!important;background:linear-gradient(145deg,#fff,#f9f5ff)!important;
+  }
+  body nav.mobile-nav>button>.ico.babado-bubble-icon,
+  body nav.mobile-nav>button>.ico.babado-bubble-icon:before,
+  body nav.mobile-nav>button>.ico.babado-bubble-icon:after{filter:saturate(.5)!important}
+  body nav.mobile-nav>button:active>.ico{transform:scale(.96)!important}
+}
 </style>
