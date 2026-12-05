@@ -1,5 +1,5 @@
-const CACHE_NAME = "brilha-pwa-v10";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/assets/brilha-pwa-icon.svg"];
+const CACHE_NAME = "brilha-pwa-v11";
+const APP_SHELL = ["/manifest.webmanifest", "/assets/brilha-pwa-icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -39,10 +39,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then((response) => {
-      if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put("/", copy)); }
-      return response;
-    }).catch(async () => (await caches.match(request)) || (await caches.match("/"))));
+    event.respondWith(fetch(new Request(request, { cache: "no-store" })).then((response) => response).catch(() => new Response("<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Brilha</title><body style=\"font:16px system-ui;text-align:center;padding:15vh 24px;color:#34264d\"><h1>Sem conexão</h1><p>Conecte-se à internet e tente abrir o Brilha novamente.</p><button onclick=\"location.reload()\">Tentar novamente</button></body></html>", { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } })));
     return;
   }
   event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => {
