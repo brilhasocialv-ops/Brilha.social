@@ -2713,3 +2713,89 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico:before{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-pearl-holographic-nav">
+@media(max-width:850px){
+ html body nav.mobile-nav{
+  height:72px!important;min-height:72px!important;
+  padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;
+  gap:0!important;align-items:center!important;justify-content:space-around!important;
+  overflow:visible!important;
+ }
+ html body nav.mobile-nav>button,
+ html body nav.mobile-nav>button.active,
+ html body nav.mobile-nav>button.create{
+  box-sizing:border-box!important;flex:1 1 0!important;
+  width:14.2857%!important;min-width:0!important;max-width:14.2857%!important;
+  height:54px!important;min-height:54px!important;max-height:54px!important;
+  margin:0!important;padding:0!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  overflow:visible!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+ }
+ html body nav.mobile-nav>button .ico{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 38px!important;width:38px!important;height:38px!important;
+  min-width:38px!important;max-width:38px!important;
+  min-height:38px!important;max-height:38px!important;
+  padding:0!important;overflow:visible!important;border:1.5px solid transparent!important;
+  border-radius:13px!important;
+  background:
+   linear-gradient(145deg,#fff 0%,#fbf9ff 55%,#f4f0fb 100%) padding-box,
+   linear-gradient(115deg,#f6b8e9 0%,#b9eaff 24%,#fff0ae 48%,#c9b9f4 72%,#f4b9df 100%) border-box!important;
+  box-shadow:0 3px 7px #76618d20,0 1px 0 #ffffff inset,0 -2px 4px #c7b8d51c inset!important;
+  color:#8867b7!important;filter:none!important;
+  transform:translateZ(0)!important;
+  transition:transform .16s ease,box-shadow .2s ease,filter .2s ease!important;
+  animation:none!important;
+ }
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button .ico:after{
+  content:none!important;display:none!important;animation:none!important;
+ }
+ html body nav.mobile-nav>button .ico>svg{
+  display:block!important;position:relative!important;z-index:1!important;
+  width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;
+  min-height:25px!important;max-height:25px!important;overflow:visible!important;
+  color:#8967b8!important;stroke:#8967b8!important;
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 1px 1px #9c80c65c)!important;
+ }
+ html body nav.mobile-nav>button .ico>svg path,
+ html body nav.mobile-nav>button .ico>svg circle{
+  stroke:currentColor!important;
+ }
+ html body nav.mobile-nav>button.active .ico{
+  background:
+   linear-gradient(145deg,#fff 0%,#f8f4ff 55%,#f0eafa 100%) padding-box,
+   linear-gradient(115deg,#efa9df 0%,#a9def7 24%,#f9e69a 48%,#b9a5ec 72%,#efa9d8 100%) border-box!important;
+  box-shadow:0 3px 9px #8f70b52c,0 1px 0 #fff inset,0 -2px 4px #bca7d72a inset!important;
+ }
+ html body nav.mobile-nav>button.active .ico>svg{color:#7955ad!important;stroke:#7955ad!important}
+ html body nav.mobile-nav>button:active .ico,
+ html body nav.mobile-nav>button.create:active .ico{
+  transform:translateY(2px) scale(.96)!important;
+  box-shadow:0 1px 3px #76618d22,0 2px 4px #c7b8d51c inset!important;
+ }
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  flex-basis:38px!important;width:38px!important;height:38px!important;
+  min-width:38px!important;max-width:38px!important;
+  min-height:38px!important;max-height:38px!important;
+  background:
+   linear-gradient(145deg,#fff 0%,#fbf8ff 55%,#f3effa 100%) padding-box,
+   linear-gradient(115deg,#f6b8e9 0%,#b9eaff 24%,#fff0ae 48%,#c9b9f4 72%,#f4b9df 100%) border-box!important;
+  box-shadow:0 3px 7px #76618d20,0 1px 0 #fff inset,0 -2px 4px #c7b8d51c inset!important;
+ }
+ html body nav.mobile-nav>button.create .ico>svg,
+ html body nav.mobile-nav>button:nth-child(4) .ico>svg{
+  width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;
+  min-height:27px!important;max-height:27px!important;color:#8967b8!important;stroke:#8967b8!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico{transition:none!important;animation:none!important}
+}
+</style>
