@@ -4015,4 +4015,87 @@ html body nav.nav>button:active .ico{
   body nav.mobile-nav>button>.ico.babado-bubble-icon:after{filter:saturate(.5)!important}
   body nav.mobile-nav>button:active>.ico{transform:scale(.96)!important}
 }
+
+/* BRILHA — correção definitiva da cascata do menu: holografia só nas bordas */
+@media(max-width:760px){
+  html body nav.mobile-nav{
+    left:14px!important;right:14px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+    height:76px!important;min-height:76px!important;max-height:76px!important;
+    padding:8px 12px!important;gap:6px!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    border:1px solid #e9e0ef!important;border-radius:25px!important;
+    background:rgba(255,255,255,.94)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(1.05)!important;
+    backdrop-filter:blur(18px) saturate(1.05)!important;
+    box-shadow:0 5px 18px rgba(74,56,91,.08),inset 0 1px 0 #fff!important;
+    overflow:visible!important
+  }
+  html body nav.mobile-nav>button,
+  html body nav.mobile-nav>button.active,
+  html body nav.mobile-nav>button.create{
+    position:relative!important;flex:1 1 0!important;min-width:0!important;
+    width:auto!important;height:58px!important;min-height:58px!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:17px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:0!important;background:transparent!important;box-shadow:none!important;
+    color:#887a9b!important;font-size:0!important;transform:none!important
+  }
+  html body nav.mobile-nav>button .ico,
+  html body nav.mobile-nav>button.create .ico{
+    position:relative!important;isolation:isolate!important;
+    width:46px!important;height:46px!important;min-width:46px!important;
+    margin:0!important;padding:0!important;box-sizing:border-box!important;
+    display:grid!important;place-items:center!important;overflow:hidden!important;
+    border:1px solid transparent!important;border-radius:15px!important;
+    background:
+      linear-gradient(145deg,#fff 0%,#fbf9ff 55%,#f7fbff 100%) padding-box,
+      linear-gradient(135deg,#ead7f1 0%,#d9d4f2 38%,#cde9ef 70%,#efd9e9 100%) border-box!important;
+    box-shadow:0 2px 5px rgba(86,66,105,.055),inset 0 1px 0 #fff!important;
+    color:#9884ad!important;filter:none!important;animation:none!important;
+    transform:none!important
+  }
+  html body nav.mobile-nav>button .ico:before,
+  html body nav.mobile-nav>button .ico:after{
+    content:none!important;display:none!important;animation:none!important;
+    background:none!important;filter:none!important;box-shadow:none!important
+  }
+  html body nav.mobile-nav>button .ico>svg{
+    display:block!important;width:26px!important;height:26px!important;
+    overflow:visible!important;filter:none!important;animation:none!important
+  }
+  html body nav.mobile-nav>button .ico>svg path,
+  html body nav.mobile-nav>button .ico>svg circle,
+  html body nav.mobile-nav>button .ico>svg rect,
+  html body nav.mobile-nav>button .ico>svg line,
+  html body nav.mobile-nav>button .ico>svg polyline{
+    stroke:#927fa8!important;fill:none!important;filter:none!important
+  }
+  html body nav.mobile-nav>button .ico>svg g{fill:#927fa8!important;stroke:none!important}
+  html body nav.mobile-nav>button.active .ico{
+    border-color:#d8c5e7!important;
+    background:
+      linear-gradient(145deg,#fff 0%,#faf7ff 55%,#f4faff 100%) padding-box,
+      linear-gradient(135deg,#d8c0eb,#c8e4ed 65%,#edcfe4) border-box!important;
+    box-shadow:0 3px 9px rgba(115,85,143,.10),inset 0 1px 0 #fff!important
+  }
+  html body nav.mobile-nav>button.create .ico{
+    width:49px!important;height:49px!important;min-width:49px!important;
+    border-radius:16px!important;border-color:#d8c5e7!important;
+    background:
+      linear-gradient(145deg,#fff 0%,#faf7ff 55%,#f4faff 100%) padding-box,
+      linear-gradient(135deg,#d8c0eb,#c8e4ed 65%,#edcfe4) border-box!important;
+    box-shadow:0 3px 9px rgba(115,85,143,.10),inset 0 1px 0 #fff!important
+  }
+  html body nav.mobile-nav>button.create .ico>svg{width:27px!important;height:27px!important}
+  html body nav.mobile-nav>button .ico.babado-bubble-icon:before,
+  html body nav.mobile-nav>button .ico.babado-bubble-icon:after{
+    content:none!important;display:none!important
+  }
+  html body nav.mobile-nav>button:active .ico{transform:scale(.96)!important}
+  html body .main{padding-bottom:112px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body nav.mobile-nav>button .ico,
+  html body nav.mobile-nav>button .ico>svg{animation:none!important;transition:none!important}
+}
 </style>
