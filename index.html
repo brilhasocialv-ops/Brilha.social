@@ -3141,3 +3141,21 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico:after{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-remove-color-perimeter-only">
+@media(max-width:850px){
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button .ico:after{
+  content:none!important;display:none!important;animation:none!important;
+  background:none!important;filter:none!important;box-shadow:none!important;
+ }
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  border:0!important;background:linear-gradient(145deg,#fff 0%,#fdfaff 48%,#f1edf8 100%)!important;
+  box-shadow:0 5px 0 #c9b8db,0 8px 15px #80639e3d,inset 0 2px 3px #fff,inset 0 -4px 7px #b39acb55,inset 2px 0 4px #fff9!important;
+  animation:none!important;
+ }
+}
+</style>
