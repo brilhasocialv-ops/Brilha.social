@@ -1,4 +1,4 @@
-const CACHE_NAME = "brilha-pwa-v8";
+const CACHE_NAME = "brilha-pwa-v9";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/assets/brilha-pwa-icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -39,7 +39,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then((response) => {
+    event.respondWith(fetch(new Request(request, { cache: "no-store" })).then((response) => {
       if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put("/", copy)); }
       return response;
     }).catch(async () => (await caches.match(request)) || (await caches.match("/"))));
