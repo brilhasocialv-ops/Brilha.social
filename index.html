@@ -3294,3 +3294,39 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico:after{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-droplet-no-holographic-border">
+@media(max-width:850px){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  border:0!important;
+  background:
+   radial-gradient(ellipse at 28% 12%,#fff 0%,#ffffffc9 18%,transparent 48%),
+   radial-gradient(ellipse at 78% 88%,#e9ddff80 0%,transparent 48%),
+   linear-gradient(145deg,#fff 0%,#f7f3ff 46%,#ece7f7 100%)!important;
+  box-shadow:
+   0 6px 0 #c5b2dc,
+   0 10px 18px #8060a43b,
+   inset 0 2px 4px #fff,
+   inset 0 -5px 9px #b9a5df66,
+   inset 2px 0 6px #fff!important;
+ }
+ html body nav.mobile-nav>button .ico:before{content:none!important;display:none!important}
+ html body nav.mobile-nav>button .ico:after{
+  content:""!important;display:block!important;
+  inset:2px!important;border-radius:17px!important;
+  background:
+   linear-gradient(155deg,#ffffffed 0%,#ffffff7d 13%,transparent 35%),
+   linear-gradient(112deg,transparent 0%,transparent 35%,#ffffffd9 48%,#ffffff48 55%,transparent 72%)!important;
+  background-size:100% 100%,240% 100%!important;
+  background-position:0 0,-130% 0!important;
+  box-shadow:inset 0 1px 3px #fff,inset 0 -1px 3px #c7b7e755!important;
+  animation:brilhaDropletHoloSweep 6s ease-in-out infinite!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico:after{animation:none!important}
+}
+</style>
