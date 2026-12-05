@@ -1316,46 +1316,7 @@ async function sendStoryComment(e,id){e.preventDefault();const input=document.ge
 async function editStoryComment(commentId,storyId){const p=state.posts.find(x=>x.id===storyId),c=p?.comments?.find(x=>x.id===commentId);if(!c||c.user_id!==state.current)return;const next=prompt('Edite seu comentário:',c.text||'');if(next===null)return;const body=next.trim();if(!body){toast('O comentário não pode ficar vazio.');return}if(body.length>500){toast('O comentário deve ter até 500 caracteres.');return}const{error}=await cloud.from('story_comments').update({body}).eq('id',commentId).eq('user_id',state.current);if(error){toast(error.message||'Não foi possível editar o comentário.');return}await refreshStoryAfterComment(storyId,'Comentário atualizado! ✨')}
 async function deleteStoryComment(commentId,storyId){const p=state.posts.find(x=>x.id===storyId),c=p?.comments?.find(x=>x.id===commentId);if(!c||c.user_id!==state.current)return;if(!confirm('Deseja apagar este comentário?'))return;const{error}=await cloud.from('story_comments').delete().eq('id',commentId).eq('user_id',state.current);if(error){toast(error.message||'Não foi possível apagar o comentário.');return}await refreshStoryAfterComment(storyId,'Comentário apagado.')}function toggleStoryLike(id,btn){let p=state.posts.find(x=>x.id===id);if(!p)return;p.storyLikes=p.storyLikes||[];let email=me().email;if(p.storyLikes.includes(email))p.storyLikes=p.storyLikes.filter(x=>x!==email);else p.storyLikes.push(email);save();btn.classList.toggle('active',p.storyLikes.includes(email));btn.innerHTML=(p.storyLikes.includes(email)?'♥':'♡')+' <span>'+p.storyLikes.length+'</span>';toast('Você interagiu com o story')}
 async function deleteStory(id){const p=state.posts.find(x=>x.id===id);if(!p||p.type!=='story'||p.email!==state.current)return;if(!confirm('Tem certeza de que deseja apagar este story?'))return;const{error}=await cloud.from('stories').delete().eq('id',id).eq('user_id',state.current);if(error){toast(error.message);return}const {data:{user}}=await cloud.auth.getUser();await loadCloudState(user);document.querySelector('.story-viewer')?.remove();render();toast('Story apagado.')}
-async async function editPostCaption(id){
- const p=state.posts.find(x=>x.id===id);if(!p||p.email!==state.current||p.type==='story')return;
- const prefix='[[BRILHA_MISTERIO]]',legacy=(p.text||'').startsWith(prefix),initial=legacy?p.text.slice(prefix.length):(p.text||'');
- document.getElementById('edit-caption-modal')?.remove();
- const overlay=document.createElement('div');overlay.id='edit-caption-modal';overlay.className='edit-caption-overlay';
- overlay.innerHTML='<section class="edit-caption-card" role="dialog" aria-modal="true" aria-labelledby="edit-caption-title"><button type="button" class="edit-caption-close" aria-label="Fechar" onclick="closeEditCaption()">×</button><div class="edit-caption-sparkle" aria-hidden="true">✦</div><h2 id="edit-caption-title">Editar legenda</h2><p>Deixe sua publicação do jeitinho que você gosta 💖</p><div class="edit-caption-input-wrap"><textarea id="editCaptionText" maxlength="2000" placeholder="Escreva sua legenda...">'+esc(initial)+'</textarea><div id="editCaptionMentions" class="mention-suggestions hidden"></div></div><div class="edit-caption-hint"><span>Você pode mencionar pessoas usando @</span><span id="editCaptionCount">0/2000</span></div><div class="edit-caption-actions"><button type="button" class="edit-caption-cancel" onclick="closeEditCaption()">Cancelar</button><button type="button" class="edit-caption-save" id="editCaptionSave" onclick="saveEditedCaption(''+id+'')">Salvar ✨</button></div></section>';
- document.body.appendChild(overlay);
- const input=overlay.querySelector('#editCaptionText'),count=overlay.querySelector('#editCaptionCount');
- input.addEventListener('input',()=>{count.textContent=input.value.length+'/2000';editCaptionMentionInput(input)});
- input.addEventListener('keydown',e=>editCaptionMentionKeydown(e,input));
- overlay.addEventListener('click',e=>{if(e.target===overlay)closeEditCaption()});
- count.textContent=input.value.length+'/2000';input.focus();input.setSelectionRange(input.value.length,input.value.length);
- window.__brilhaEditingCaption={id,legacy,prefix};
-}
-function closeEditCaption(){document.getElementById('edit-caption-modal')?.remove();window.__brilhaEditingCaption=null}
-function editCaptionMentionInput(input){
- const box=document.getElementById('editCaptionMentions');if(!box)return;
- const match=input.value.slice(0,input.selectionStart).match(/(?:^|\\s)@([a-zA-Z0-9._]{0,18})$/);
- if(!match){box.classList.add('hidden');box.innerHTML='';return}
- const query=match[1].toLowerCase(),users=state.users.filter(u=>u.id!==state.current&&u.username&&u.username.toLowerCase().startsWith(query)).slice(0,6);
- if(!users.length){box.classList.add('hidden');box.innerHTML='';return}
- box.innerHTML=users.map(u=>'<button type="button" class="mention-option" data-user="'+u.id+'" onclick="selectEditCaptionMention(this.dataset.user)">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span class="avatar">'+esc(initials(u.name))+'</span>')+'<span><b>'+esc(u.name)+'</b><small>@'+esc(u.username)+'</small></span></button>').join('');
- box.classList.remove('hidden');
-}
-function selectEditCaptionMention(userId){
- const input=document.getElementById('editCaptionText'),user=state.users.find(u=>u.id===userId);if(!input||!user)return;
- const pos=input.selectionStart,match=input.value.slice(0,pos).match(/(^|\\s)@([a-zA-Z0-9._]{0,18})$/);if(!match)return;
- const start=pos-match[0].length+(match[1]||'').length,insert='@'+user.username+' ';
- input.value=input.value.slice(0,start)+insert+input.value.slice(pos);const next=start+insert.length;input.focus();input.setSelectionRange(next,next);
- document.getElementById('editCaptionMentions')?.classList.add('hidden');document.getElementById('editCaptionCount').textContent=input.value.length+'/2000';
-}
-function editCaptionMentionKeydown(event,input){if(event.key==='Escape'){document.getElementById('editCaptionMentions')?.classList.add('hidden');return}if(event.key==='Enter'&&!event.shiftKey&&!document.getElementById('editCaptionMentions')?.classList.contains('hidden')){const first=document.querySelector('#editCaptionMentions .mention-option');if(first){event.preventDefault();selectEditCaptionMention(first.dataset.user)}}}
-async function saveEditedCaption(id){
- const ctx=window.__brilhaEditingCaption,p=state.posts.find(x=>x.id===id),input=document.getElementById('editCaptionText'),button=document.getElementById('editCaptionSave');if(!ctx||ctx.id!==id||!p||!input)return;
- const body=input.value.trim();if(body.length>2000){toast('A legenda deve ter até 2.000 caracteres.');return}
- const caption=(ctx.legacy?ctx.prefix:'')+body;if(button){button.disabled=true;button.textContent='Salvando...'}
- const{error}=await cloud.from('posts').update({caption}).eq('id',id).eq('user_id',state.current);
- if(error){if(button){button.disabled=false;button.textContent='Salvar ✨'}toast(error.message||'Não foi possível editar a legenda.');return}
- p.text=caption;save();closeEditCaption();render();toast('Legenda atualizada! ✨');
-}
+async function editPostCaption(id){const p=state.posts.find(x=>x.id===id);if(!p||p.email!==state.current||p.type==='story')return;const prefix='[[BRILHA_MISTERIO]]',legacy=(p.text||'').startsWith(prefix),initial=legacy?p.text.slice(prefix.length):(p.text||'');const next=prompt('Edite a legenda da publicação:',initial);if(next===null)return;const body=next.trim();if(body.length>2000){toast('A legenda deve ter até 2.000 caracteres.');return}const caption=(legacy?prefix:'')+body;const{error}=await cloud.from('posts').update({caption}).eq('id',id).eq('user_id',state.current);if(error){toast(error.message||'Não foi possível editar a legenda.');return}p.text=caption;save();render();toast('Legenda atualizada! ✨')}
 async function deletePost(id){const p=state.posts.find(x=>x.id===id);if(!p||p.email!==state.current||p.type==='story')return;if(!confirm('Tem certeza de que deseja apagar esta publicação?'))return;const{error}=await cloud.from('posts').delete().eq('id',id).eq('user_id',state.current);if(error){toast(error.message);return}const {data:{user}}=await cloud.auth.getUser();await loadCloudState(user);render();toast('Publicação apagada.')}
 async function togglePinned(id){const post=state.posts.find(p=>p.id===id);if(!post||post.email!==state.current||post.type!=='photo')return;const next=!post.isPinned;const{error}=await cloud.from('posts').update({is_pinned:next}).eq('id',id).eq('user_id',state.current);if(error){toast(error.message.includes('no máximo 4')?'Você já tem 4 fotos fixadas. Desafixe uma antes de fixar outra.':error.message||'Não foi possível atualizar a foto.');return}post.isPinned=next;state.posts.sort((a,b)=>(Number(!!b.isPinned)-Number(!!a.isPinned))||new Date(b.createdAt||0)-new Date(a.createdAt||0));save();render();toast(next?'Foto fixada no feed! 📌':'Foto desafixada.')}async function deletePhoto(id){return deletePost(id)}
 async function readCreateFileAsDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler o arquivo selecionado.'));reader.readAsDataURL(file)})}
@@ -1744,26 +1705,6 @@ if ("serviceWorker" in navigator) {
 .post-tool-actions .post-tool-btn:active{transform:scale(.93)!important;box-shadow:inset 0 2px 4px rgba(72,52,92,.12)!important}
 @media(hover:hover){.post-tool-actions .post-tool-btn:hover{transform:translateY(-2px)!important;box-shadow:0 5px 10px rgba(73,54,92,.13),inset 0 1px 1px #fff!important;border-color:#d9cbe8!important}}
 @media(max-width:520px){.post-tool-actions{gap:4px!important;padding:3px!important;border-radius:16px!important}.post-tool-actions .post-tool-btn{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important;border-radius:12px!important}.post-tool-actions .post-tool-btn>span{font-size:16px!important}.post-tool-actions .post-tool-btn .trash-can-3d{transform:scale(.82)!important}}
-</style><style id="edit-caption-cute-modal">
-.edit-caption-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,25,48,.34);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:editCaptionFade .18s ease}
-.edit-caption-card{position:relative;width:min(100%,430px);padding:25px 22px 20px;border-radius:30px;background:linear-gradient(145deg,#fff 0%,#fffaff 55%,#f7f1ff 100%);border:1px solid rgba(226,211,244,.95);box-shadow:0 22px 65px rgba(49,31,69,.22),inset 0 1px 0 #fff;text-align:center;animation:editCaptionPop .24s cubic-bezier(.2,.8,.2,1)}
-.edit-caption-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#f5effb;color:#8b78a3;font-size:24px;line-height:1}
-.edit-caption-sparkle{width:42px;height:42px;margin:0 auto 8px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff,#f2e8ff);color:#ad8bda;font-size:22px;box-shadow:0 4px 12px #9d7dc526}
-.edit-caption-card h2{margin:0;color:#59476e;font-size:20px;font-weight:800}
-.edit-caption-card p{margin:7px 0 16px;color:#9888a8;font-size:13px}
-.edit-caption-input-wrap{position:relative}
-.edit-caption-card textarea{display:block;width:100%;min-height:145px;resize:vertical;padding:15px;border-radius:20px;border:1px solid #e8def2;background:rgba(255,255,255,.9);color:#51465d;font:inherit;font-size:14px;line-height:1.5;outline:none;box-shadow:inset 0 2px 5px #69517b0a}
-.edit-caption-card textarea:focus{border-color:#cdb6e8;box-shadow:0 0 0 3px #e9ddf766}
-.edit-caption-hint{display:flex;justify-content:space-between;gap:8px;margin:8px 3px 17px;color:#a294af;font-size:11px;text-align:left}
-.edit-caption-input-wrap .mention-suggestions{bottom:calc(100% + 7px);text-align:left;border-radius:16px}
-.edit-caption-actions{display:flex;gap:10px}
-.edit-caption-actions button{flex:1;min-height:43px;border-radius:16px;font-weight:750}
-.edit-caption-cancel{background:#f3eef7;color:#857791;border:1px solid #e8dfef}
-.edit-caption-save{background:linear-gradient(135deg,#c9a8f0,#a98bdc 55%,#e0b5df);color:#fff;box-shadow:0 5px 13px #a88bcb44}
-.edit-caption-save:disabled{opacity:.65}
-@keyframes editCaptionFade{from{opacity:0}to{opacity:1}}
-@keyframes editCaptionPop{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:520px){.edit-caption-overlay{align-items:center;padding:16px}.edit-caption-card{padding:23px 17px 17px;border-radius:27px}.edit-caption-card textarea{min-height:135px}}
 </style>
 </body></html>
 
