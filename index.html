@@ -1880,7 +1880,7 @@ function closeProfilePost(){document.querySelector('.profile-post-overlay')?.rem
 async function shareProfilePost(id){const p=state.posts.find(x=>String(x.id)===String(id));if(!p)return;const owner=state.users.find(x=>x.email===p.email);const message='Confira esta publicação de '+(owner?.name||p.author)+' no Brilha!';const url=location.href;if(navigator.share){try{await navigator.share({title:'Brilha',text:message,url})}catch(e){if(e?.name!=='AbortError')toast('Não foi possível compartilhar agora.')}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(message+' '+url);toast('Link da publicação copiado! ✨')}catch(e){toast('Não foi possível copiar o link.')}}else toast(message)}
 function shareProfile(){let u=me(),text='Confira meu perfil no Brilha: '+u.name;let url=location.href;if(navigator.share){navigator.share({title:'Meu perfil no Brilha',text,url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+url).then(()=>toast('Link do perfil copiado!')).catch(()=>toast('Não foi possível compartilhar agora.'))}else toast(text)}
 function openPublicProfile(email){if(email===state.current){page='profile';render();return}if(!state.users.some(u=>u.email===email))return;publicProfileEmail=email;page='publicProfile';render()}
-async async function followUser(id){
+async function followUser(id){
  if(id===state.current)return;
  const target=state.users.find(u=>u.id===id);
  const exists=(state.follows||[]).includes(state.current+'>'+id);
