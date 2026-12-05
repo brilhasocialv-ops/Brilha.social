@@ -390,6 +390,38 @@ body.theme-sigilosa :not(.splash-phone):not(.splash-phone *){color:#f4efff!impor
 
 /* O atalho Criar mantém o centro da barra, mas usa o mesmo porte visual dos outros menus. */
 @media(max-width:850px){.mobile-nav .create{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:7px 9px!important;border:0!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;font-size:10px!important;color:var(--muted)!important;display:grid!important;place-items:center!important;line-height:1!important}.mobile-nav .create .ico{display:block!important;width:26px!important;height:auto!important;font-size:21px!important;line-height:1!important;color:inherit!important;text-align:center!important;transform:none!important}.mobile-nav .create span:not(.ico){display:none!important}}
+
+/* Ajuste final: o botão Criar deve ter a mesma dimensão dos demais atalhos da navegação inferior. */
+@media(max-width:850px){
+ .mobile-nav .create{
+  position:relative!important;
+  left:auto!important;top:auto!important;bottom:auto!important;
+  transform:none!important;
+  flex:1 1 0!important;
+  width:44px!important;height:44px!important;
+  min-width:44px!important;min-height:44px!important;
+  max-width:44px!important;max-height:44px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  animation:none!important;
+  display:grid!important;place-items:center!important;
+  font-size:0!important;line-height:1!important;
+ }
+ .mobile-nav .create::before,
+ .mobile-nav .create::after{content:none!important;display:none!important}
+ .mobile-nav .create .ico{
+  display:block!important;width:auto!important;height:auto!important;
+  margin:0!important;padding:0!important;
+  font-size:30px!important;line-height:1!important;
+  color:var(--muted)!important;
+  text-shadow:none!important;filter:none!important;
+  transform:none!important;animation:none!important;
+ }
+ .mobile-nav .create span:not(.ico){display:none!important}
+}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
