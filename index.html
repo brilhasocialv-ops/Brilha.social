@@ -3434,3 +3434,62 @@ html body nav.mobile-nav>button.create .ico{
  html body nav.mobile-nav>button .ico:after,html body nav.nav>button .ico:after{animation:none!important}
 }
 </style>
+
+<style id="brilha-menu-buttons-refined-shape-and-edges">
+@keyframes brilhaMenuEdgeGlow{0%,100%{opacity:.42;filter:blur(4px)}50%{opacity:.72;filter:blur(6px)}}
+@keyframes brilhaMenuGlassSweep{0%,100%{background-position:-160% 0;opacity:0}28%,58%{opacity:.72}82%{background-position:160% 0;opacity:0}}
+/* Formato squircle mais uniforme e borda holográfica fina, sem aro grosso. */
+html body nav.mobile-nav>button .ico,
+html body nav.mobile-nav>button.create .ico,
+html body nav.nav>button .ico{
+ border:1px solid transparent!important;
+ border-radius:16px!important;
+ background:
+  linear-gradient(145deg,#fff 0%,#faf7ff 48%,#eeeaf8 100%) padding-box,
+  linear-gradient(135deg,#f7d8ef 0%,#d9c8f5 30%,#c5eaf4 58%,#e8e1f5 82%,#f7d8ef 100%) border-box!important;
+ box-shadow:
+  0 4px 0 #c8b9d9,
+  0 8px 15px #77618e29,
+  inset 0 1px 2px #fff,
+  inset 0 -3px 6px #b9a5d94d,
+  inset 1px 0 3px #ffffffb8!important;
+}
+html body nav.mobile-nav>button .ico:before,
+html body nav.nav>button .ico:before{
+ inset:-3px!important;padding:3px!important;border-radius:19px!important;
+ background:conic-gradient(from 20deg,#f5c9e8,#d5c4f5,#bce5f2,#c8eadf,#f4e4c5,#f5c9e8)!important;
+ animation:brilhaMenuEdgeGlow 4.2s ease-in-out infinite!important;
+}
+html body nav.mobile-nav>button .ico:after,
+html body nav.nav>button .ico:after{
+ inset:2px!important;border-radius:12px!important;
+ background:linear-gradient(112deg,transparent 0%,transparent 38%,#ffffffd9 49%,#ffffff35 56%,transparent 72%)!important;
+ background-size:240% 100%!important;background-position:-160% 0!important;
+ animation:brilhaMenuGlassSweep 6.8s ease-in-out infinite!important;
+}
+html body nav.mobile-nav>button .ico>svg{
+ width:27px!important;height:27px!important;
+ filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 1px 2px #72528b55)!important;
+}
+html body nav.mobile-nav>button.active .ico,
+html body nav.nav>button.active .ico{
+ border-color:#fff!important;
+ box-shadow:0 4px 0 #bda9d3,0 9px 17px #8666a63b,inset 0 1px 3px #fff,inset 0 -3px 6px #ad97ca66!important;
+}
+html body nav.mobile-nav>button:active .ico,
+html body nav.nav>button:active .ico{
+ transform:translateY(2px) scale(.96)!important;
+ border-color:#e9def4!important;
+}
+html body nav.mobile-nav>button.create .ico{
+ border-radius:16px!important;
+ background:linear-gradient(145deg,#fff 0%,#faf7ff 48%,#eeeaf8 100%) padding-box,linear-gradient(135deg,#f7d8ef,#d9c8f5,#c5eaf4,#e8e1f5) border-box!important;
+}
+@media(max-width:380px){
+ html body nav.mobile-nav>button .ico,html body nav.mobile-nav>button.create .ico{border-radius:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico:before,html body nav.mobile-nav>button .ico:after,
+ html body nav.nav>button .ico:before,html body nav.nav>button .ico:after{animation:none!important}
+}
+</style>
