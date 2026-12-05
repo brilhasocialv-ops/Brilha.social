@@ -3561,3 +3561,56 @@ html body nav.nav>button .ico>svg g{
  html body nav.nav>button .ico>svg{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-rainbow-colored-menu-button-surfaces">
+@keyframes brilhaButtonRainbowFlow{
+  0%,100%{background-position:0% 50%,0 0}
+  50%{background-position:100% 50%,0 0}
+}
+@keyframes brilhaButtonRainbowGlow{
+  0%,100%{filter:drop-shadow(0 2px 3px #d78ac944)}
+  50%{filter:drop-shadow(0 3px 7px #78cbe477)}
+}
+/* Superfície dos botões com arco-íris pastel completo, mantendo relevo e bordas suaves. */
+html body nav.mobile-nav>button .ico,
+html body nav.mobile-nav>button.create .ico,
+html body nav.nav>button .ico{
+  background:
+    radial-gradient(ellipse at 27% 12%,#ffffffd9 0%,#ffffff7a 19%,transparent 48%),
+    linear-gradient(120deg,#ffb9df 0%,#ffd59e 18%,#e7e99c 35%,#aee8c9 52%,#a9dcf6 69%,#c6b8f5 84%,#f3b9e6 100%)!important;
+  background-size:180% 180%,260% 260%!important;
+  animation:brilhaButtonRainbowFlow 8s ease-in-out infinite,brilhaButtonRainbowGlow 4s ease-in-out infinite!important;
+  box-shadow:
+    0 5px 0 #bba9d6,
+    0 9px 17px #80639e35,
+    inset 0 2px 4px #fff,
+    inset 0 -5px 9px #9e8bc866,
+    inset 2px 0 6px #ffffffb8!important;
+}
+html body nav.mobile-nav>button .ico:after,
+html body nav.nav>button .ico:after{
+  background:
+    linear-gradient(155deg,#ffffffed 0%,#ffffff70 15%,transparent 38%),
+    linear-gradient(112deg,transparent 0%,transparent 35%,#ffffffd9 48%,#ffffff48 55%,transparent 72%)!important;
+  background-size:100% 100%,240% 100%!important;
+  background-position:0 0,-140% 0!important;
+}
+html body nav.mobile-nav>button .ico>svg{
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #7040a777)!important;
+}
+html body nav.mobile-nav>button.active .ico,
+html body nav.nav>button.active .ico{
+  box-shadow:0 5px 0 #b39fcf,0 11px 20px #8b62b64a,
+    inset 0 2px 4px #fff,inset 0 -5px 9px #9e8bc877!important;
+}
+html body nav.mobile-nav>button:active .ico,
+html body nav.nav>button:active .ico{
+  transform:translateY(3px) scale(.96)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body nav.mobile-nav>button .ico,
+  html body nav.mobile-nav>button.create .ico,
+  html body nav.nav>button .ico{animation:none!important}
+}
+</style>
