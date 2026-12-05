@@ -3228,3 +3228,69 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico:after{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-droplet-holographic-reference">
+@keyframes brilhaDropletHoloSweep{
+  0%,100%{background-position:-130% 0;opacity:.58}
+  50%{background-position:230% 0;opacity:1}
+}
+@keyframes brilhaDropletHoloAura{
+  0%,100%{filter:blur(5px) brightness(1);opacity:.52}
+  50%{filter:blur(7px) brightness(1.18);opacity:.88}
+}
+@media(max-width:850px){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  border:2px solid transparent!important;border-radius:21px!important;
+  background:
+   linear-gradient(145deg,#fff 0%,#f5f0ff 42%,#e8e4ff 72%,#fff5fb 100%) padding-box,
+   linear-gradient(135deg,#ffb8e8 0%,#c8a5ff 22%,#9ce8ff 48%,#b8f5e2 68%,#ffe4a9 84%,#ffb8e8 100%) border-box!important;
+  box-shadow:
+   0 6px 0 #c5b2dc,
+   0 10px 18px #8060a43b,
+   inset 0 2px 4px #fff,
+   inset 0 -5px 9px #b9a5df66,
+   inset 2px 0 6px #fff!important;
+  transform:translateZ(0)!important;
+  transition:transform .18s ease,box-shadow .2s ease!important;
+ }
+ html body nav.mobile-nav>button .ico:before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-2px!important;padding:2px!important;border-radius:inherit!important;
+  pointer-events:none!important;z-index:2!important;
+  background:conic-gradient(from 0deg,#ffb5e5,#c9a2ff,#9be8ff,#a9f2df,#fff0ae,#ffb5e5)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;opacity:.9!important;
+ }
+ html body nav.mobile-nav>button .ico:after{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:2px!important;border-radius:17px!important;z-index:2!important;
+  pointer-events:none!important;
+  background:
+   linear-gradient(155deg,#ffffffed 0%,#ffffff7d 13%,transparent 35%),
+   linear-gradient(112deg,transparent 0%,transparent 35%,#ffffffd9 48%,#ffffff48 55%,transparent 72%)!important;
+  background-size:100% 100%,240% 100%!important;background-position:0 0,-130% 0!important;
+  box-shadow:inset 0 1px 3px #fff,inset 0 -1px 3px #c7b7e755!important;
+  animation:brilhaDropletHoloSweep 6s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button .ico>svg{
+  position:relative!important;z-index:3!important;
+  color:#8050b8!important;stroke:#8050b8!important;
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #7040a77a)!important;
+ }
+ html body nav.mobile-nav>button.active .ico{
+  box-shadow:0 6px 0 #bda7d5,0 11px 19px #8b62b64f,inset 0 2px 4px #fff,inset 0 -5px 9px #b39acb70!important;
+ }
+ html body nav.mobile-nav>button:active .ico{
+  transform:translateY(3px) scale(.96)!important;
+  box-shadow:0 1px 0 #c9b8db,0 3px 7px #80639e30,inset 0 3px 8px #a98dc977!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico:after{animation:none!important}
+}
+</style>
