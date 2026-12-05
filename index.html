@@ -3916,4 +3916,58 @@ html body nav.nav>button:active .ico{
  .explore-item{border-radius:13px!important}
 }
 @media(prefers-reduced-motion:reduce){.nav button,.mobile-nav button,.post-actions button,.explore-item img{transition:none!important}}
+
+/* Brilha mobile navigation refinement — single pearl dock, soft holographic edges */
+@media(max-width:760px){
+  .main{padding-bottom:124px!important}
+  .mobile-nav{
+    position:fixed!important;left:14px!important;right:14px!important;
+    bottom:max(12px,env(safe-area-inset-bottom))!important;z-index:1000!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:7px!important;padding:9px 11px!important;min-height:82px!important;
+    border:1px solid rgba(232,220,242,.9)!important;border-radius:28px!important;
+    background:rgba(255,255,255,.94)!important;
+    -webkit-backdrop-filter:blur(20px) saturate(1.12)!important;
+    backdrop-filter:blur(20px) saturate(1.12)!important;
+    box-shadow:0 7px 22px rgba(75,55,94,.09),inset 0 1px 0 #fff!important;
+    overflow:visible!important
+  }
+  .mobile-nav:before,.mobile-nav:after{content:none!important;display:none!important}
+  .mobile-nav button{
+    position:relative!important;flex:1 1 0!important;min-width:0!important;
+    min-height:60px!important;height:60px!important;padding:0!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:0!important;border:0!important;border-radius:18px!important;
+    background:transparent!important;box-shadow:none!important;
+    color:#88769b!important;font-size:0!important
+  }
+  .mobile-nav button .ico{
+    position:relative!important;width:48px!important;height:48px!important;
+    min-width:48px!important;display:grid!important;place-items:center!important;
+    border:1px solid transparent!important;border-radius:16px!important;
+    background:linear-gradient(145deg,#fff,#fbf8ff) padding-box,
+      linear-gradient(135deg,#ead9f4,#d9eaf5 52%,#f4dce9) border-box!important;
+    color:#9478ad!important;
+    box-shadow:0 3px 8px rgba(91,69,111,.07),inset 0 1px 0 #fff!important;
+    transition:transform .2s ease,box-shadow .2s ease!important
+  }
+  .mobile-nav button .ico svg{width:27px!important;height:27px!important}
+  .mobile-nav button.active .ico{
+    background:linear-gradient(145deg,#fdfaff,#f5faff) padding-box,
+      linear-gradient(135deg,#d9c1ed,#c5e3ed 55%,#efd0e4) border-box!important;
+    box-shadow:0 4px 11px rgba(111,83,139,.12),inset 0 1px 0 #fff!important;
+    transform:translateY(-2px)!important
+  }
+  .mobile-nav button.create .ico{
+    width:51px!important;height:51px!important;min-width:51px!important;
+    border-radius:17px!important;
+    background:linear-gradient(145deg,#fff,#faf5ff) padding-box,
+      linear-gradient(135deg,#d9b8f0,#c6e6ef 52%,#f0cce2) border-box!important;
+    color:#9270b2!important;
+    box-shadow:0 4px 11px rgba(105,76,132,.10),inset 0 1px 0 #fff!important
+  }
+  .mobile-nav button.create .ico svg{width:29px!important;height:29px!important}
+  .mobile-nav button:active .ico{transform:scale(.95)!important}
+}
+@media(prefers-reduced-motion:reduce){.mobile-nav button .ico{transition:none!important}}
 </style>
