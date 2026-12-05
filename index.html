@@ -2869,3 +2869,86 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico:after{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-reference-crystal-buttons">
+@keyframes brilhaReferenceIridescence{
+ 0%,100%{background-position:0% 50%;filter:saturate(.94) brightness(1)}
+ 50%{background-position:100% 50%;filter:saturate(1.12) brightness(1.08)}
+}
+@keyframes brilhaReferenceHalo{
+ 0%,100%{opacity:.34}
+ 50%{opacity:.62}
+}
+@media(max-width:850px){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
+  width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
+  min-height:42px!important;max-height:42px!important;flex:0 0 42px!important;
+  border:2px solid transparent!important;border-radius:14px!important;
+  background:
+   linear-gradient(145deg,#fff 0%,#fcfaff 48%,#f2eef9 100%) padding-box,
+   linear-gradient(115deg,#f7a9df 0%,#b8eaff 22%,#fff0a0 43%,#c5a9f4 66%,#f7a9df 82%,#b8eaff 100%) border-box!important;
+  background-size:100% 100%,240% 240%!important;
+  box-shadow:
+   0 5px 0 #cdbbdf,
+   0 8px 13px #71518e38,
+   inset 0 2px 2px #fff,
+   inset 0 -3px 5px #b8a4d64d,
+   0 0 0 1px #ffffffa8!important;
+  animation:brilhaReferenceIridescence 5s ease-in-out infinite!important;
+  transition:transform .16s ease,box-shadow .2s ease!important;
+ }
+ html body nav.mobile-nav>button .ico:before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-2px!important;border-radius:15px!important;padding:2px!important;
+  pointer-events:none!important;z-index:1!important;
+  background:linear-gradient(135deg,#fff 0%,#f3b0e3 18%,#b8eaff 37%,#fff1a9 55%,#c6b2f1 76%,#fff 100%)!important;
+  background-size:220% 220%!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+  animation:brilhaReferenceIridescence 5s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button .ico:after{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-4px!important;border-radius:17px!important;z-index:-1!important;
+  pointer-events:none!important;
+  background:linear-gradient(110deg,#f2a5df,#a9e5ff,#fff0a0,#c3a8f1,#f2a5df)!important;
+  background-size:240% 240%!important;filter:blur(4px)!important;
+  animation:brilhaReferenceHalo 3.8s ease-in-out infinite,brilhaReferenceIridescence 5s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button .ico>svg{
+  z-index:2!important;width:27px!important;height:27px!important;
+  min-width:27px!important;max-width:27px!important;
+  min-height:27px!important;max-height:27px!important;
+  color:#8756bf!important;stroke:#8756bf!important;
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 1px #7042a66b)!important;
+ }
+ html body nav.mobile-nav>button .ico>svg path,
+ html body nav.mobile-nav>button .ico>svg circle{
+  stroke:currentColor!important;stroke-width:3.8!important;
+ }
+ html body nav.mobile-nav>button.active .ico{
+  box-shadow:0 5px 0 #c4aedb,0 9px 15px #8559ae45,inset 0 2px 2px #fff,inset 0 -3px 5px #b8a4d64d,0 0 0 1px #fff!important;
+ }
+ html body nav.mobile-nav>button:active .ico{
+  transform:translateY(3px) scale(.96)!important;
+  box-shadow:0 1px 0 #cdbbdf,0 3px 6px #71518e30,inset 0 3px 6px #b8a4d66b!important;
+ }
+}
+@media(max-width:380px){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;
+  min-height:38px!important;max-height:38px!important;flex-basis:38px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button .ico:after{animation:none!important}
+}
+</style>
