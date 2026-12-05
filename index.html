@@ -2952,3 +2952,29 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico:after{animation:none!important}
 }
 </style>
+
+
+<style id="brilha-remove-added-holographic-borders">
+@media(max-width:850px){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;filter:none!important;
+  animation:none!important;
+ }
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button .ico:after{
+  content:none!important;display:none!important;animation:none!important;
+  background:none!important;box-shadow:none!important;filter:none!important;
+ }
+ html body nav.mobile-nav>button .ico>svg{
+  color:#8967b8!important;stroke:#8967b8!important;
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 1px 1px #9c80c65c)!important;
+ }
+ html body nav.mobile-nav>button:active .ico{
+  transform:scale(.94)!important;box-shadow:none!important;
+ }
+}
+</style>
