@@ -2418,3 +2418,36 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
 @media(prefers-reduced-motion:reduce){.mystery-glass-shine,.mystery-lock-icon,.mystery-lock-content strong{animation:none}.mystery-confetti-piece{animation-duration:.25s}}.privacy-lock-status{display:inline-flex;align-items:center;gap:5px;width:max-content;margin:5px 0 0;padding:5px 9px;border-radius:12px;background:linear-gradient(145deg,#fff,#fff0f8 55%,#eee7ff);border:1px solid #efd0e9;color:#95608e;font-size:11px;font-weight:800;box-shadow:0 3px 0 #dfc6df,inset 0 1px 2px #fff;animation:privacyLockFloat 3.2s ease-in-out infinite}.privacy-lock-status.is-private{background:linear-gradient(145deg,#ffe7f3,#f5d8ff 55%,#e4e2ff);border-color:#e6b5e8;color:#8c4b9e}/* Central de notificações independente */
 .nav .ico,.mobile-nav .ico{position:relative}.nav-notification-badge{position:absolute;top:-7px;right:-10px;min-width:17px;height:17px;padding:0 4px;border:2px solid #fff;border-radius:99px;background:linear-gradient(135deg,#ff75ae,#a56bea);color:#fff;font:800 9px/13px Inter,system-ui;text-align:center;box-shadow:0 2px 7px #9d5cb866;animation:notificationBadgePop .32s both}.mobile-nav .nav-notification-badge{top:-4px;right:-8px;min-width:15px;height:15px;font-size:8px;line-height:11px}.notifications-screen{padding:4px 0 30px}.notifications-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 20px}.notification-eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:850;color:#a66ab4}.notifications-heading .page-title{margin:5px 0 3px}.notification-mark-all{flex:none;font-size:11px;padding:9px 12px;background:linear-gradient(120deg,#fff,#fff8fd 55%,#f4efff);border-color:#eadcf0;color:#82579b}.notification-filters{display:flex;gap:8px;overflow:auto;padding:2px 1px 13px;scrollbar-width:none}.notification-filter{flex:none;border:1px solid #eee3f1;border-radius:999px;padding:8px 13px;background:#ffffffc9;color:#777087;font-size:12px;font-weight:750}.notification-filter.active{color:#8150a7;background:linear-gradient(110deg,#fff0f8,#f4efff);border-color:#e8cce9;box-shadow:0 4px 12px #ad7db51c}.notification-list{display:grid;gap:10px}.notification-card{position:relative;padding:12px 13px;border:1px solid #f0e9f2;border-radius:20px;background:#ffffffdf;box-shadow:0 6px 18px #59416a0a;overflow:hidden}.notification-card:before{content:'';position:absolute;inset:0 0 0 auto;width:3px;background:linear-gradient(180deg,#ff9bc5,#b69af4,#8bd9e2);opacity:0}.notification-card.is-unread{background:linear-gradient(110deg,#fff8fc,#fff 60%,#faf7ff);border-color:#ead8ed}.notification-card.is-unread:before{opacity:1}.notification-open{width:100%;display:flex;align-items:center;gap:11px;padding:0;background:transparent;text-align:left;color:var(--ink)}.notification-avatar{width:43px;height:43px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#ffe2ee,#e9ddff);border:2px solid #fff;box-shadow:0 2px 9px #7c59851c;color:#75558c;font-size:13px;font-weight:800}.notification-avatar img{width:100%;height:100%;object-fit:cover}.notification-copy{min-width:0;flex:1;font-size:13px;line-height:1.4}.notification-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.notification-thumb{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover;background:#f5eff8;border:1px solid #fff}.notification-thumb-icon{display:grid;place-items:center;font-size:21px}.notification-actions{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 0 54px}.notification-actions button{padding:7px 13px;font-size:11px}.notification-empty{text-align:center;padding:62px 18px;color:var(--muted);border:1px dashed #e8ddec;border-radius:24px;background:#ffffff9c}.notification-empty>span{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 13px;border-radius:22px;background:linear-gradient(145deg,#fff0f8,#f1edff);font-size:30px}.notification-empty h3{margin:0 0 5px;color:var(--ink);font-size:16px}.notification-empty p{margin:0;font-size:12px}@keyframes notificationBadgePop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}@media(max-width:600px){.notifications-heading{display:block}.notification-mark-all{margin-top:12px}.notification-card{border-radius:17px;padding:11px}.notification-avatar{width:40px;height:40px}.notification-actions{margin-left:50px}}@media(prefers-reduced-motion:reduce){.notification-card,.notification-filter,.notification-mark-all,.nav-notification-badge{animation:none!important;transition:none!important}}
 </style>
+
+<style id="brilha-remove-nav-rotating-glow">
+@media(max-width:850px){
+ html body nav.mobile-nav>button,
+ html body nav.mobile-nav>button.active,
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button .ico svg{
+  animation:none!important;transition:none!important;
+  filter:none!important;text-shadow:none!important;
+ }
+ html body nav.mobile-nav>button:before,
+ html body nav.mobile-nav>button:after,
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button .ico:after{
+  content:none!important;display:none!important;
+  animation:none!important;filter:none!important;
+  background:none!important;box-shadow:none!important;
+ }
+ html body nav.mobile-nav>button.create{
+  background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+ }
+ html body nav.mobile-nav>button.create:before,
+ html body nav.mobile-nav>button.create:after{
+  content:none!important;display:none!important;
+  animation:none!important;filter:none!important;
+  background:none!important;box-shadow:none!important;
+ }
+ html body nav.mobile-nav>button.nav-chat-active .ico{
+  filter:none!important;box-shadow:none!important;
+ }
+}
+</style>
