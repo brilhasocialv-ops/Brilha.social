@@ -827,7 +827,39 @@ html body nav.mobile-nav>button .ico>svg,html body nav.nav>button .ico>svg{filte
 html body nav.mobile-nav>button.active .ico,html body nav.nav>button.active .ico{box-shadow:0 4px 0 #ad96c9,0 10px 20px #8052ad48,inset 0 2px 5px #fff,inset 0 -4px 9px #9b80c766!important}
 @media(prefers-reduced-motion:reduce){html body nav.mobile-nav>button .ico,html body nav.nav>button .ico,html body nav.mobile-nav>button .ico:after,html body nav.nav>button .ico:after{animation:none!important}}
 </style>
-<style id="feed-notification-style">.feed-top-actions{display:flex;gap:10px;align-items:center}.feed-notifications{position:relative;border:1px solid #e7d5f2!important;background:linear-gradient(135deg,#f7d8ef,#d9d0f1,#cce8ef)!important;box-shadow:0 4px 0 #c8b9d9,0 8px 15px #77618e24,inset 0 2px 4px #fff!important;font-size:20px}</style><style id="feed-notification-placement">.main:not(.feed-main) .feed-notifications{display:none!important}.feed-notifications{width:46px;height:46px;border-radius:16px!important;background:linear-gradient(118deg,#fff9ff,#f1e5ff 35%,#dff8ff 68%,#fff0f8)!important;box-shadow:0 4px 0 #b9a8d0,0 8px 16px #80639e30,inset 0 2px 4px #fff,inset 0 -4px 8px #a58bc755!important}.feed-notifications:active{transform:translateY(2px) scale(.96)}@media(max-width:850px){.feed-notifications{width:43px;height:43px}}</style><style id="feed-heart-holographic">@keyframes feedHeartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px #e7a9ed88)}50%{transform:scale(1.13);filter:drop-shadow(0 0 7px #d69df4cc) drop-shadow(0 0 11px #8fe7ed77)}}.feed-notifications{display:grid;place-items:center;overflow:visible!important;border:1px solid #e8d8f5!important;background:linear-gradient(135deg,#fffaff,#f3e8ff 45%,#e5faff)!important;box-shadow:0 4px 0 #c6b4dc,0 8px 18px #9c79b52b,inset 0 2px 5px #fff,inset 0 -3px 8px #c3a8e966!important}.feed-heart-holo{width:29px;height:29px;overflow:visible;animation:feedHeartPulse 1.45s ease-in-out infinite;transform-origin:50% 55%}.feed-notifications:active .feed-heart-holo{transform:scale(.9)}@media(prefers-reduced-motion:reduce){.feed-heart-holo{animation:none!important}}</style></head>
+<style id="feed-notification-style">.feed-top-actions{display:flex;gap:10px;align-items:center}.feed-notifications{position:relative;border:1px solid #e7d5f2!important;background:linear-gradient(135deg,#f7d8ef,#d9d0f1,#cce8ef)!important;box-shadow:0 4px 0 #c8b9d9,0 8px 15px #77618e24,inset 0 2px 4px #fff!important;font-size:20px}</style><style id="feed-notification-placement">.main:not(.feed-main) .feed-notifications{display:none!important}.feed-notifications{width:46px;height:46px;border-radius:16px!important;background:linear-gradient(118deg,#fff9ff,#f1e5ff 35%,#dff8ff 68%,#fff0f8)!important;box-shadow:0 4px 0 #b9a8d0,0 8px 16px #80639e30,inset 0 2px 4px #fff,inset 0 -4px 8px #a58bc755!important}.feed-notifications:active{transform:translateY(2px) scale(.96)}@media(max-width:850px){.feed-notifications{width:43px;height:43px}}</style><style id="feed-heart-holographic">@keyframes feedHeartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px #e7a9ed88)}50%{transform:scale(1.13);filter:drop-shadow(0 0 7px #d69df4cc) drop-shadow(0 0 11px #8fe7ed77)}}.feed-notifications{display:grid;place-items:center;overflow:visible!important;border:1px solid #e8d8f5!important;background:linear-gradient(135deg,#fffaff,#f3e8ff 45%,#e5faff)!important;box-shadow:0 4px 0 #c6b4dc,0 8px 18px #9c79b52b,inset 0 2px 5px #fff,inset 0 -3px 8px #c3a8e966!important}.feed-heart-holo{width:29px;height:29px;overflow:visible;animation:feedHeartPulse 1.45s ease-in-out infinite;transform-origin:50% 55%}.feed-notifications:active .feed-heart-holo{transform:scale(.9)}@media(prefers-reduced-motion:reduce){.feed-heart-holo{animation:none!important}}</style><style id="menu-holographic-buttons">
+@keyframes menuPearlPulse{0%,100%{box-shadow:0 4px 0 #c7b5dc,0 7px 15px #9273aa24,inset 0 2px 5px #fff,inset 0 -3px 7px #c5a8df55}50%{box-shadow:0 4px 0 #c7b5dc,0 8px 20px #c78fd044,0 0 10px #bdeef277,inset 0 2px 6px #fff,inset 0 -3px 8px #c5a8df77}}
+.nav button,.mobile-nav>button,.mobile-nav>button:not(.create),.mobile-nav>.create{
+ position:relative!important;overflow:visible!important;
+ border:1px solid #e8d8f5!important;border-radius:17px!important;
+ background:linear-gradient(135deg,#fffaff 0%,#f3e8ff 42%,#e5faff 72%,#fff0f8 100%)!important;
+ color:#75628d!important;
+ box-shadow:0 4px 0 #c7b5dc,0 7px 15px #9273aa24,inset 0 2px 5px #fff,inset 0 -3px 7px #c5a8df55!important;
+ animation:menuPearlPulse 2.8s ease-in-out infinite!important;
+ transition:transform .18s ease,filter .18s ease!important;
+}
+.nav button{padding:12px 14px!important}
+.nav button.active,.nav button:hover,.mobile-nav>button.active{
+ background:linear-gradient(135deg,#fff5fc,#eee3ff 44%,#ddf8ff 76%,#ffeaf5)!important;
+ color:#7650a0!important;transform:translateY(-1px)!important;
+}
+.nav button .ico,.mobile-nav>button .ico{
+ color:inherit!important;filter:drop-shadow(0 1px 2px #b89bd077)!important;
+}
+.mobile-nav>button,.mobile-nav>button:not(.create),.mobile-nav>.create{
+ flex:1 1 0!important;min-width:0!important;max-width:none!important;
+ height:50px!important;min-height:50px!important;max-height:50px!important;
+ margin:0 3px!important;padding:3px!important;border-radius:15px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+}
+.mobile-nav>button .ico{width:100%!important;height:31px!important;font-size:27px!important;line-height:1!important;display:grid!important;place-items:center!important}
+.mobile-nav>.create .ico{font-size:30px!important}
+.mobile-nav>button span:not(.ico){display:none!important}
+.mobile-nav>button:nth-child(3),.mobile-nav>button:nth-child(5){transform:none!important}
+.mobile-nav .create{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important}
+.nav button:active,.mobile-nav>button:active{transform:scale(.96)!important}
+@media(prefers-reduced-motion:reduce){.nav button,.mobile-nav>button{animation:none!important}}
+</style></head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
 (function(){var timer=window.setTimeout(showSlow,15000);
