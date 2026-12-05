@@ -2799,3 +2799,73 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  html body nav.mobile-nav>button .ico{transition:none!important;animation:none!important}
 }
 </style>
+
+
+<style id="brilha-crystal-edge-3d-motion">
+@keyframes brilhaCrystalEdgeFlow{
+  0%,100%{background-position:0% 50%;opacity:.78}
+  50%{background-position:100% 50%;opacity:1}
+}
+@keyframes brilhaCrystalEdgeGlow{
+  0%,100%{opacity:.28;filter:blur(3px)}
+  50%{opacity:.58;filter:blur(4px)}
+}
+@media(max-width:850px){
+ html body nav.mobile-nav>button .ico{
+  border:1.5px solid transparent!important;
+  background:
+   linear-gradient(145deg,#fff 0%,#fcfaff 52%,#f5f1fb 100%) padding-box,
+   linear-gradient(110deg,#f4aee0,#b8e8ff,#fff0a9,#c6b4f4,#f4aee0) border-box!important;
+  background-size:100% 100%,260% 260%!important;
+  background-position:center,0% 50%!important;
+  box-shadow:
+   0 4px 0 #d7cce4,
+   0 6px 12px #8065a52b,
+   inset 0 1.5px 0 #fff,
+   inset 0 -2px 4px #bba9d42b!important;
+  animation:brilhaCrystalEdgeFlow 4.8s ease-in-out infinite!important;
+  transition:transform .16s ease,box-shadow .2s ease!important;
+ }
+ html body nav.mobile-nav>button .ico:before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-2px!important;border-radius:15px!important;padding:1.5px!important;
+  pointer-events:none!important;z-index:-1!important;
+  background:linear-gradient(115deg,#f4a6df 0%,#a9e5ff 23%,#fff0a0 47%,#c4aaf4 72%,#f4a6df 100%)!important;
+  background-size:260% 260%!important;background-position:0% 50%!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;
+  animation:brilhaCrystalEdgeFlow 4.8s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button .ico:after{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-3px!important;border-radius:16px!important;pointer-events:none!important;
+  z-index:-2!important;
+  background:linear-gradient(115deg,#f4a6df,#a9e5ff,#fff0a0,#c4aaf4,#f4a6df)!important;
+  background-size:260% 260%!important;
+  filter:blur(3px)!important;opacity:.35!important;
+  animation:brilhaCrystalEdgeGlow 3.6s ease-in-out infinite,brilhaCrystalEdgeFlow 4.8s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button.active .ico{
+  box-shadow:0 4px 0 #cbb8df,0 7px 15px #a17acb42,inset 0 1.5px 0 #fff,inset 0 -2px 4px #b49bce35!important;
+ }
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  background:
+   linear-gradient(145deg,#fff 0%,#fcfaff 52%,#f5f1fb 100%) padding-box,
+   linear-gradient(110deg,#f4aee0,#b8e8ff,#fff0a9,#c6b4f4,#f4aee0) border-box!important;
+  background-size:100% 100%,260% 260%!important;
+  background-position:center,0% 50%!important;
+ }
+ html body nav.mobile-nav>button:active .ico{
+  transform:translateY(2px) scale(.96)!important;
+  box-shadow:0 1px 2px #8065a52b,inset 0 2px 5px #bba9d444!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button .ico:after{animation:none!important}
+}
+</style>
