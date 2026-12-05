@@ -2507,3 +2507,95 @@ body.theme-padrao :is(.subtle,.post-head small,.comment small,.chat-empty,.empty
  }
 }
 </style>
+
+<style id="brilha-holographic-3d-menu">
+@keyframes brilhaMenuFloat{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-2px) scale(1.035)}
+}
+@keyframes brilhaMenuSheen{
+ 0%,100%{transform:translateX(-145%) skewX(-18deg);opacity:0}
+ 35%{opacity:.72}
+ 70%{transform:translateX(145%) skewX(-18deg);opacity:0}
+}
+@keyframes brilhaMenuActivePulse{
+ 0%,100%{box-shadow:0 4px 9px #7d5bc52b,inset 0 1px 0 #ffffff}
+ 50%{box-shadow:0 6px 14px #8b65d64a,inset 0 1px 0 #ffffff}
+}
+@media(max-width:850px){
+ html body nav.mobile-nav{
+  background:linear-gradient(180deg,#ffffffed 0%,#f9f6fffa 100%)!important;
+  border-top:1px solid #ffffff!important;
+  box-shadow:0 -7px 24px #75628d18,0 -1px 0 #e9e0f4!important;
+  backdrop-filter:blur(18px) saturate(1.35)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.35)!important;
+ }
+ html body nav.mobile-nav>button,
+ html body nav.mobile-nav>button.active{
+  position:relative!important;isolation:isolate!important;
+  transform:translateZ(0)!important;
+  transition:transform .22s ease,filter .22s ease!important;
+  color:#615578!important;
+ }
+ html body nav.mobile-nav>button .ico{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid #ffffff!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f4edff 38%,#eaf8ff 72%,#fff0f7 100%)!important;
+  box-shadow:0 4px 0 #d9cce9,0 6px 12px #725b9224,inset 0 1px 0 #fff,inset 0 -2px 5px #b7a2d52b!important;
+  color:#7255a0!important;
+  transform:translateY(-1px)!important;
+  animation:brilhaMenuFloat 3.8s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button .ico:before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:0!important;border-radius:inherit!important;pointer-events:none!important;
+  background:linear-gradient(120deg,transparent 15%,#ffffffb8 42%,#c5f4ff72 52%,transparent 75%)!important;
+  transform:translateX(-145%) skewX(-18deg)!important;
+  animation:brilhaMenuSheen 5.2s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button .ico>svg{
+  position:relative!important;z-index:1!important;
+  filter:drop-shadow(0 1px 1px #ffffff)!important;
+  stroke:#74569e!important;
+ }
+ html body nav.mobile-nav>button.active .ico{
+  background:linear-gradient(145deg,#fce8f4 0%,#eee4ff 48%,#def7ff 100%)!important;
+  border-color:#fff!important;
+  box-shadow:0 4px 0 #cbb4df,0 7px 15px #9a70c94a,inset 0 1px 0 #fff,inset 0 -2px 5px #b58edc44!important;
+  color:#8a4fae!important;
+  animation:brilhaMenuActivePulse 2.8s ease-in-out infinite!important;
+ }
+ html body nav.mobile-nav>button.active .ico>svg{
+  stroke:#9957b7!important;
+ }
+ html body nav.mobile-nav>button.create,
+ html body nav.mobile-nav>button:nth-child(4){
+  background:transparent!important;border:0!important;
+ }
+ html body nav.mobile-nav>button.create .ico,
+ html body nav.mobile-nav>button:nth-child(4) .ico{
+  width:30px!important;height:30px!important;
+  min-width:30px!important;max-width:30px!important;
+  min-height:30px!important;max-height:30px!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,#fff 0%,#f5dff3 30%,#e4ddff 65%,#d9f5ff 100%)!important;
+  box-shadow:0 4px 0 #c9b3e0,0 7px 15px #8d65b84a,inset 0 1px 0 #fff,inset 0 -2px 5px #b58edc55!important;
+  color:#8854ad!important;
+ }
+ html body nav.mobile-nav>button.create .ico>svg,
+ html body nav.mobile-nav>button:nth-child(4) .ico>svg{
+  stroke:#8854ad!important;
+ }
+ html body nav.mobile-nav>button:active .ico{
+  transform:translateY(2px) scale(.96)!important;
+  box-shadow:0 1px 0 #cdbbde,0 2px 5px #725b9224,inset 0 2px 4px #b9a5d533!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-nav>button .ico,
+ html body nav.mobile-nav>button .ico:before,
+ html body nav.mobile-nav>button.active .ico{
+  animation:none!important;
+ }
+}
+</style>
