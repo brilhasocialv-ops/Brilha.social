@@ -5114,8 +5114,9 @@ body:has(.public-profile) .main{width:100%!important;max-width:none!important;mi
   border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;
   background:transparent!important;color:var(--muted)!important;font-size:0!important
  }
- .profile-page .profile-tab[data-profile-tab="grid"]{font-size:23px!important}
- .profile-page .profile-tab[data-profile-tab="stories"]{font-size:23px!important}
+ .profile-page .profile-tab[data-profile-tab="grid"],.profile-page .profile-tab[data-profile-tab="stories"]{font-size:0!important}
+ .profile-page .profile-tab[data-profile-tab="grid"]:before{content:"▦";font-size:23px!important}
+ .profile-page .profile-tab[data-profile-tab="stories"]:before{content:"◉";font-size:23px!important}
  .profile-page .profile-tab.active{color:var(--ink)!important;border-bottom-color:var(--ink)!important}
  .profile-page #profileContent{width:100%!important;margin:0!important;padding:2px 0 0!important}
  .profile-page .profile-post-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important;margin:0!important;padding:0!important}
@@ -5159,8 +5160,9 @@ body:has(.public-profile) .main{width:100%!important;max-width:none!important;mi
   border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;background:transparent!important
  }
  .public-profile .profile-tabs.public-profile-tabs .profile-tab{
-  flex:1!important;height:48px!important;font-size:23px!important;color:var(--muted)!important
+  flex:1!important;height:48px!important;font-size:0!important;color:var(--muted)!important
  }
+ .public-profile .profile-tabs.public-profile-tabs .profile-tab:before{content:"▦";font-size:23px!important}
  .public-profile .profile-tabs.public-profile-tabs .profile-tab:after{height:2px!important;background:var(--ink)!important}
  .public-profile-post-grid{padding:2px 0 0!important}
  .public-profile .profile-post-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important}
