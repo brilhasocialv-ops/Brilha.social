@@ -5195,3 +5195,31 @@ body:has(.public-profile) .main{width:100%!important;max-width:none!important;mi
  .profile-page .profile-name{text-align:left!important}
 }
 </style>
+
+<style id="brilha-profile-name-next-to-avatar">
+/* Nome e @ próximos à foto, com estatísticas em uma linha abaixo */
+.profile-page .profile-identity{
+ grid-template-areas:"avatar identity" "stats stats" "bio bio" "social social" "actions actions"!important;
+ align-items:center!important;
+}
+.profile-page .profile-mainline{
+ grid-area:identity!important;
+ align-self:center!important;
+ justify-content:flex-start!important;
+ min-width:0!important;
+ margin:0!important;
+}
+.profile-page .profile-mainline>div:first-child{min-width:0!important;flex:1 1 auto!important}
+.profile-page .profile-name,.profile-page .profile-handle{text-align:left!important}
+.profile-page .profile-settings-gear{margin-left:auto!important}
+@media(max-width:560px){
+ .profile-page .profile-identity{
+  grid-template-areas:"avatar identity" "stats stats" "bio bio" "social social" "actions actions"!important;
+  grid-template-columns:94px minmax(0,1fr)!important;
+  column-gap:12px!important;row-gap:10px!important;
+ }
+ .profile-page .profile-mainline{align-items:center!important}
+ .profile-page .profile-name{font-size:20px!important}
+ .profile-page .profile-handle{font-size:13px!important}
+}
+</style>
