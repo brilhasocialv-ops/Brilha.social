@@ -5223,3 +5223,41 @@ body:has(.public-profile) .main{width:100%!important;max-width:none!important;mi
  .profile-page .profile-handle{font-size:13px!important}
 }
 </style>
+
+<style id="brilha-profile-name-left-beside-photo-v3">
+/* Nome e identificador imediatamente ao lado da foto, alinhados à esquerda */
+.profile-page .profile-identity{
+ display:grid!important;
+ grid-template-columns:104px minmax(0,1fr)!important;
+ grid-template-areas:"avatar identity" "stats stats" "bio bio" "social social" "actions actions"!important;
+ align-items:center!important;
+}
+.profile-page .profile-avatar-wrap{grid-area:avatar!important;justify-self:start!important}
+.profile-page .profile-mainline{
+ grid-area:identity!important;
+ display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:flex-start!important;
+ justify-self:stretch!important;align-self:center!important;
+ width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;text-align:left!important;
+}
+.profile-page .profile-mainline>div:first-child{
+ display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:center!important;
+ flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ text-align:left!important;
+}
+.profile-page .profile-mainline .profile-name,
+.profile-page .profile-mainline .profile-handle{
+ width:100%!important;text-align:left!important;margin-left:0!important;
+}
+@media(max-width:560px){
+ .profile-page .profile-identity{
+  grid-template-columns:94px minmax(0,1fr)!important;
+  grid-template-areas:"avatar identity" "stats stats" "bio bio" "social social" "actions actions"!important;
+  column-gap:12px!important;
+ }
+ .profile-page .profile-mainline{justify-content:flex-start!important;align-items:center!important}
+ .profile-page .profile-mainline>div:first-child{align-items:flex-start!important}
+}
+</style>
