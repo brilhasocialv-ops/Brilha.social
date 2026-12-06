@@ -5261,3 +5261,9 @@ body:has(.public-profile) .main{width:100%!important;max-width:none!important;mi
  .profile-page .profile-mainline>div:first-child{align-items:flex-start!important}
 }
 </style>
+
+<style id="brilha-profile-identity-tight-gap-v1">
+/* Aproxima o bloco nome/@ da foto sem sobrepor o avatar */
+.profile-page .profile-identity{grid-template-columns:116px minmax(0,1fr)!important;column-gap:4px!important}
+@media(max-width:560px){.profile-page .profile-identity{grid-template-columns:92px minmax(0,1fr)!important;column-gap:3px!important}}
+</style>
