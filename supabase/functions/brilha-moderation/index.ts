@@ -136,10 +136,16 @@ Deno.serve(async req => {
    const { data, error } = await db.from("content_appeals").update({ status, reviewer_id: user.id, reviewer_note: String(body.note || "").slice(0,2000), reviewed_at: new Date().toISOString() }).eq("id", appeal_id).select("*").single();
    if (error) throw error;
    if (status === "accepted") {
-    const { data: actions } = await db.from("moderation_actions").select("user_id,action").eq("report_id", report_id);
-    await db.from("moderation_actions").update({ ends_at: new Date().toISOString() }).eq("report_id", report_id);
+    const reportId = data.report_id;
+    const { data: actions, error: actionsError } = await db.from("moderation_actions").select("user_id,action").eq("report_id", reportId);
+    if (actionsError) throw actionsError;
+    const { error: closeActionsError } = await db.from("moderation_actions").update({ ends_at: new Date().toISOString() }).eq("report_id", reportId);
+    if (closeActionsError) throw closeActionsError;
     for (const item of actions || []) {
-     if (["temporary_restriction","suspension"].includes(item.action)) await db.auth.admin.updateUserById(item.user_id, { ban_duration: "none" });
+     if (["temporary_restriction","suspension"].includes(item.action)) {
+      const { error: unbanError } = await db.auth.admin.updateUserById(item.user_id, { ban_duration: "none" });
+      if (unbanError) throw unbanError;
+     }
     }
    }
    return reply({ appeal: data });
