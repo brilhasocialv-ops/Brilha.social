@@ -1621,28 +1621,29 @@ function commentPost(id){
  document.body.appendChild(overlay);document.body.classList.add('comments-open');
  const form=overlay.querySelector('#feedCommentForm'),input=overlay.querySelector('#newComment');
  const commentsModal=overlay.querySelector('.comments-modal');
+ // O campo é retirado do cartão e fixado como irmão do modal, para nunca ficar atrás do teclado.
+ overlay.appendChild(form);
  const syncCommentsKeyboardViewport=()=>{
-  if(!overlay.isConnected||!commentsModal)return;
+  if(!overlay.isConnected||!commentsModal||!form)return;
   const viewport=window.visualViewport;
-  if(viewport){
-   const visibleHeight=Math.max(220,Math.floor(viewport.height));
-   overlay.style.top=Math.max(0,Math.floor(viewport.offsetTop))+'px';
-   overlay.style.height=visibleHeight+'px';
-   overlay.style.bottom='auto';
-   overlay.style.alignItems='flex-end';
-   commentsModal.style.height=Math.max(220,visibleHeight-12)+'px';
-   commentsModal.style.maxHeight=Math.max(220,visibleHeight-12)+'px';
-   commentsModal.style.marginBottom='0';
-  }else{
-   overlay.style.top='0';overlay.style.height='100dvh';overlay.style.bottom='0';
-   commentsModal.style.height='78dvh';commentsModal.style.maxHeight='88dvh';
-  }
+  const visibleHeight=viewport?Math.floor(viewport.height):window.innerHeight;
+  const offsetTop=viewport?Math.max(0,Math.floor(viewport.offsetTop)):0;
+  const keyboardHeight=viewport?Math.max(0,Math.ceil(window.innerHeight-(viewport.height+viewport.offsetTop))):0;
+  overlay.style.top=offsetTop+'px';
+  overlay.style.left='0';overlay.style.right='0';
+  overlay.style.height=visibleHeight+'px';overlay.style.bottom='auto';
+  commentsModal.style.height=Math.max(150,visibleHeight-112)+'px';
+  commentsModal.style.maxHeight=Math.max(150,visibleHeight-112)+'px';
+  form.style.position='fixed';
+  form.style.left='10px';form.style.right='10px';
+  form.style.bottom=(keyboardHeight+12)+'px';
+  form.style.zIndex='2147483002';
+  form.style.width='auto';
  };
  const onCommentInputFocus=()=>{
   syncCommentsKeyboardViewport();
-  requestAnimationFrame(()=>{syncCommentsKeyboardViewport();input.scrollIntoView({block:'nearest',behavior:'smooth'})});
- };
- const onCommentInputBlur=()=>setTimeout(syncCommentsKeyboardViewport,180);
+  requestAnimationFrame(()=>{syncCommentsKeyboardViewport();input.focus({preventScroll:true})});
+ }; const onCommentInputBlur=()=>setTimeout(syncCommentsKeyboardViewport,180);
  window.addEventListener('resize',syncCommentsKeyboardViewport);
  window.visualViewport?.addEventListener('resize',syncCommentsKeyboardViewport);
  window.visualViewport?.addEventListener('scroll',syncCommentsKeyboardViewport);
@@ -5390,4 +5391,18 @@ body:has(.public-profile) .main{width:100%!important;max-width:none!important;mi
 #commentsOverlay #feedCommentForm .mention-input-wrap{flex:1 1 auto!important;min-width:0!important}
 #commentsOverlay #feedCommentForm input#newComment{width:100%!important;min-width:0!important;min-height:46px!important;box-sizing:border-box!important}
 @media(max-width:600px){#commentsOverlay .comments-modal{width:calc(100% - 16px)!important;margin:0 auto!important}#commentsOverlay .comments-modal>form#feedCommentForm{padding-left:9px!important;padding-right:9px!important}}
+</style>
+
+<style id="brilha-comment-input-detached-keyboard-v5">
+/* Composer fora do modal: fica sempre visível acima do teclado virtual */
+#commentsOverlay.comments-overlay-instance{position:fixed!important;z-index:2147483000!important;display:block!important;overflow:visible!important;box-sizing:border-box!important}
+#commentsOverlay>.comments-modal{position:relative!important;display:flex!important;flex-direction:column!important;width:calc(100% - 20px)!important;max-width:640px!important;margin:8px auto 0!important;overflow:hidden!important;box-sizing:border-box!important}
+#commentsOverlay>.comments-modal>.modal-head{flex:0 0 auto!important}
+#commentsOverlay>.comments-modal>#commentsList{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+#commentsOverlay>form#feedCommentForm{position:fixed!important;left:10px!important;right:10px!important;bottom:12px!important;z-index:2147483002!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:7px!important;width:auto!important;max-width:620px!important;min-height:72px!important;margin:0 auto!important;padding:10px!important;box-sizing:border-box!important;border:1px solid #e5d9f1!important;border-radius:20px!important;background:var(--card,#fff)!important;box-shadow:0 8px 28px #24133335!important}
+#commentsOverlay>form#feedCommentForm .mention-input-wrap{display:block!important;position:relative!important;flex:1 1 auto!important;min-width:0!important}
+#commentsOverlay>form#feedCommentForm input#newComment{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;min-height:48px!important;padding:12px 15px!important;box-sizing:border-box!important;font-size:16px!important}
+#commentsOverlay>form#feedCommentForm button{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-height:44px!important}
+#commentsOverlay>form#feedCommentForm button[type=submit]{min-width:68px!important;padding:0 13px!important;white-space:nowrap!important}
+@media(max-width:600px){#commentsOverlay>.comments-modal{width:calc(100% - 16px)!important;margin:8px auto 0!important;border-radius:23px!important}#commentsOverlay>form#feedCommentForm{left:8px!important;right:8px!important;gap:5px!important;padding:8px!important;min-height:68px!important}}
 </style>
