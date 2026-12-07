@@ -32,29 +32,30 @@ create policy "users create own mutes" on public.user_mutes for insert to authen
 drop policy if exists "users remove own mutes" on public.user_mutes;
 create policy "users remove own mutes" on public.user_mutes for delete to authenticated using (muter_id = (select auth.uid()));
 
+create or replace function private.is_blocked_between(p_other uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.user_blocks b
+    where (b.blocker_id = (select auth.uid()) and b.blocked_id = p_other)
+       or (b.blocker_id = p_other and b.blocked_id = (select auth.uid()))
+  );
+$$;
+revoke all on function private.is_blocked_between(uuid) from public, anon;
+grant execute on function private.is_blocked_between(uuid) to authenticated;
+
 drop policy if exists "posts readable according to profile privacy" on public.posts;
 create policy "posts readable according to profile privacy" on public.posts
 for select to authenticated
-using (
-  can_view_profile_content(user_id)
-  and not exists (
-    select 1 from public.user_blocks b
-    where (b.blocker_id = (select auth.uid()) and b.blocked_id = posts.user_id)
-       or (b.blocker_id = posts.user_id and b.blocked_id = (select auth.uid()))
-  )
-);
+using (can_view_profile_content(user_id) and not private.is_blocked_between(user_id));
 drop policy if exists "stories readable according to profile privacy" on public.stories;
 create policy "stories readable according to profile privacy" on public.stories
 for select to authenticated
-using (
-  expires_at > now()
-  and can_view_profile_content(user_id)
-  and not exists (
-    select 1 from public.user_blocks b
-    where (b.blocker_id = (select auth.uid()) and b.blocked_id = stories.user_id)
-       or (b.blocker_id = stories.user_id and b.blocked_id = (select auth.uid()))
-  )
-);
+using (expires_at > now() and can_view_profile_content(user_id) and not private.is_blocked_between(user_id));
 drop policy if exists "comments readable according to post privacy" on public.comments;
 create policy "comments readable according to post privacy" on public.comments
 for select to authenticated
@@ -63,11 +64,7 @@ using (
     select 1 from public.posts p
     where p.id = comments.post_id
       and can_view_profile_content(p.user_id)
-      and not exists (
-        select 1 from public.user_blocks b
-        where (b.blocker_id = (select auth.uid()) and b.blocked_id = p.user_id)
-           or (b.blocker_id = p.user_id and b.blocked_id = (select auth.uid()))
-      )
+      and not private.is_blocked_between(p.user_id)
   )
 );
 drop policy if exists "users create comments on visible posts" on public.comments;
@@ -79,24 +76,13 @@ with check (
     select 1 from public.posts p
     where p.id = comments.post_id
       and can_view_profile_content(p.user_id)
-      and not exists (
-        select 1 from public.user_blocks b
-        where (b.blocker_id = (select auth.uid()) and b.blocked_id = p.user_id)
-           or (b.blocker_id = p.user_id and b.blocked_id = (select auth.uid()))
-      )
+      and not private.is_blocked_between(p.user_id)
   )
 );
 drop policy if exists "members read messages" on public.messages;
 create policy "members read messages" on public.messages
 for select to authenticated
-using (
-  private.is_conversation_member(conversation_id)
-  and not exists (
-    select 1 from public.user_blocks b
-    where (b.blocker_id = (select auth.uid()) and b.blocked_id = messages.sender_id)
-       or (b.blocker_id = messages.sender_id and b.blocked_id = (select auth.uid()))
-  )
-);
+using (private.is_conversation_member(conversation_id) and not private.is_blocked_between(sender_id));
 drop policy if exists "members send messages as themselves" on public.messages;
 create policy "members send messages as themselves" on public.messages
 for insert to authenticated
@@ -106,13 +92,10 @@ with check (
   and (
     (select count(*) from public.conversation_members cm where cm.conversation_id = messages.conversation_id) <> 2
     or not exists (
-      select 1
-      from public.conversation_members cm
-      join public.user_blocks b
-        on (b.blocker_id = (select auth.uid()) and b.blocked_id = cm.user_id)
-        or (b.blocker_id = cm.user_id and b.blocked_id = (select auth.uid()))
+      select 1 from public.conversation_members cm
       where cm.conversation_id = messages.conversation_id
         and cm.user_id <> (select auth.uid())
+        and private.is_blocked_between(cm.user_id)
     )
   )
 );
