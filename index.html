@@ -1297,6 +1297,45 @@ html body nav.mobile-nav>button.create .ico svg{width:25px!important;height:25px
 }
 </style>
 
+
+<style id="brilha-mobile-nav-fixed-centered-v1">
+/* Menu mobile centralizado; botões com dimensões fixas, sem expansão ao toque/seleção. */
+@media(max-width:850px){
+  html body nav.mobile-nav{
+    left:50%!important;right:auto!important;
+    width:min(390px,calc(100vw - 32px))!important;
+    transform:translateX(-50%)!important;
+    justify-content:space-evenly!important;
+    gap:4px!important;
+    padding:8px 10px!important;
+    box-sizing:border-box!important;
+  }
+  html body nav.mobile-nav>button,
+  html body nav.mobile-nav>button.active,
+  html body nav.mobile-nav>button.create{
+    flex:0 0 58px!important;
+    width:58px!important;min-width:58px!important;max-width:58px!important;
+    height:58px!important;min-height:58px!important;max-height:58px!important;
+    margin:0!important;padding:0!important;
+    transform:none!important;transition:none!important;
+    animation:none!important;
+  }
+  html body nav.mobile-nav>button .ico,
+  html body nav.mobile-nav>button.create .ico{
+    flex:0 0 46px!important;
+    width:46px!important;min-width:46px!important;max-width:46px!important;
+    height:46px!important;min-height:46px!important;max-height:46px!important;
+    transform:none!important;transition:none!important;
+  }
+  html body nav.mobile-nav>button.active,
+  html body nav.mobile-nav>button:active,
+  html body nav.mobile-nav>button.active .ico,
+  html body nav.mobile-nav>button:active .ico{
+    transform:none!important;scale:1!important;
+  }
+}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
