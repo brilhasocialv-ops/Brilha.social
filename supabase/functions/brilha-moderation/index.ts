@@ -112,9 +112,13 @@ Deno.serve(async req => {
   }
   if (!await isModerator(user)) return reply({ error: "Acesso restrito à moderação" }, 403);
   if (action === "queue") {
-   const { data, error } = await db.from("content_reports").select("*").order("created_at", { ascending: false }).limit(200);
-   if (error) throw error;
-   return reply({ reports: data });
+   const [reportsResult, appealsResult] = await Promise.all([
+    db.from("content_reports").select("*").order("created_at", { ascending: false }).limit(200),
+    db.from("content_appeals").select("*").order("created_at", { ascending: false }).limit(200)
+   ]);
+   if (reportsResult.error) throw reportsResult.error;
+   if (appealsResult.error) throw appealsResult.error;
+   return reply({ reports: reportsResult.data || [], appeals: appealsResult.data || [] });
   }
   if (action === "review_appeal") {
    const appeal_id = String(body.appeal_id || "");
