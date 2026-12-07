@@ -54,6 +54,15 @@ Deno.serve(async req => {
   if (!user) return reply({ error: "Sessão inválida" }, 401);
   const body = await req.json();
   const action = String(body.action || "");
+  if (action === "my_status") {
+   const [actionsResult, appealsResult] = await Promise.all([
+    db.from("moderation_actions").select("id,report_id,action,reason,starts_at,ends_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+    db.from("content_appeals").select("id,report_id,reason,status,reviewer_note,created_at,reviewed_at").eq("appellant_id", user.id).order("created_at", { ascending: false }).limit(100)
+   ]);
+   if (actionsResult.error) throw actionsResult.error;
+   if (appealsResult.error) throw appealsResult.error;
+   return reply({ actions: actionsResult.data || [], appeals: appealsResult.data || [] });
+  }
   if (action === "report") {
    const target_type = String(body.target_type || "");
    const reason = String(body.reason || "");
