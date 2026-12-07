@@ -1,0 +1,169 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const url = Deno.env.get("SUPABASE_URL")!;
+const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default || "";
+const db = createClient(url, service, { auth: { persistSession: false } });
+const cors = { "Access-Control-Allow-Origin": "https://brilha-social.vercel.app", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+const patterns: [string, RegExp, number][] = [
+ ["threat", /\b(vou te matar|vou matar você|ameaç[ao]|te encontrar e acabar)\b/i, .95],
+ ["hate", /\b(morte a|extermin(ar|em)|inferior por ser|raça imunda)\b/i, .9],
+ ["harassment", /\b(vou te perseguir|não vou te deixar em paz|vou divulgar seus dados)\b/i, .82],
+ ["scam", /\b(pague agora|senha do banco|pix garantido|clique para receber prêmio)\b/i, .75],
+ ["spam", /(https?:\/\/[^ ]+\s*){4,}/i, .7]
+];
+function assess(text: string) {
+ const flags = patterns.filter(([, re]) => re.test(text)).map(([category,, confidence]) => ({ category, confidence }));
+ return { flags, risk: flags.some(x => x.confidence >= .9) ? "urgent" : flags.length ? "elevated" : "normal" };
+}
+async function getUser(req: Request) {
+ const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+ if (!token) return null;
+ const { data, error } = await db.auth.getUser(token);
+ return error ? null : data.user;
+}
+async function isModerator(user: any) {
+ return ["admin", "moderator"].includes(String(user?.app_metadata?.role || ""));
+}
+async function sendReportEmail(report: any, reporterEmail: string | null) {
+ const key = Deno.env.get("RESEND_API_KEY");
+ if (!key) return "not_configured";
+ const body = [
+  "Nova denúncia recebida no Brilha Social",
+  "Protocolo: " + report.protocol,
+  "Tipo: " + report.target_type,
+  "ID do conteúdo: " + report.target_id,
+  "Usuário denunciado: " + (report.reported_user_id || "não informado"),
+  "Motivo: " + report.reason,
+  "Detalhes: " + (report.details || "Não informado"),
+  "Risco: " + report.risk_level,
+  "Sinalizações: " + (report.risk_flags || []).join(", "),
+  "Denunciante: " + (reporterEmail || "não disponível"),
+  "Data: " + report.created_at
+ ].join("\n");
+ const res = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ from: Deno.env.get("REPORT_FROM_EMAIL") || "Brilha Social <onboarding@resend.dev>", to: ["Brilhasocialv@gmail.com"], subject: "Denúncia " + report.protocol + " — Brilha Social", text: body }) });
+ return res.ok ? "sent" : "failed";
+}
+Deno.serve(async req => {
+ if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+ if (req.method !== "POST") return reply({ error: "Método não permitido" }, 405);
+ try {
+  const user = await getUser(req);
+  if (!user) return reply({ error: "Sessão inválida" }, 401);
+  const body = await req.json();
+  const action = String(body.action || "");
+  if (action === "report") {
+   const target_type = String(body.target_type || "");
+   const reason = String(body.reason || "");
+   const target_id = String(body.target_id || "");
+   const allowedTypes = ["post","story","comment","profile","message"];
+   const allowedReasons = ["hate","harassment","violence","sexual","minor_safety","privacy","impersonation","spam","scam","illegal","copyright","self_harm","other"];
+   const details = String(body.details || "").slice(0, 2000);
+   if (!allowedTypes.includes(target_type) || !allowedReasons.includes(reason) || !target_id || target_id.length > 200) return reply({ error: "Dados da denúncia inválidos" }, 400);
+   let reportedUserId: string | null = null;
+   if (target_type === "profile") {
+    const { data: target } = await db.from("profiles").select("id").eq("id", target_id).maybeSingle();
+    if (!target) return reply({ error: "Perfil não encontrado" }, 404);
+    reportedUserId = target.id;
+   } else if (target_type === "post" || target_type === "story" || target_type === "comment") {
+    const table = target_type === "post" ? "posts" : target_type === "story" ? "stories" : "comments";
+    const { data: target } = await db.from(table).select("user_id").eq("id", target_id).maybeSingle();
+    if (!target) return reply({ error: "Conteúdo não encontrado" }, 404);
+    reportedUserId = target.user_id;
+   } else if (target_type === "message") {
+    const { data: target } = await db.from("messages").select("sender_id,conversation_id").eq("id", target_id).maybeSingle();
+    if (!target) return reply({ error: "Mensagem não encontrada" }, 404);
+    const { data: membership } = await db.from("conversation_members").select("user_id").eq("conversation_id", target.conversation_id).eq("user_id", user.id).maybeSingle();
+    if (!membership) return reply({ error: "Mensagem não encontrada" }, 404);
+    reportedUserId = target.sender_id;
+   }
+   if (reportedUserId === user.id) return reply({ error: "Você não pode denunciar seu próprio conteúdo" }, 400);
+   const { count: recentReports, error: rateError } = await db.from("content_reports").select("id", { count: "exact", head: true }).eq("reporter_id", user.id).gte("created_at", new Date(Date.now() - 60 * 60 * 1000).toISOString());
+   if (rateError) throw rateError;
+   if ((recentReports || 0) >= 10) return reply({ error: "Limite de denúncias por hora atingido. Tente novamente mais tarde." }, 429);
+   const assessed = assess(details);
+   const { data: report, error } = await db.from("content_reports").insert({ reporter_id: user.id, target_type, target_id, reported_user_id: reportedUserId, reason, details, risk_level: assessed.risk, risk_flags: assessed.flags.map(x => x.category) }).select("*").single();
+   if (error) throw error;
+   if (assessed.flags.length) {
+    await db.from("moderation_flags").insert(assessed.flags.map(x => ({ report_id: report.id, category: x.category, confidence: x.confidence, excerpt: details.slice(0, 500) })));
+   }
+   const emailStatus = await sendReportEmail(report, user.email || null);
+   await db.from("content_reports").update({ email_status: emailStatus, email_sent_at: emailStatus === "sent" ? new Date().toISOString() : null }).eq("id", report.id);
+   return reply({ ok: true, protocol: report.protocol, status: "pending", email_status: emailStatus, risk_level: assessed.risk, requires_human_review: true });
+  }
+  if (action === "appeal") {
+   const report_id = String(body.report_id || "");
+   const reason = String(body.reason || "").trim();
+   if (reason.length < 10 || reason.length > 3000) return reply({ error: "A contestação deve ter entre 10 e 3.000 caracteres" }, 400);
+   const { data: report } = await db.from("content_reports").select("id,reported_user_id,reporter_id,decision").eq("id", report_id).maybeSingle();
+   if (!report || (report.reported_user_id !== user.id && report.reporter_id !== user.id)) return reply({ error: "Denúncia não encontrada" }, 404);
+   const { data, error } = await db.from("content_appeals").insert({ report_id, appellant_id: user.id, reason }).select("id,status,created_at").single();
+   if (error) throw error;
+   return reply({ ok: true, appeal: data });
+  }
+  if (action === "verification_status") {
+   const result = { email_verified: Boolean(user.email_confirmed_at), phone_verified: Boolean(user.phone_confirmed_at), verification_required_for_trust: true };
+   for (const [method, verified] of [["email", result.email_verified], ["phone", result.phone_verified]] as const) {
+    await db.from("account_verification_events").insert({ user_id: user.id, method, verified });
+   }
+   return reply(result);
+  }
+  if (!await isModerator(user)) return reply({ error: "Acesso restrito à moderação" }, 403);
+  if (action === "queue") {
+   const { data, error } = await db.from("content_reports").select("*").order("created_at", { ascending: false }).limit(200);
+   if (error) throw error;
+   return reply({ reports: data });
+  }
+  if (action === "review_appeal") {
+   const appeal_id = String(body.appeal_id || "");
+   const status = String(body.status || "");
+   if (!["accepted","rejected","reviewing"].includes(status)) return reply({ error: "Status inválido" }, 400);
+   const { data, error } = await db.from("content_appeals").update({ status, reviewer_id: user.id, reviewer_note: String(body.note || "").slice(0,2000), reviewed_at: new Date().toISOString() }).eq("id", appeal_id).select("*").single();
+   if (error) throw error;
+   if (status === "accepted") {
+    const { data: actions } = await db.from("moderation_actions").select("user_id,action").eq("report_id", report_id);
+    await db.from("moderation_actions").update({ ends_at: new Date().toISOString() }).eq("report_id", report_id);
+    for (const item of actions || []) {
+     if (["temporary_restriction","suspension"].includes(item.action)) await db.auth.admin.updateUserById(item.user_id, { ban_duration: "none" });
+    }
+   }
+   return reply({ appeal: data });
+  }
+  if (action === "decide_report") {
+   const report_id = String(body.report_id || "");
+   const decision = String(body.decision || "");
+   const valid = ["no_violation","content_removed","warning","temporary_restriction","suspension","account_terminated"];
+   if (!valid.includes(decision)) return reply({ error: "Decisão inválida" }, 400);
+   const { data: report, error: fetchError } = await db.from("content_reports").select("*").eq("id", report_id).single();
+   if (fetchError) throw fetchError;
+   const { data, error } = await db.from("content_reports").update({ status: decision === "no_violation" ? "dismissed" : "actioned", decision, decision_note: String(body.note || "").slice(0,2000), reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq("id", report_id).select("*").single();
+   if (error) throw error;
+   if (decision === "content_removed") {
+    const table = report.target_type === "post" ? "posts" : report.target_type === "story" ? "stories" : report.target_type === "comment" ? "comments" : report.target_type === "message" ? "messages" : null;
+    if (table) {
+     const { error: removeError } = await db.from(table).delete().eq("id", report.target_id);
+     if (removeError) throw removeError;
+    }
+   }
+   if (report.reported_user_id && decision !== "no_violation") {
+    const duration = decision === "temporary_restriction" ? Math.max(1, Math.min(30, Number(body.days || 3))) : decision === "suspension" ? Math.max(1, Math.min(365, Number(body.days || 30))) : null;
+    const actionMap: Record<string,string> = { content_removed:"content_removed", warning:"warning", temporary_restriction:"temporary_restriction", suspension:"suspension", account_terminated:"account_terminated" };
+    const endsAt = duration ? new Date(Date.now() + duration*86400000).toISOString() : null;
+    const { error: actionError } = await db.from("moderation_actions").insert({ user_id: report.reported_user_id, report_id, action: actionMap[decision], reason: String(body.note || report.reason).slice(0,2000), created_by: user.id, ends_at: endsAt });
+    if (actionError) throw actionError;
+    if (decision === "temporary_restriction" || decision === "suspension" || decision === "account_terminated") {
+     const banDuration = decision === "account_terminated" ? "876000h" : String((duration || 30) * 24) + "h";
+     const { error: banError } = await db.auth.admin.updateUserById(report.reported_user_id, { ban_duration: banDuration });
+     if (banError) throw banError;
+    }
+   }
+   return reply({ report: data, note: "Decisão registrada e as medidas de remoção ou restrição aplicáveis foram executadas." });
+  }
+  return reply({ error: "Ação inválida" }, 400);
+ } catch (e) {
+  console.error("brilha-moderation:", e);
+  return reply({ error: "Falha ao processar solicitação" }, 500);
+ }
+});
