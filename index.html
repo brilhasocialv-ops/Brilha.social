@@ -1284,6 +1284,19 @@ html body nav.mobile-nav>button.create .ico svg{width:25px!important;height:25px
 }
 </style>
 
+
+<style id="brilha-nav-profile-photo-v1">
+@media(max-width:850px){
+ .mobile-nav .nav-profile-photo{
+  display:block!important;width:32px!important;height:32px!important;
+  border-radius:50%!important;object-fit:cover!important;
+  border:1.5px solid #fff!important;
+  box-shadow:0 0 0 1px #e8e8eb!important;
+ }
+ .mobile-nav button.active .nav-profile-photo{box-shadow:0 0 0 2px #d9d9df!important}
+}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -1384,7 +1397,7 @@ explore:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8"
 create:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#a98bc7" stroke-width="1.9" stroke-linecap="round"/></svg>',
 messages:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.4a7.8 7.8 0 0 1-8.1 7.5 8.8 8.8 0 0 1-3.5-.7l-4.4 1.3 1.3-3.8a7 7 0 0 1-1.4-4.3 7.8 7.8 0 0 1 8.1-7.5 7.8 7.8 0 0 1 8 7.5Z" fill="none" stroke="#a98bc7" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 11.5h.1m3.4 0h.1m3.4 0h.1" stroke="#c39acb" stroke-width="2.1" stroke-linecap="round"/></svg>',
 profile:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="#a98bc7" stroke-width="1.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="#a98bc7" stroke-width="1.6" stroke-linecap="round"/></svg>'
-};return items.map(([id,ic,label])=>{const graphic=svg[id]||ic;const accessible={feed:'Início',explore:'Espiar / Pesquisar',notifications:'Notificações',create:'Criar publicação',messages:'Babados / Mensagens',profile:'Perfil',settings:'Ajustes'}[id]||label;return `<button type="button" aria-label="${accessible}" title="${accessible}" class="${page===id?'active':''}${id==='create'&&m?'create':''}${id==='messages'&&m?' nav-chat-active':''}" onclick="go('${id}')"><span class="ico ${id==='messages'?'babado-bubble-icon':''}">${graphic}${id==='notifications'&&unreadNotificationCount()?'<i class="nav-notification-badge">'+(unreadNotificationCount()>99?'99+':unreadNotificationCount())+'</i>':''}</span>${m?'':label}</button>`}).join('')}function isConnectedProfile(id){if(!id||id===state.current)return true;const follows=state.follows||[];return follows.includes(state.current+'>'+id)||follows.includes(id+'>'+state.current)}
+};return items.map(([id,ic,label])=>{const currentProfile= id==='profile'?(state.users||[]).find(u=>u.id===state.current||u.email===state.current):null;const graphic=id==='profile'&&currentProfile?.photo?`<img class="nav-profile-photo" src="${esc(currentProfile.photo)}" alt="Foto do perfil">`:svg[id]||ic;const accessible={feed:'Início',explore:'Espiar / Pesquisar',notifications:'Notificações',create:'Criar publicação',messages:'Babados / Mensagens',profile:'Perfil',settings:'Ajustes'}[id]||label;return `<button type="button" aria-label="${accessible}" title="${accessible}" class="${page===id?'active':''}${id==='create'&&m?'create':''}${id==='messages'&&m?' nav-chat-active':''}" onclick="go('${id}')"><span class="ico ${id==='messages'?'babado-bubble-icon':''}">${graphic}${id==='notifications'&&unreadNotificationCount()?'<i class="nav-notification-badge">'+(unreadNotificationCount()>99?'99+':unreadNotificationCount())+'</i>':''}</span>${m?'':label}</button>`}).join('')}function isConnectedProfile(id){if(!id||id===state.current)return true;const follows=state.follows||[];return follows.includes(state.current+'>'+id)||follows.includes(id+'>'+state.current)}
 function friendSuggestions(){const follows=state.follows||[];const candidates=(state.users||[]).filter(u=>u.email!==state.current&&!follows.includes(state.current+'>'+u.email));if(!candidates.length)return [];const now=new Date(),day=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate(),slot=Math.floor(now.getHours()/4),seed=day+'-'+slot;const score=id=>{let h=0;for(const ch of seed+'-'+id)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};return candidates.slice().sort((a,b)=>score(a.email)-score(b.email)).slice(0,5)}function friendSuggestionsSection(){const people=friendSuggestions();return '<section class="friend-suggestions"><div class="friend-suggestions-heading"><div><h2>💗 Gente para barbarizar</h2><p class="subtle">Novas conexões aparecem ao longo do dia</p></div><span class="friend-live">✨</span></div>'+(people.length?'<div class="friend-suggestion-row">'+people.map(u=>'<article class="friend-heart-card"><button class="friend-heart-profile" type="button" onclick="openPublicProfile(\''+u.email+'\')"><span class="friend-heart-photo">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="Foto de '+esc(u.name)+'">':avatar(u.name))+'</span><b>'+esc(u.name)+'</b><small>@'+esc(exploreHandle(u))+'</small></button><button class="friend-barbarizar" type="button" onclick="followUser(\''+u.email+'\')">Barbarizar</button></article>').join('')+'</div>':'<div class="panel empty friend-none">Você já está conectada com todo mundo que apareceu por aqui. 💖 Volte mais tarde para novas sugestões!</div>')+'</section>'}
 
 function renderMentionText(value){const safe=esc(value||'');return safe.replace(/(^|\s)@([a-zA-Z0-9._]{3,18})\b/g,(all,prefix,username)=>{const user=state.users.find(u=>(u.username||'').toLowerCase()===username.toLowerCase());return user?prefix+'<a class="mention-link" href="#" data-id="'+user.id+'" onclick="event.preventDefault();openPublicProfile(this.dataset.id)">@'+esc(user.username)+'</a>':all})}
