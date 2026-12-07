@@ -100,7 +100,15 @@ Deno.serve(async req => {
    }
    const emailStatus = await sendReportEmail(report, user.email || null);
    await db.from("content_reports").update({ email_status: emailStatus, email_sent_at: emailStatus === "sent" ? new Date().toISOString() : null }).eq("id", report.id);
-   return reply({ ok: true, protocol: report.protocol, status: "pending", email_status: emailStatus, risk_level: assessed.risk, requires_human_review: true });
+   let moderatorNotificationStatus = "not_found";
+   const { data: moderatorProfile, error: moderatorLookupError } = await db.from("profiles").select("id").eq("username", "vinnyzau").maybeSingle();
+   if (moderatorLookupError) console.error("Brilha moderator lookup:", moderatorLookupError);
+   else if (moderatorProfile?.id) {
+    const { error: notificationError } = await db.from("notifications").insert({ recipient_id: moderatorProfile.id, actor_id: user.id, post_id: null, notification_type: "moderation_report", body: "Protocolo " + report.protocol + " · " + target_type + " · " + reason });
+    moderatorNotificationStatus = notificationError ? "failed" : "sent";
+    if (notificationError) console.error("Brilha moderator notification:", notificationError);
+   }
+   return reply({ ok: true, protocol: report.protocol, status: "pending", email_status: emailStatus, moderator_notification_status: moderatorNotificationStatus, risk_level: assessed.risk, requires_human_review: true });
   }
   if (action === "appeal") {
    const report_id = String(body.report_id || "");
@@ -170,12 +178,17 @@ Deno.serve(async req => {
     const duration = decision === "temporary_restriction" ? Math.max(1, Math.min(30, Number(body.days || 3))) : decision === "suspension" ? Math.max(1, Math.min(365, Number(body.days || 30))) : null;
     const actionMap: Record<string,string> = { content_removed:"content_removed", warning:"warning", temporary_restriction:"temporary_restriction", suspension:"suspension", account_terminated:"account_terminated" };
     const endsAt = duration ? new Date(Date.now() + duration*86400000).toISOString() : null;
-    const { error: actionError } = await db.from("moderation_actions").insert({ user_id: report.reported_user_id, report_id, action: actionMap[decision], reason: String(body.note || report.reason).slice(0,2000), created_by: user.id, ends_at: endsAt });
-    if (actionError) throw actionError;
-    if (decision === "temporary_restriction" || decision === "suspension" || decision === "account_terminated") {
-     const banDuration = decision === "account_terminated" ? "876000h" : String((duration || 30) * 24) + "h";
-     const { error: banError } = await db.auth.admin.updateUserById(report.reported_user_id, { ban_duration: banDuration });
-     if (banError) throw banError;
+    if (decision === "account_terminated") {
+     const { error: terminationError } = await db.rpc("brila_terminate_user", { p_user_id: report.reported_user_id, p_report_id: report_id, p_created_by: user.id, p_reason: String(body.note || report.reason).slice(0,2000) });
+     if (terminationError) throw terminationError;
+    } else {
+     const { error: actionError } = await db.from("moderation_actions").insert({ user_id: report.reported_user_id, report_id, action: actionMap[decision], reason: String(body.note || report.reason).slice(0,2000), created_by: user.id, ends_at: endsAt });
+     if (actionError) throw actionError;
+     if (decision === "temporary_restriction" || decision === "suspension") {
+      const banDuration = String((duration || 30) * 24) + "h";
+      const { error: banError } = await db.auth.admin.updateUserById(report.reported_user_id, { ban_duration: banDuration });
+      if (banError) throw banError;
+     }
     }
    }
    return reply({ report: data, note: "Decisão registrada e as medidas de remoção ou restrição aplicáveis foram executadas." });
