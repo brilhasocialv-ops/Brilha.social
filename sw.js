@@ -1,4 +1,4 @@
-const CACHE_NAME = "brilha-pwa-v10";
+const CACHE_NAME = "brilha-pwa-v11";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/assets/brilha-pwa-icon.svg"];
 
 self.addEventListener("install", (event) => {
