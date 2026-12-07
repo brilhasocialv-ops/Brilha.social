@@ -1223,7 +1223,50 @@ html body nav.mobile-nav>button.create .ico{
 }
 html body nav.mobile-nav>button.create .ico svg{width:25px!important;height:25px!important}
 @media(prefers-reduced-motion:reduce){html body nav.mobile-nav>button,html body nav.nav>button{transition:none!important}}
-</style></head>
+</style>
+<style id="brilha-mobile-nav-capsule-minimal-v1">
+@media(max-width:850px){
+  .mobile-nav{
+    position:fixed!important;left:14px!important;right:14px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;
+    width:auto!important;min-height:76px!important;height:76px!important;
+    display:flex!important;justify-content:space-around!important;align-items:center!important;
+    gap:4px!important;padding:7px 12px!important;
+    border:1px solid #f0f0f2!important;border-radius:999px!important;
+    background:#fff!important;box-shadow:0 5px 22px rgba(24,24,30,.09)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .mobile-nav button{
+    position:relative!important;display:grid!important;place-items:center!important;
+    flex:1 1 0!important;min-width:0!important;width:52px!important;height:58px!important;
+    margin:0!important;padding:0!important;gap:0!important;border:0!important;border-radius:999px!important;
+    background:transparent!important;color:#111!important;box-shadow:none!important;
+    font-size:0!important;line-height:1!important;
+  }
+  .mobile-nav button.active{background:#f1f2f4!important;color:#111!important}
+  .mobile-nav .ico{
+    position:relative!important;display:grid!important;place-items:center!important;
+    width:34px!important;height:34px!important;font-size:0!important;line-height:1!important;
+  }
+  .mobile-nav .ico svg{display:block!important;width:32px!important;height:32px!important;overflow:visible!important}
+  .mobile-nav .ico svg path,.mobile-nav .ico svg circle,.mobile-nav .ico svg line,.mobile-nav .ico svg polyline{
+    stroke:#111!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  }
+  .mobile-nav button[aria-label="Início"] .ico svg path:first-child{fill:#111!important;stroke:#111!important}
+  .mobile-nav button[aria-label="Início"] .ico svg path:nth-child(2){stroke:#fff!important;stroke-width:2.1!important}
+  .mobile-nav .create{
+    width:52px!important;height:58px!important;min-width:0!important;margin:0!important;
+    padding:0!important;border:0!important;border-radius:999px!important;
+    background:transparent!important;color:#111!important;box-shadow:none!important;
+  }
+  .mobile-nav .create .ico{width:34px!important;height:34px!important;font-size:0!important}
+  .mobile-nav .create .ico svg path{stroke:#111!important;stroke-width:1.9!important}
+  .mobile-nav .babado-bubble-icon svg{width:32px!important;height:32px!important}
+  .mobile-nav button.active .ico{transform:none!important}
+  .main{padding-bottom:112px!important}
+}
+</style>
+
+</head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
 (function(){var timer=window.setTimeout(showSlow,15000);
