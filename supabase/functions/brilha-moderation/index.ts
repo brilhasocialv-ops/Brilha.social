@@ -177,6 +177,23 @@ Deno.serve(async req => {
    const reports = await Promise.all((reportsResult.data || []).map(async report => ({ ...report, content: await getReportContent(report) })));
    return reply({ reports, appeals: appealsResult.data || [] });
   }
+  if (action === "history") {
+   const decision = String(body.decision || "");
+   if (!["content_removed", "no_violation"].includes(decision)) return reply({ error: "Histórico inválido" }, 400);
+   const { data, error } = await db.from("content_reports").select("*").eq("decision", decision).order("reviewed_at", { ascending: false }).limit(300);
+   if (error) throw error;
+   const history = await Promise.all((data || []).map(async report => ({ ...report, content: await getReportContent(report) })));
+   return reply({ history });
+  }
+  if (action === "bans") {
+   const { data, error } = await db.from("moderation_actions").select("*").in("action", ["temporary_ban", "account_terminated", "suspension"]).order("created_at", { ascending: false }).limit(300);
+   if (error) throw error;
+   const bans = await Promise.all((data || []).map(async item => {
+    const { data: profile } = await db.from("profiles").select("username,display_name").eq("id", item.user_id).maybeSingle();
+    return { ...item, profile: profile || null, permanent: item.action === "account_terminated", active: item.action === "account_terminated" || !item.ends_at || new Date(item.ends_at).getTime() > Date.now() };
+   }));
+   return reply({ bans });
+  }
   if (action === "review_appeal") {
    const appeal_id = String(body.appeal_id || "");
    const status = String(body.status || "");
@@ -199,39 +216,57 @@ Deno.serve(async req => {
    return reply({ appeal: data });
   }
   if (action === "decide_report") {
-   const report_id = String(body.report_id || "");
-   const decision = String(body.decision || "");
-   const valid = ["no_violation","content_removed","warning","temporary_restriction","suspension","account_terminated"];
-   if (!valid.includes(decision)) return reply({ error: "Decisão inválida" }, 400);
+   const report_id = String(body.report_id || ""), decision = String(body.decision || "");
+   if (!["no_violation","content_removed","warning","temporary_ban","account_terminated"].includes(decision)) return reply({ error: "Decisão inválida" }, 400);
    const { data: report, error: fetchError } = await db.from("content_reports").select("*").eq("id", report_id).single();
    if (fetchError) throw fetchError;
-   const { data, error } = await db.from("content_reports").update({ status: decision === "no_violation" ? "dismissed" : "actioned", decision, decision_note: String(body.note || "").slice(0,2000), reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq("id", report_id).select("*").single();
-   if (error) throw error;
-   if (decision === "content_removed" || decision === "account_terminated") {
-    const table = report.target_type === "post" ? "posts" : report.target_type === "story" ? "stories" : report.target_type === "comment" ? "comments" : report.target_type === "message" ? "messages" : null;
-    if (table) {
-     const { error: removeError } = await db.from(table).delete().eq("id", report.target_id);
-     if (removeError) throw removeError;
-    }
+   const note = String(body.note || "").trim().slice(0,2000);
+   if (decision !== "no_violation" && note.length < 8) return reply({ error: "Inclua uma observação para o usuário." }, 400);
+   let days = null;
+   if (decision === "temporary_ban") {
+    const period = String(body.ban_period || "");
+    if (period === "one_week") days = 7;
+    else if (period === "three_months") days = 90;
+    else return reply({ error: "Escolha 1 semana ou 3 meses." }, 400);
    }
-   if (report.reported_user_id && decision !== "no_violation") {
-    const duration = decision === "temporary_restriction" ? Math.max(1, Math.min(30, Number(body.days || 3))) : decision === "suspension" ? Math.max(1, Math.min(365, Number(body.days || 30))) : null;
-    const actionMap: Record<string,string> = { content_removed:"content_removed", warning:"warning", temporary_restriction:"temporary_restriction", suspension:"suspension", account_terminated:"account_terminated" };
-    const endsAt = duration ? new Date(Date.now() + duration*86400000).toISOString() : null;
+   const { data: updated, error } = await db.from("content_reports").update({
+    status: decision === "no_violation" ? "dismissed" : "actioned", decision, decision_note: note || null,
+    reviewed_by: user.id, reviewed_at: new Date().toISOString()
+   }).eq("id", report_id).select("*").single();
+   if (error) throw error;
+   const ownerId = report.reported_user_id || null;
+   const heading = decision === "content_removed" ? "Sua publicação foi removida" : decision === "warning" ? "Aviso de moderação" : decision === "temporary_ban" ? "Suspensão temporária da conta" : decision === "account_terminated" ? "Encerramento permanente da conta" : "";
+   const durationText = days === 7 ? "1 semana" : days === 90 ? "3 meses" : "";
+   const notice = heading + "\n\n" + note + (durationText ? "\n\nPrazo: " + durationText + "." : "") +
+    "\n\nEsta medida foi aplicada após análise de uma denúncia e considera as Diretrizes da Comunidade Brilha. Respeite as regras de convivência, segurança, privacidade e direitos de outras pessoas. Se acredita que houve um engano, utilize o canal de contestação disponível no aplicativo.";
+   if (decision === "content_removed") {
+    const table = report.target_type === "post" ? "posts" : report.target_type === "story" ? "stories" : report.target_type === "comment" ? "comments" : report.target_type === "message" ? "messages" : null;
+    if (table) { const { error: removeError } = await db.from(table).delete().eq("id", report.target_id); if (removeError) throw removeError; }
+   }
+   if (ownerId && decision !== "no_violation") {
+    const actionName = decision;
+    const endsAt = days ? new Date(Date.now() + days * 86400000).toISOString() : null;
+    const { error: actionError } = await db.from("moderation_actions").insert({ user_id: ownerId, report_id, action: actionName, reason: note, created_by: user.id, ends_at: endsAt });
+    if (actionError) throw actionError;
+    if (decision === "temporary_ban") {
+     const { error: banError } = await db.auth.admin.updateUserById(ownerId, { ban_duration: String(days * 24) + "h" });
+     if (banError) throw banError;
+    }
     if (decision === "account_terminated") {
-     const { error: terminationError } = await db.rpc("brila_terminate_user", { p_user_id: report.reported_user_id, p_report_id: report_id, p_created_by: user.id, p_reason: String(body.note || report.reason).slice(0,2000) });
+     const { data: authData } = await db.auth.admin.getUserById(ownerId);
+     const email = authData?.user?.email, key = Deno.env.get("RESEND_API_KEY");
+     if (email && key) {
+      const mail = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ from: Deno.env.get("REPORT_FROM_EMAIL") || "Brilha Social <onboarding@resend.dev>", to: [email], subject: "Aviso importante — Brilha Social", text: notice }) });
+      if (!mail.ok) console.error("Moderation email failed:", await mail.text());
+     }
+     const { error: terminationError } = await db.rpc("brila_terminate_user", { p_user_id: ownerId, p_report_id: report_id, p_created_by: user.id, p_reason: note });
      if (terminationError) throw terminationError;
     } else {
-     const { error: actionError } = await db.from("moderation_actions").insert({ user_id: report.reported_user_id, report_id, action: actionMap[decision], reason: String(body.note || report.reason).slice(0,2000), created_by: user.id, ends_at: endsAt });
-     if (actionError) throw actionError;
-     if (decision === "temporary_restriction" || decision === "suspension") {
-      const banDuration = String((duration || 30) * 24) + "h";
-      const { error: banError } = await db.auth.admin.updateUserById(report.reported_user_id, { ban_duration: banDuration });
-      if (banError) throw banError;
-     }
+     const { error: notificationError } = await db.from("notifications").insert({ recipient_id: ownerId, actor_id: user.id, post_id: null, notification_type: "moderation_notice", body: notice });
+     if (notificationError) throw notificationError;
     }
    }
-   return reply({ report: data, note: "Decisão registrada e as medidas de remoção ou restrição aplicáveis foram executadas." });
+   return reply({ report: updated, note: "Decisão registrada e aviso encaminhado quando aplicável." });
   }
   return reply({ error: "Ação inválida" }, 400);
  } catch (e) {
