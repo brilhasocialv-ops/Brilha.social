@@ -1311,6 +1311,65 @@ html body nav.mobile-nav>button.create .ico svg{width:25px!important;height:25px
 .nav button .ico,.mobile-nav button .ico{position:relative}
 @media(prefers-reduced-motion:reduce){.nav button.moderation-alert .ico,.mobile-nav button.moderation-alert .ico,.moderation-nav-badge{animation:none!important}.moderation-nav-badge{opacity:1!important}}
 </style>
+
+<style id="brilha-moderation-professional-v1">
+.moderation-dashboard{--mod-ink:#29233e;--mod-muted:#817b91;--mod-line:#eee9f2;--mod-purple:#8054c7;--mod-soft:#f8f5fc;color:var(--mod-ink);padding-bottom:22px}
+.mod-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 22px 24px;border:1px solid #eee8f4;border-radius:24px;background:linear-gradient(120deg,#fff 0%,#fbf7ff 58%,#fff7fb 100%);box-shadow:0 10px 28px #49325d0c}
+.mod-eyebrow{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#9a71c3;margin-bottom:7px}
+.mod-hero h1{font-size:clamp(24px,4vw,32px);line-height:1.12;letter-spacing:-1px;margin:0 0 8px;font-weight:850}
+.mod-hero p,.mod-section-head p,.mod-toolbar p{margin:0;color:var(--mod-muted);font-size:13px;line-height:1.5}
+.mod-refresh{flex:none;border:1px solid #e7dcef;background:#fff;color:#7049a6;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800;box-shadow:0 3px 10px #503b6410}
+.mod-refresh span{font-size:17px;vertical-align:-1px;margin-right:4px}
+.mod-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+.mod-metric{position:relative;display:grid;gap:5px;min-width:0;padding:15px 16px;border:1px solid var(--mod-line);border-radius:18px;background:#fff;box-shadow:0 5px 18px #49325d08}
+.mod-metric-icon{position:absolute;right:13px;top:13px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f5effb;color:#8054c7;font-weight:900}
+.mod-metric-label{font-size:11px;color:var(--mod-muted);font-weight:700;padding-right:30px}
+.mod-metric strong{font-size:27px;line-height:1.1;letter-spacing:-.8px;font-weight:850}
+.mod-metric small{font-size:10px;color:#9a94a5}
+.mod-tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 13px;border-bottom:1px solid var(--mod-line);scrollbar-width:none}
+.mod-tab{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:10px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#777084;font-size:12px;font-weight:750}
+.mod-tab span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#f0edf4;color:#766c85;font-size:10px}
+.mod-tab.active{background:#f3ecfb;border-color:#e8dbf5;color:#7044a6}
+.mod-tab.active span{background:#8054c7;color:#fff}
+.mod-workspace{padding-top:17px}
+.mod-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:13px}
+.mod-toolbar h2,.mod-section-head h2{font-size:17px;letter-spacing:-.3px;margin:0 0 4px;font-weight:850}
+.mod-filters{display:flex;gap:8px;min-width:min(100%,460px)}
+.mod-search,.mod-select{height:40px;min-width:0;border:1px solid #e9e3ef;border-radius:11px;background:#fff;color:var(--mod-ink);padding:0 12px;font-size:12px;outline:none}
+.mod-search{flex:1}
+.mod-select{max-width:155px}
+.mod-search:focus,.mod-select:focus{border-color:#b99bd9;box-shadow:0 0 0 3px #efe6f8}
+.mod-card-list{display:grid;gap:12px}
+.mod-report-card{min-width:0;padding:17px;border:1px solid var(--mod-line);border-radius:18px;background:#fff;box-shadow:0 6px 20px #49325d08}
+.mod-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mod-case-id{font-size:9px;letter-spacing:1px;font-weight:850;color:#9b85b0}
+.mod-card-top h3{font-size:15px;line-height:1.35;margin:5px 0 0;font-weight:850}
+.mod-status{flex:none;padding:6px 9px;border-radius:99px;font-size:10px;font-weight:800;background:#f4eff9;color:#76529c}
+.mod-status.urgent{background:#fff0e9;color:#b65c34}
+.mod-status.pending{background:#fff7e7;color:#a87927}
+.mod-case-meta{display:flex;flex-wrap:wrap;gap:7px 15px;margin:12px 0;color:#817b91;font-size:11px}
+.mod-preview{display:block;width:auto;max-width:100%;max-height:300px;object-fit:contain;border-radius:13px;background:#f7f4f9;margin:10px 0}
+.mod-case-description{padding:12px 13px;margin-top:10px;border-radius:12px;background:#faf8fc}
+.mod-case-description b{font-size:10px;color:#82778f}
+.mod-case-description p{font-size:12px;line-height:1.55;margin:5px 0 0;color:#514a61;white-space:pre-wrap;overflow-wrap:anywhere}
+.mod-card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:13px;border-top:1px solid #f0ecf3}
+.mod-action{min-height:35px;padding:8px 11px;border:1px solid #e8e1ee;border-radius:10px;background:#fff;color:#685d78;font-size:11px;font-weight:750}
+.mod-action-primary{border-color:#e4d5f2;background:#f5effb;color:#7045a7}
+.mod-action-danger{border-color:#f2dce3;background:#fff6f8;color:#b34e6d}
+.mod-empty,.mod-loading,.mod-error{padding:38px 18px;text-align:center;border:1px dashed #e5ddeb;border-radius:17px;background:#fdfbff;color:var(--mod-muted)}
+.mod-empty>span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f0eafa;color:#8054c7;font-size:22px;font-weight:800}
+.mod-empty h3{margin:11px 0 5px;color:var(--mod-ink);font-size:15px}
+.mod-empty p,.mod-error p{margin:0;font-size:12px}
+.mod-error{border-color:#f0d7de;background:#fff9fa;color:#a64b64}
+.mod-section-head{display:flex;justify-content:space-between;align-items:center}
+.mod-history-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.mod-history-tab{padding:9px 12px;border:1px solid #e9e2ef;border-radius:10px;background:#fff;color:#756b82;font-size:11px;font-weight:750}
+.mod-history-tab.active{background:#f3ecfb;border-color:#e4d5f2;color:#7045a7}
+.mod-history-content{padding-top:3px}
+.mod-footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;padding:12px 2px;border-top:1px solid var(--mod-line);font-size:10px;color:#9992a4}
+@media(max-width:720px){.mod-hero{padding:18px;flex-direction:column}.mod-refresh{align-self:flex-start}.mod-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mod-metric{padding:12px}.mod-toolbar{display:block}.mod-filters{min-width:0;margin-top:12px}.mod-search{width:100%}.mod-select{max-width:135px}.mod-report-card{padding:13px}.mod-card-actions .mod-action{flex:1 1 calc(50% - 7px)}.mod-footer{flex-direction:column;gap:4px}}
+@media(max-width:380px){.mod-filters{flex-direction:column}.mod-select{max-width:none;width:100%}.mod-card-top{flex-direction:column}.mod-status{align-self:flex-start}}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -1706,8 +1765,91 @@ function mySafetyPage(){return "<h1 class='page-title'>Minhas medidas de seguran
 async function loadMySafetyStatus(){const root=$('#mySafetyStatus');if(!root)return;try{const data=await moderationCall({action:'my_status'}),actions=data.actions||[],appeals=data.appeals||[];root.innerHTML='<h3>Medidas aplicadas</h3>'+(actions.map(a=>{const appeal=appeals.find(x=>x.report_id===a.report_id);return '<article class="panel" style="padding:13px;margin:10px 0"><b>'+esc(a.action)+'</b><p>'+esc(a.reason||'Sem justificativa adicional.')+'</p><small class="subtle">Aplicada em '+new Date(a.created_at).toLocaleString('pt-BR')+(a.ends_at?' · termina em '+new Date(a.ends_at).toLocaleString('pt-BR'):' · sem prazo definido')+'</small>'+(appeal?'<p class="subtle">Contestação: '+esc(appeal.status)+'</p>':'<button class="pill" type="button" onclick="submitModerationAppeal(\''+esc(a.report_id)+'\')">Contestar decisão</button>')+'</article>'}).join('')||'<p class="subtle">Nenhuma medida aplicada à sua conta.</p>')+'<h3>Minhas contestações</h3>'+(appeals.map(a=>'<article class="panel" style="padding:13px;margin:10px 0"><b>'+esc(a.status)+'</b><p>'+esc(a.reason)+'</p><small class="subtle">Protocolo: '+esc(a.report_id)+'</small>'+(a.reviewer_note?'<p>'+esc(a.reviewer_note)+'</p>':'')+'</article>').join('')||'<p class="subtle">Nenhuma contestação enviada.</p>')}catch(e){root.textContent=e.message||'Não foi possível carregar suas medidas.'}}
 async function submitModerationAppeal(reportId){const reason=prompt('Explique por que deseja contestar esta decisão (mínimo 10 caracteres):');if(reason===null)return;if(reason.trim().length<10){toast('A contestação precisa ter pelo menos 10 caracteres.');return}try{await moderationCall({action:'appeal',report_id:reportId,reason:reason.trim()});toast('Contestação enviada para análise.');await loadMySafetyStatus()}catch(e){toast(e.message||'Não foi possível enviar a contestação.')}}
 let moderationHistoryTab='approved';
-function moderationPage(){return "<h1 class='page-title'>Painel de moderação 🛡️</h1><p class='subtle'>Área restrita à equipe autorizada. Analise cada caso com contexto e registre a decisão.</p><section class='panel' style='padding:16px'><div style='display:flex;justify-content:space-between;align-items:center;gap:10px'><b>Fila de denúncias e contestações</b><button class='pill' onclick='loadModerationQueue()'>Atualizar</button></div><div id='moderationQueue' class='subtle' style='padding:14px 0'>Carregando fila…</div></section><section class='panel' style='padding:16px;margin-top:14px'><h3 style='margin-top:0'>Histórico</h3><div style='display:flex;gap:7px;flex-wrap:wrap'><button class='pill' onclick=\"loadModerationHistory('approved')\">Aprovados</button><button class='pill' onclick=\"loadModerationHistory('denied')\">Negados</button><button class='pill' onclick=\"loadModerationHistory('banned')\">Contas banidas</button></div><div id='moderationHistory' class='subtle' style='padding:12px 0'>Selecione uma categoria.</div></section>";}
-async function loadModerationQueue(){const root=$('#moderationQueue');if(!root)return;if(!state.isModerator){root.textContent='Acesso restrito à equipe de moderação.';return}root.textContent='Carregando fila…';try{const data=await moderationCall({action:'queue'}),reports=data.reports||[],appeals=data.appeals||[];const reportHtml=reports.map(r=>{const c=r.content||{},author=c.author?.display_name||c.author?.username||'Usuário';const preview=c.video_url?'<video controls playsinline style="display:block;max-width:100%;max-height:280px;border-radius:12px;margin:10px 0" src="'+esc(c.video_url)+'"></video>':c.image_url?(c.media_type==='video'?'<video controls playsinline style="display:block;max-width:100%;max-height:280px;border-radius:12px;margin:10px 0" src="'+esc(c.image_url)+'"></video>':'<img alt="Conteúdo denunciado" style="display:block;max-width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin:10px 0" src="'+esc(c.image_url)+'">'):'';return '<article class="panel" style="padding:14px;margin:10px 0"><b>Denúncia '+esc(r.protocol||r.id)+'</b><div class="subtle">'+esc(r.target_type)+' · '+esc(r.reason)+' · '+esc(r.status)+'</div><small class="subtle">Publicado por: '+esc(author)+'</small>'+preview+'<p>'+esc(c.caption||c.body||c.bio||'Prévia indisponível')+'</p><p>'+esc(r.details||'Sem detalhes adicionais.')+'</p><small class="subtle">Risco: '+esc(r.risk_level)+'</small><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px"><button class="pill" onclick="moderationDecision(\''+esc(r.id)+'\',\'content_removed\')">Aprovar · remover</button><button class="pill" onclick="moderationDecision(\''+esc(r.id)+'\',\'no_violation\')">Negar · manter</button><button class="pill" onclick="moderationDecision(\''+esc(r.id)+'\',\'warning\')">Enviar advertência</button><button class="pill" style="background:#ffe8ef;color:#a51f52" onclick="moderationDecision(\''+esc(r.id)+'\',\'temporary_ban\')">Banir temporariamente</button><button class="pill" style="background:#ffe8ef;color:#a51f52" onclick="moderationDecision(\''+esc(r.id)+'\',\'account_terminated\')">Banir para sempre</button></div></article>'}).join('');const appealHtml=appeals.map(a=>'<article class="panel" style="padding:14px;margin:10px 0"><b>Contestação · '+esc(a.status)+'</b><p>'+esc(a.reason)+'</p><small class="subtle">Protocolo: '+esc(a.report_id)+'</small><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px"><button class="pill" onclick="reviewModerationAppeal(\''+esc(a.id)+'\',\'accepted\')">Aceitar</button><button class="pill" onclick="reviewModerationAppeal(\''+esc(a.id)+'\',\'rejected\')">Rejeitar</button><button class="pill" onclick="reviewModerationAppeal(\''+esc(a.id)+'\',\'reviewing\')">Em análise</button></div></article>').join('');root.innerHTML='<h3>Denúncias ('+reports.length+')</h3>'+(reportHtml||'<p class="subtle">Nenhuma denúncia pendente.</p>')+'<h3>Contestações ('+appeals.length+')</h3>'+(appealHtml||'<p class="subtle">Nenhuma contestação.</p>')}catch(e){root.textContent=e.message||'Não foi possível carregar a fila.'}}
+let moderationView='reports';
+let moderationQueueCache={reports:[],appeals:[]};
+function moderationPage(){return \`
+<section class="moderation-dashboard">
+  <header class="mod-hero">
+    <div><div class="mod-eyebrow">BRILHA · TRUST & SAFETY</div><h1>Central de moderação</h1><p>Gerencie denúncias, contestações e decisões da comunidade em um só lugar.</p></div>
+    <button class="mod-refresh" type="button" onclick="loadModerationQueue()"><span>↻</span> Atualizar fila</button>
+  </header>
+  <div class="mod-metrics">
+    <article class="mod-metric"><span class="mod-metric-icon">⚑</span><span class="mod-metric-label">Denúncias na fila</span><strong id="modMetricReports">—</strong><small>Aguardando análise</small></article>
+    <article class="mod-metric"><span class="mod-metric-icon">↗</span><span class="mod-metric-label">Contestações</span><strong id="modMetricAppeals">—</strong><small>Solicitações recebidas</small></article>
+    <article class="mod-metric"><span class="mod-metric-icon">!</span><span class="mod-metric-label">Alto risco</span><strong id="modMetricRisk">—</strong><small>Prioridade de revisão</small></article>
+    <article class="mod-metric"><span class="mod-metric-icon">◷</span><span class="mod-metric-label">Atualizado</span><strong id="modMetricUpdated">—</strong><small>Última consulta da fila</small></article>
+  </div>
+  <nav class="mod-tabs" aria-label="Seções de moderação">
+    <button class="mod-tab active" data-mod-view="reports" onclick="setModerationView('reports')">▤ Denúncias <span id="modTabReportCount">0</span></button>
+    <button class="mod-tab" data-mod-view="appeals" onclick="setModerationView('appeals')">↗ Contestações <span id="modTabAppealCount">0</span></button>
+    <button class="mod-tab" data-mod-view="history" onclick="setModerationView('history')">◷ Histórico</button>
+  </nav>
+  <section id="moderationQueue" class="mod-workspace"><div class="mod-loading">Carregando central de moderação…</div></section>
+  <section id="moderationHistoryPanel" class="mod-workspace" hidden>
+    <div class="mod-section-head"><div><h2>Registro de decisões</h2><p>Consulte as decisões já tomadas pela equipe.</p></div></div>
+    <div class="mod-history-tabs">
+      <button class="mod-history-tab active" data-history-tab="approved" onclick="setModerationHistoryTab('approved')">Removidas</button>
+      <button class="mod-history-tab" data-history-tab="denied" onclick="setModerationHistoryTab('denied')">Mantidas</button>
+      <button class="mod-history-tab" data-history-tab="banned" onclick="setModerationHistoryTab('banned')">Contas banidas</button>
+    </div>
+    <div id="moderationHistory" class="mod-history-content">Selecione uma categoria para consultar os registros.</div>
+  </section>
+  <footer class="mod-footer"><span>🛡️ Acesso restrito à equipe autorizada</span><span>As decisões são registradas para auditoria.</span></footer>
+</section>\`;}
+function setModerationView(view){
+  moderationView=view;
+  document.querySelectorAll('[data-mod-view]').forEach(b=>b.classList.toggle('active',b.dataset.modView===view));
+  const queue=$('#moderationQueue'),history=$('#moderationHistoryPanel');
+  if(queue)queue.hidden=view==='history';
+  if(history)history.hidden=view!=='history';
+  if(view==='history'&&!$('#moderationHistory')?.dataset.loaded)setModerationHistoryTab('approved');
+  if(view!=='history')applyModerationView();
+}
+function setModerationHistoryTab(tab){
+  moderationHistoryTab=tab;
+  document.querySelectorAll('[data-history-tab]').forEach(b=>b.classList.toggle('active',b.dataset.historyTab===tab));
+  const root=$('#moderationHistory');if(root)delete root.dataset.loaded;
+  loadModerationHistory(tab).then(()=>{const el=$('#moderationHistory');if(el)el.dataset.loaded='1'});
+}
+function applyModerationView(){
+  const reports=$('#moderationReportsSection'),appeals=$('#moderationAppealsSection');
+  if(reports)reports.hidden=moderationView!=='reports';
+  if(appeals)appeals.hidden=moderationView!=='appeals';
+}
+function filterModerationQueue(){
+  const query=String($('#modQueueSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const risk=$('#modRiskFilter')?.value||'all';
+  document.querySelectorAll('[data-mod-card]').forEach(card=>{
+    const matchesText=!query||(card.dataset.search||'').includes(query);
+    const matchesRisk=risk==='all'||card.dataset.risk===risk;
+    card.hidden=!(matchesText&&matchesRisk);
+  });
+}
+async function loadModerationQueue(){
+  const root=$('#moderationQueue');if(!root)return;
+  if(!state.isModerator){root.textContent='Acesso restrito à equipe de moderação.';return}
+  root.innerHTML='<div class="mod-loading">Atualizando denúncias e contestações…</div>';
+  try{
+    const data=await moderationCall({action:'queue'});
+    const reports=data.reports||[],appeals=data.appeals||[];
+    moderationQueueCache={reports,appeals};
+    const highRisk=reports.filter(r=>['high','alto','critical','critico','crítico'].includes(String(r.risk_level||'').toLowerCase())).length;
+    const metric=(id,value)=>{const el=$('#'+id);if(el)el.textContent=value};
+    metric('modMetricReports',reports.length);metric('modMetricAppeals',appeals.length);metric('modMetricRisk',highRisk);
+    metric('modMetricUpdated',new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+    metric('modTabReportCount',reports.length);metric('modTabAppealCount',appeals.length);
+    const reportHtml=reports.map(r=>{
+      const c=r.content||{},author=c.author?.display_name||c.author?.username||'Usuário';
+      const preview=c.video_url?'<video controls playsinline class="mod-preview" src="'+esc(c.video_url)+'"></video>':c.image_url?(c.media_type==='video'?'<video controls playsinline class="mod-preview" src="'+esc(c.image_url)+'"></video>':'<img alt="Conteúdo denunciado" class="mod-preview" src="'+esc(c.image_url)+'">'):'';
+      const risk=String(r.risk_level||'').toLowerCase(),riskClass=['high','alto','critical','critico','crítico'].includes(risk)?'high':risk==='medium'||risk==='medio'||risk==='médio'?'medium':'normal';
+      const searchable=[r.protocol,r.id,r.target_type,r.reason,r.status,r.details,author,c.caption,c.body,c.bio].join(' ').toLocaleLowerCase('pt-BR');
+      return '<article class="mod-report-card" data-mod-card data-risk="'+riskClass+'" data-search="'+esc(searchable)+'"><div class="mod-card-top"><div><span class="mod-case-id">CASO '+esc(r.protocol||String(r.id).slice(0,8))+'</span><h3>'+esc(r.reason||'Denúncia recebida')+'</h3></div><span class="mod-status '+(riskClass==='high'?'urgent':'pending')+'">'+(riskClass==='high'?'Prioridade alta':esc(r.status||'Pendente'))+'</span></div><div class="mod-case-meta"><span>▣ '+esc(r.target_type||'Conteúdo')+'</span><span>♙ '+esc(author)+'</span><span>Risco: '+esc(r.risk_level||'Não classificado')+'</span></div>'+preview+'<div class="mod-case-description"><b>Detalhes informados</b><p>'+esc(r.details||'A pessoa denunciante não adicionou detalhes.')+'</p>'+(c.caption||c.body||c.bio?'<b>Conteúdo publicado</b><p>'+esc(c.caption||c.body||c.bio)+'</p>':'')+'</div><div class="mod-card-actions"><button class="mod-action mod-action-primary" onclick="moderationDecision(\''+esc(r.id)+'\',\'content_removed\')">Remover conteúdo</button><button class="mod-action" onclick="moderationDecision(\''+esc(r.id)+'\',\'no_violation\')">Manter conteúdo</button><button class="mod-action" onclick="moderationDecision(\''+esc(r.id)+'\',\'warning\')">Advertir usuário</button><button class="mod-action mod-action-danger" onclick="moderationDecision(\''+esc(r.id)+'\',\'temporary_ban\')">Banir temporariamente</button><button class="mod-action mod-action-danger" onclick="moderationDecision(\''+esc(r.id)+'\',\'account_terminated\')">Banir permanentemente</button></div></article>';
+    }).join('');
+    const appealHtml=appeals.map(a=>'<article class="mod-report-card"><div class="mod-card-top"><div><span class="mod-case-id">CONTESTAÇÃO · '+esc(a.report_id||String(a.id).slice(0,8))+'</span><h3>Solicitação de revisão</h3></div><span class="mod-status pending">'+esc(a.status||'Pendente')+'</span></div><div class="mod-case-description"><p>'+esc(a.reason||'Nenhuma justificativa informada.')+'</p></div><div class="mod-card-actions"><button class="mod-action mod-action-primary" onclick="reviewModerationAppeal(\''+esc(a.id)+'\',\'accepted\')">Aceitar contestação</button><button class="mod-action mod-action-danger" onclick="reviewModerationAppeal(\''+esc(a.id)+'\',\'rejected\')">Rejeitar contestação</button><button class="mod-action" onclick="reviewModerationAppeal(\''+esc(a.id)+'\',\'reviewing\')">Manter em análise</button></div></article>').join('');
+    root.innerHTML='<div class="mod-toolbar"><div><h2>'+(reports.length?'Fila de análise':'Fila de denúncias')+'</h2><p>Revise cada caso e registre uma decisão fundamentada.</p></div><div class="mod-filters"><input id="modQueueSearch" class="mod-search" type="search" placeholder="Buscar protocolo, usuário ou motivo…" oninput="filterModerationQueue()"><select id="modRiskFilter" class="mod-select" onchange="filterModerationQueue()"><option value="all">Todos os níveis</option><option value="high">Alto risco</option><option value="medium">Risco médio</option><option value="normal">Não classificado / baixo</option></select></div></div><section id="moderationReportsSection" class="mod-card-list">'+(reportHtml||'<div class="mod-empty"><span>✓</span><h3>Nenhuma denúncia pendente</h3><p>Quando uma nova denúncia chegar, ela aparecerá nesta fila.</p></div>')+'</section><section id="moderationAppealsSection" class="mod-card-list" hidden>'+(appealHtml||'<div class="mod-empty"><span>↗</span><h3>Nenhuma contestação pendente</h3><p>As solicitações de revisão aparecerão aqui.</p></div>')+'</section>';
+    applyModerationView();
+  }catch(e){root.innerHTML='<div class="mod-error"><b>Não foi possível carregar a central.</b><p>'+esc(e.message||'Tente novamente em instantes.')+'</p><button class="mod-action" onclick="loadModerationQueue()">Tentar novamente</button></div>'}
+}
 async function loadModerationHistory(tab){if(!state.isModerator)return;moderationHistoryTab=tab;const root=$('#moderationHistory');if(!root)return;root.textContent='Carregando histórico…';try{if(tab==='banned'){const d=await moderationCall({action:'bans'}),items=d.bans||[];root.innerHTML='<h4>Contas banidas ('+items.length+')</h4>'+(items.map(x=>'<article class="panel" style="padding:12px;margin:9px 0"><b>@'+esc(x.profile?.username||'conta encerrada')+'</b><div class="subtle">'+(x.permanent?'Permanente':'Temporário')+' · '+new Date(x.created_at).toLocaleString('pt-BR')+'</div><p>'+esc(x.reason||'Sem observação')+'</p><small class="subtle">Protocolo: '+esc(x.report_id||'—')+' · '+(x.permanent?'Bloqueio permanente':x.active?'Ativo até '+new Date(x.ends_at).toLocaleString('pt-BR'):'Prazo encerrado')+'</small></article>').join('')||'<p class="subtle">Nenhuma conta banida.</p>');return}const decision=tab==='approved'?'content_removed':'no_violation',d=await moderationCall({action:'history',decision}),items=d.history||[];root.innerHTML='<h4>'+(tab==='approved'?'Aprovados / removidos':'Negados / mantidos')+' ('+items.length+')</h4>'+(items.map(x=>'<article class="panel" style="padding:12px;margin:9px 0"><b>'+esc(x.protocol||x.id)+'</b><div class="subtle">'+esc(x.target_type)+' · '+esc(x.reason)+' · '+esc(x.content?.author?.display_name||x.content?.author?.username||'Usuário')+'</div><p>'+esc(x.decision_note||'Sem observação')+'</p><small class="subtle">'+(x.reviewed_at?new Date(x.reviewed_at).toLocaleString('pt-BR'):'Data indisponível')+'</small></article>').join('')||'<p class="subtle">Nenhum registro.</p>')}catch(e){root.textContent=e.message||'Não foi possível carregar o histórico.'}}
 async function moderationDecision(id,decision){if(!state.isModerator)return;const presets=[['Diretrizes gerais','Sua publicação foi analisada e removida por violar as Diretrizes da Comunidade Brilha. Pedimos que respeite as regras de convivência, segurança e respeito. A reincidência poderá resultar em novas restrições.'],['Assédio ou bullying','Identificamos conteúdo que pode configurar assédio, intimidação ou bullying. Esse comportamento não é permitido pelas Diretrizes da Comunidade Brilha. Evite repetir essa conduta.'],['Discriminação ou ódio','Identificamos conteúdo discriminatório ou discurso de ódio. Ataques por identidade, orientação, aparência, deficiência ou religião violam as Diretrizes da Comunidade Brilha.'],['Privacidade e consentimento','Identificamos exposição de dados pessoais ou conteúdo compartilhado sem consentimento. Respeite a privacidade de outras pessoas e as Diretrizes da Comunidade Brilha.'],['Spam ou golpe','Identificamos spam, tentativa de golpe ou comportamento enganoso. Essa prática não é permitida pelas Diretrizes da Comunidade Brilha.'],['Direitos autorais','Identificamos possível violação de direitos autorais ou uso de conteúdo sem autorização. Respeite os direitos de terceiros e as Diretrizes da Comunidade Brilha.'],['Outro','Outra infração às Diretrizes da Comunidade Brilha:']];let choice=0;if(decision!=='no_violation'){const menu=presets.map((p,i)=>(i+1)+'. '+p[0]).join('\n');const answer=prompt('Escolha o texto de observação:\n'+menu,'1');if(answer===null)return;choice=Math.max(0,Math.min(presets.length-1,Number(answer)-1));}let note=decision==='no_violation'?'Após análise, não identificamos violação suficiente para remover o conteúdo. A publicação será mantida.':prompt('Revise ou complemente a mensagem que será enviada ao usuário:',presets[choice][1]);if(note===null)return;let ban_period=null;if(decision==='temporary_ban'){const p=prompt('Prazo do banimento:\n1. 1 semana\n2. 3 meses','1');if(p===null)return;if(p!=='1'&&p!=='2'){toast('Escolha 1 ou 2 para o prazo.');return}ban_period=p==='1'?'one_week':'three_months'}const confirmText=decision==='account_terminated'?'O banimento permanente encerra a conta e bloqueia novos cadastros com o mesmo e-mail ou telefone. É irreversível. Confirmar?':decision==='temporary_ban'?'Confirmar banimento temporário?':decision==='content_removed'?'A publicação será removida e o autor receberá um aviso. Confirmar?':'Confirmar decisão?';if(!confirm(confirmText))return;try{await moderationCall({action:'decide_report',report_id:id,decision,note,ban_period});toast('Decisão registrada e aviso encaminhado quando aplicável.');await loadModerationQueue()}catch(e){toast(e.message||'Não foi possível registrar a decisão.')}}
 async function reviewModerationAppeal(id,status){if(!state.isModerator)return;const note=prompt('Observação da equipe (opcional):','')||'';try{await moderationCall({action:'review_appeal',appeal_id:id,status,note});toast('Contestação atualizada.');await loadModerationQueue()}catch(e){toast(e.message||'Não foi possível atualizar a contestação.')}}
