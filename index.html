@@ -1673,6 +1673,34 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
  .brand-logo .diva-word-cycle>span:not(:first-child){display:none!important}
 }
 </style>
+
+<style id="brilha-diva-bubble-opening-v1">
+/* Abertura da Diva com expansão suave em forma de bolha */
+#diva-report-layer .diva-backdrop{
+  animation:divaBubbleBackdropIn .38s ease-out both!important;
+}
+#diva-report-layer .diva-panel{
+  transform-origin:50% 50%!important;
+  scale:.08!important;
+  clip-path:circle(0% at 50% 50%)!important;
+  animation:divaBubbleOpen .68s cubic-bezier(.18,.82,.22,1) both!important;
+  will-change:scale,clip-path,opacity,filter;
+}
+@keyframes divaBubbleBackdropIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes divaBubbleOpen{
+  0%{scale:.08;clip-path:circle(0% at 50% 50%);opacity:.25;filter:blur(8px)}
+  58%{scale:1.035;clip-path:circle(72% at 50% 50%);opacity:1;filter:blur(0)}
+  78%{scale:.992;clip-path:circle(115% at 50% 50%)}
+  100%{scale:1;clip-path:circle(150% at 50% 50%);opacity:1;filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #diva-report-layer .diva-backdrop,#diva-report-layer .diva-panel{animation:none!important;scale:1!important;clip-path:none!important;filter:none!important}
+}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
