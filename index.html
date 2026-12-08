@@ -1674,31 +1674,32 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
 }
 </style>
 
-<style id="brilha-diva-bubble-opening-v1">
-/* Abertura da Diva com expansão suave em forma de bolha */
+<style id="brilha-diva-bubble-opening-v2">
+/* Abertura da Diva: a bolha parte do centro e revela o painel inteiro */
 #diva-report-layer .diva-backdrop{
-  animation:divaBubbleBackdropIn .38s ease-out both!important;
+  opacity:0;
+  animation:divaBubbleBackdropIn .32s ease-out both!important;
 }
 #diva-report-layer .diva-panel{
   transform-origin:50% 50%!important;
-  scale:.08!important;
-  clip-path:circle(0% at 50% 50%)!important;
-  animation:divaBubbleOpen .68s cubic-bezier(.18,.82,.22,1) both!important;
-  will-change:scale,clip-path,opacity,filter;
+  animation:divaBubbleOpen .72s cubic-bezier(.18,.82,.22,1) both!important;
+  will-change:clip-path,opacity,filter;
 }
 @keyframes divaBubbleBackdropIn{
   from{opacity:0}
   to{opacity:1}
 }
 @keyframes divaBubbleOpen{
-  0%{scale:.08;clip-path:circle(0% at 50% 50%);opacity:.25;filter:blur(8px)}
-  58%{scale:1.035;clip-path:circle(72% at 50% 50%);opacity:1;filter:blur(0)}
-  78%{scale:.992;clip-path:circle(115% at 50% 50%)}
-  100%{scale:1;clip-path:circle(150% at 50% 50%);opacity:1;filter:blur(0)}
+  0%{clip-path:circle(0% at 50% 50%);opacity:.2;filter:blur(7px)}
+  55%{clip-path:circle(72% at 50% 50%);opacity:1;filter:blur(0)}
+  78%{clip-path:circle(112% at 50% 50%)}
+  100%{clip-path:circle(150% at 50% 50%);opacity:1;filter:blur(0)}
 }
 @media(prefers-reduced-motion:reduce){
-  #diva-report-layer .diva-backdrop,#diva-report-layer .diva-panel{animation:none!important;scale:1!important;clip-path:none!important;filter:none!important}
+  #diva-report-layer .diva-backdrop{animation:divaBubbleBackdropIn .18s ease-out both!important}
+  #diva-report-layer .diva-panel{animation:divaBubbleReducedIn .22s ease-out both!important;clip-path:none}
 }
+@keyframes divaBubbleReducedIn{from{opacity:.7}to{opacity:1}}
 </style>
 
 </head>
