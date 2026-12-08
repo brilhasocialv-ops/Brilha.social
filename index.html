@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8fc">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content"><meta name="theme-color" content="#faf8fc">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/assets/brilha-pwa-icon.svg">
 <link rel="apple-touch-icon" href="/assets/brilha-pwa-icon.svg">
@@ -1514,6 +1514,29 @@ html body nav.mobile-nav>button.create .ico svg{width:25px!important;height:25px
 @media(max-width:480px){
  .diva-backdrop{height:100vh!important;height:100svh!important;padding:8px!important}
  .diva-panel{width:min(92vw,350px)!important;height:min(48vh,340px)!important;max-height:calc(100vh - 16px)!important;min-height:230px!important}
+}
+</style>
+
+
+<style id="brilha-diva-keyboard-overlay-v5">
+/* No Android/Chrome, o teclado sobrepõe a tela sem redimensionar ou deslocar o Divã */
+.diva-backdrop{
+ position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+ height:100lvh!important;min-height:100lvh!important;max-height:100lvh!important;
+ align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;overscroll-behavior:none!important
+}
+.diva-panel{
+ flex:0 0 auto!important;position:relative!important;
+ transform:none!important;translate:none!important;
+}
+#divaChatForm.diva-chat-form{
+ position:relative!important;bottom:auto!important;transform:none!important;
+ flex-shrink:0!important
+}
+#divaChatForm #divaQuestion{scroll-margin:0!important}
+html:has(.diva-backdrop),body:has(.diva-backdrop){
+ overscroll-behavior:none!important
 }
 </style>
 
