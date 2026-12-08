@@ -6198,6 +6198,7 @@ document.addEventListener('pointerdown',e=>{
  const el=e.target.closest&&e.target.closest('input,textarea');
  if(isEditable(el)&&!el.disabled&&el.dataset.nativeKeyboard!=='true'&&!el.readOnly){
   if(active&&active!==el)restore(active,false);
+  if(el.dataset.brilaOriginalReadonly===undefined)el.dataset.brilaOriginalReadonly=el.readOnly?'1':'0';
   el.readOnly=true;el.setAttribute('inputmode','none');
  }
 },true);
