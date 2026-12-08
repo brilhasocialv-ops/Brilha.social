@@ -6237,7 +6237,9 @@ draw();
  #brilhaVirtualKeyboard .bk-space{flex:4;font-size:13px;color:#82738f}
  #brilhaVirtualKeyboard .bk-enter{background:linear-gradient(120deg,#ffb5d0,#d8c2ff,#b9e9f4);color:#493c59;box-shadow:0 3px 0 #cdb8e4,0 6px 12px #9a72b52b}
  #brilhaVirtualKeyboard .bk-small{font-size:12px}
- #brilhaVirtualKeyboard .bk-emoji-tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding:6px 2px 3px;max-height:104px;overflow:auto;border-radius:15px;background:#ffffffa8}
+ #brilhaVirtualKeyboard .bk-emoji-tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:8px 3px;max-height:170px;overflow:auto;border-radius:15px;background:#ffffffa8}
+ #brilhaVirtualKeyboard.bk-emojis-open .bk-row{display:none!important}
+ #brilhaVirtualKeyboard.bk-emojis-open .bk-emoji-tray{min-height:116px}
  #brilhaVirtualKeyboard .bk-emoji-tray[hidden]{display:none!important}
  #brilhaVirtualKeyboard .bk-emoji-tray button{height:34px;font-size:21px;border-radius:11px;background:#fff}
  .diva-backdrop.diva-keyboard-visible{height:calc(var(--diva-vv-height,100dvh))!important}
@@ -6245,7 +6247,7 @@ draw();
 @media(min-width:851px),(pointer:fine){#brilhaVirtualKeyboard{display:none!important}}
 </style>
 <div id="brilhaVirtualKeyboard" hidden aria-label="Teclado Brilha" role="group">
- <div class="bk-suggest"><button type="button" data-action="emoji">😊 Emojis</button><button type="button" data-action="suggest">✨ Brilhe do seu jeito ✨</button><button type="button" data-action="hide">⌄</button></div>
+ <div class="bk-suggest"><button type="button" data-action="emoji">😊 Emojis</button><button type="button" data-action="suggest">Digita Mona!</button><button type="button" data-action="hide">⌄</button></div>
  <div class="bk-emoji-tray" hidden aria-label="Emojis"><button type="button" data-emoji="😊">😊</button><button type="button" data-emoji="😂">😂</button><button type="button" data-emoji="🥰">🥰</button><button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="😘">😘</button><button type="button" data-emoji="😭">😭</button><button type="button" data-emoji="🥹">🥹</button><button type="button" data-emoji="😎">😎</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="💕">💕</button><button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="🙌">🙌</button><button type="button" data-emoji="🫶">🫶</button><button type="button" data-emoji="💖">💖</button></div>
  <div class="bk-row" data-row="q"></div><div class="bk-row" data-row="a"></div><div class="bk-row" data-row="z"></div>
  <div class="bk-row"><button type="button" class="bk-special bk-small" data-action="mode">?123</button><button type="button" class="bk-special" data-key=",">,</button><button type="button" class="bk-space" data-action="space">Português · Brilha</button><button type="button" class="bk-special" data-key=".">.</button><button type="button" class="bk-special" data-action="backspace">⌫</button><button type="button" class="bk-enter" data-action="enter">↵</button></div>
@@ -6272,7 +6274,7 @@ draw();
   else if(action==='backspace')backspace();
   else if(action==='hide')hide();
   else if(action==='enter'){if(target&&target.tagName==='TEXTAREA')insert('\n');else{target?.form?.requestSubmit?.();hide()}}
-  else if(action==='emoji')emojiTray.hidden=!emojiTray.hidden;
+  else if(action==='emoji'){emojiTray.hidden=!emojiTray.hidden;root.classList.toggle('bk-emojis-open',!emojiTray.hidden);const emojiButton=root.querySelector('[data-action="emoji"]');if(emojiButton)emojiButton.textContent=emojiTray.hidden?'😊 Emojis':'⌨️ ABC';}
   else if(action==='mode'){mode=mode==='letters'?'numbers':'letters';makeKeys()}
   else if(action==='suggest'){insert('✨')}
  });
