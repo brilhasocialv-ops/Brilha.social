@@ -1767,7 +1767,7 @@ async function submitModerationAppeal(reportId){const reason=prompt('Explique po
 let moderationHistoryTab='approved';
 let moderationView='reports';
 let moderationQueueCache={reports:[],appeals:[]};
-function moderationPage(){return \`
+function moderationPage(){return `
 <section class="moderation-dashboard">
   <header class="mod-hero">
     <div><div class="mod-eyebrow">BRILHA · TRUST & SAFETY</div><h1>Central de moderação</h1><p>Gerencie denúncias, contestações e decisões da comunidade em um só lugar.</p></div>
@@ -1795,7 +1795,7 @@ function moderationPage(){return \`
     <div id="moderationHistory" class="mod-history-content">Selecione uma categoria para consultar os registros.</div>
   </section>
   <footer class="mod-footer"><span>🛡️ Acesso restrito à equipe autorizada</span><span>As decisões são registradas para auditoria.</span></footer>
-</section>\`;}
+</section>`;}
 function setModerationView(view){
   moderationView=view;
   document.querySelectorAll('[data-mod-view]').forEach(b=>b.classList.toggle('active',b.dataset.modView===view));
