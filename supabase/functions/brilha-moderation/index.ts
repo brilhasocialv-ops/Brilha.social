@@ -172,7 +172,8 @@ Deno.serve(async req => {
    ]);
    if (reportsResult.error) throw reportsResult.error;
    if (appealsResult.error) throw appealsResult.error;
-   const reports = await Promise.all((reportsResult.data || []).map(async report => ({ ...report, content: await getReportContent(report) })));\n   return reply({ reports, appeals: appealsResult.data || [] });
+   const reports = await Promise.all((reportsResult.data || []).map(async report => ({ ...report, content: await getReportContent(report) })));
+   return reply({ reports, appeals: appealsResult.data || [] });
   }
   if (action === "review_appeal") {
    const appeal_id = String(body.appeal_id || "");
