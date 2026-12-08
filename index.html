@@ -1370,6 +1370,69 @@ html body nav.mobile-nav>button.create .ico svg{width:25px!important;height:25px
 @media(max-width:720px){.mod-hero{padding:18px;flex-direction:column}.mod-refresh{align-self:flex-start}.mod-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mod-metric{padding:12px}.mod-toolbar{display:block}.mod-filters{min-width:0;margin-top:12px}.mod-search{width:100%}.mod-select{max-width:135px}.mod-report-card{padding:13px}.mod-card-actions .mod-action{flex:1 1 calc(50% - 7px)}.mod-footer{flex-direction:column;gap:4px}}
 @media(max-width:380px){.mod-filters{flex-direction:column}.mod-select{max-width:none;width:100%}.mod-card-top{flex-direction:column}.mod-status{align-self:flex-start}}
 </style>
+
+<style id="brilha-moderation-compact-v1">
+/* Central de moderação: densidade visual compacta sem remover recursos */
+.moderation-dashboard{padding-bottom:12px}
+.mod-hero{gap:12px;padding:15px 17px 16px;border-radius:18px}
+.mod-eyebrow{font-size:9px;margin-bottom:4px;letter-spacing:1.2px}
+.mod-hero h1{font-size:clamp(21px,3.4vw,27px);margin-bottom:5px}
+.mod-hero p,.mod-section-head p,.mod-toolbar p{font-size:11px;line-height:1.4}
+.mod-refresh{padding:8px 10px;border-radius:10px;font-size:11px}
+.mod-refresh span{font-size:15px}
+.mod-metrics{gap:8px;margin:10px 0}
+.mod-metric{gap:3px;padding:10px 12px;border-radius:14px}
+.mod-metric-icon{right:10px;top:10px;width:25px;height:25px;border-radius:8px}
+.mod-metric-label{font-size:10px;padding-right:25px}
+.mod-metric strong{font-size:23px}
+.mod-metric small{font-size:9px}
+.mod-tabs{gap:5px;padding:3px 0 9px}
+.mod-tab{gap:5px;padding:8px 10px;border-radius:10px;font-size:11px}
+.mod-tab span{min-width:17px;height:17px;font-size:9px}
+.mod-workspace{padding-top:11px}
+.mod-toolbar{gap:10px;margin-bottom:9px}
+.mod-toolbar h2,.mod-section-head h2{font-size:15px;margin-bottom:2px}
+.mod-filters{gap:6px;min-width:min(100%,420px)}
+.mod-search,.mod-select{height:35px;border-radius:9px;padding:0 10px;font-size:11px}
+.mod-select{max-width:140px}
+.mod-card-list{gap:8px}
+.mod-report-card{padding:12px 13px;border-radius:15px}
+.mod-card-top{gap:9px}
+.mod-case-id{font-size:8px;letter-spacing:.8px}
+.mod-card-top h3{font-size:13px;line-height:1.3;margin-top:3px}
+.mod-status{padding:5px 8px;font-size:9px}
+.mod-case-meta{gap:5px 11px;margin:8px 0;font-size:10px}
+.mod-preview{max-height:190px;border-radius:10px;margin:7px 0}
+.mod-case-description{padding:9px 10px;margin-top:7px;border-radius:10px}
+.mod-case-description b{font-size:9px}
+.mod-case-description p{font-size:11px;line-height:1.4;margin-top:3px}
+.mod-card-actions{gap:5px;margin-top:9px;padding-top:9px}
+.mod-action{min-height:31px;padding:6px 9px;border-radius:8px;font-size:10px}
+.mod-empty,.mod-loading,.mod-error{padding:27px 14px;border-radius:14px}
+.mod-empty>span{width:36px;height:36px;font-size:19px}
+.mod-empty h3{margin:8px 0 4px;font-size:13px}
+.mod-empty p,.mod-error p{font-size:11px}
+.mod-history-tabs{gap:5px;margin:9px 0}
+.mod-history-tab{padding:7px 10px;border-radius:8px;font-size:10px}
+.mod-history-content{padding-top:1px}
+.mod-footer{gap:8px;margin-top:11px;padding:9px 2px;font-size:9px}
+@media(max-width:720px){
+ .mod-hero{padding:13px 14px;gap:8px}
+ .mod-refresh{align-self:flex-start}
+ .mod-metrics{gap:7px;margin:8px 0}
+ .mod-metric{padding:9px 10px}
+ .mod-toolbar{margin-bottom:8px}
+ .mod-filters{margin-top:8px}
+ .mod-report-card{padding:10px}
+ .mod-card-actions .mod-action{flex:1 1 calc(50% - 5px)}
+ .mod-footer{gap:3px}
+}
+@media(max-width:380px){
+ .mod-hero h1{font-size:21px}
+ .mod-metric strong{font-size:21px}
+ .mod-card-actions .mod-action{flex:1 1 100%}
+}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
