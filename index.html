@@ -6229,6 +6229,8 @@ draw();
  @keyframes brilhaKbRise{from{transform:translateY(18px);opacity:.65}to{transform:translateY(0);opacity:1}}
  #brilhaVirtualKeyboard[hidden]{display:none!important}
  #brilhaVirtualKeyboard .bk-suggest{height:32px;display:flex;align-items:center;justify-content:center;gap:8px}
+ #brilhaVirtualKeyboard .bk-accent-popup{position:absolute;z-index:2147483647;display:flex;gap:5px;padding:7px;border:1px solid var(--line,#ead1e2);border-radius:14px;background:var(--card,#fff);box-shadow:0 8px 24px #0003;max-width:calc(100% - 12px)}
+ #brilhaVirtualKeyboard .bk-accent-popup button{flex:0 0 38px;width:38px;height:42px;min-height:42px;border-radius:10px;font-size:21px}
  #brilhaVirtualKeyboard .bk-accent-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 3px}
  #brilhaVirtualKeyboard .bk-accent-row::-webkit-scrollbar{display:none}
  #brilhaVirtualKeyboard .bk-accent-row button{flex:0 0 29px;height:28px;min-height:28px;border-radius:8px;font-size:15px;font-weight:600}
@@ -6288,15 +6290,22 @@ body.brilha-keyboard-open #commentsOverlay>.comments-modal{max-height:calc(100dv
  function hide(){root.hidden=true;document.body.classList.remove('brilha-keyboard-open');window.__brilhaKeyboardHeight=0;resizeDiva(false);if(target&&target.isConnected)target.blur();target=null;}
  function insert(value){if(!target||!target.isConnected)return;const el=target;const start=typeof el.selectionStart==='number'?el.selectionStart:el.value.length;const end=typeof el.selectionEnd==='number'?el.selectionEnd:el.value.length;const old=el.value||'';el.value=old.slice(0,start)+value+old.slice(end);const pos=start+value.length;try{el.setSelectionRange(pos,pos)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
  function backspace(){if(!target)return;const el=target;let a=el.selectionStart??el.value.length,b=el.selectionEnd??a;if(a===b&&a>0)a--;el.value=el.value.slice(0,a)+el.value.slice(b);try{el.setSelectionRange(a,a)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}));}
- root.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+ let pressTimer=null,longPressed=false,accentMenu=null;
+ const accentMap={a:['á','à','â','ã','ä','æ'],e:['é','è','ê','ë'],i:['í','ì','î','ï'],o:['ó','ò','ô','õ','ö','ø'],u:['ú','ù','û','ü'],c:['ç'],n:['ñ'],y:['ý','ÿ']};
+ function closeAccentMenu(){if(accentMenu){accentMenu.remove();accentMenu=null}}
+ function openAccentMenu(btn,key){const base=String(key||'').toLowerCase();const options=accentMap[base];if(!options||!options.length)return false;closeAccentMenu();accentMenu=document.createElement('div');accentMenu.className='bk-accent-popup';options.forEach(ch=>{const opt=document.createElement('button');opt.type='button';opt.textContent=shift?ch.toUpperCase():ch;opt.dataset.accentChoice=shift?ch.toUpperCase():ch;accentMenu.appendChild(opt)});root.appendChild(accentMenu);const a=btn.getBoundingClientRect(),r=root.getBoundingClientRect();accentMenu.style.left=Math.max(4,Math.min(a.left-r.left+(a.width-accentMenu.offsetWidth)/2,root.clientWidth-accentMenu.offsetWidth-4))+'px';accentMenu.style.bottom=(root.offsetHeight-(a.top-r.top)+a.height+8)+'px';return true}
+ root.addEventListener('pointerdown',e=>{const btn=e.target.closest('button[data-key]');if(!btn)return;e.preventDefault();longPressed=false;clearTimeout(pressTimer);pressTimer=setTimeout(()=>{longPressed=openAccentMenu(btn,btn.dataset.key)},380)});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>root.addEventListener(ev,()=>clearTimeout(pressTimer)));
+
  root.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const action=btn.dataset.action,key=btn.dataset.key;
+  if(btn.dataset.accentChoice){insert(btn.dataset.accentChoice);closeAccentMenu();return}
   if(btn.dataset.emoji){insert(btn.dataset.emoji);return}
-  if(key){insert(key);if(shift){shift=false;makeKeys()}return}
-  if(action==='space')insert(' ');
+  if(key){if(longPressed){longPressed=false;return}closeAccentMenu();insert(key);if(shift){shift=false;makeKeys()}return}
+  if(action==='space'){closeAccentMenu();insert(' ')}
   else if(action==='backspace')backspace();
-  else if(action==='hide')hide();
+  else if(action==='hide'){closeAccentMenu();hide()}
   else if(action==='enter'){if(target&&target.tagName==='TEXTAREA')insert('\n');else{target?.form?.requestSubmit?.();hide()}}
-  else if(action==='emoji'){emojiTray.hidden=!emojiTray.hidden;root.classList.toggle('bk-emojis-open',!emojiTray.hidden);const emojiButton=root.querySelector('[data-action="emoji"]');if(emojiButton)emojiButton.textContent=emojiTray.hidden?'😊 Emojis':'⌨️ ABC';}
+  else if(action==='emoji'){closeAccentMenu();emojiTray.hidden=!emojiTray.hidden;root.classList.toggle('bk-emojis-open',!emojiTray.hidden);const emojiButton=root.querySelector('[data-action="emoji"]');if(emojiButton)emojiButton.textContent=emojiTray.hidden?'😊 Emojis':'⌨️ ABC';}
   else if(action==='mode'){mode=mode==='letters'?'numbers':'letters';makeKeys()}
   else if(action==='suggest'){insert('✨')}
  });
