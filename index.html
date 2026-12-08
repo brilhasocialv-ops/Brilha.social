@@ -2182,7 +2182,7 @@ async function legacyPublishFallback(){const text=$('#postText').value.trim(),ph
 
 function openDiva(targetType='profile', targetId=''){
  const layer=document.getElementById('diva-layer'); if(!layer)return;
- layer.innerHTML=\`<div class="diva-backdrop" onclick="closeDiva(event)"><section class="diva-panel" role="dialog" aria-modal="true" aria-labelledby="divaTitle" onclick="event.stopPropagation()">
+ layer.innerHTML=`<div class="diva-backdrop" onclick="closeDiva(event)"><section class="diva-panel" role="dialog" aria-modal="true" aria-labelledby="divaTitle" onclick="event.stopPropagation()">
  <header class="diva-head"><div class="diva-mark">✦</div><div><b id="divaTitle">Divã</b><small>Proteção e acolhimento Brilha</small></div><button type="button" class="diva-close" onclick="closeDiva()">×</button></header>
  <div class="diva-intro"><b>Oi! Eu sou o Divã.</b><p>Estou aqui para ajudar a manter o Brilha seguro. Você pode consultar as diretrizes ou encaminhar uma denúncia diretamente à moderação.</p></div>
  <div class="diva-rules"><b>O que posso ajudar a sinalizar</b><p>Proteção de menores · pornografia e nudez · racismo · homofobia · transfobia · bullying · assédio · ameaças · golpes · exposição de dados.</p></div>
@@ -2191,11 +2191,11 @@ function openDiva(targetType='profile', targetId=''){
  <option value="minor_safety">Proteção de crianças e adolescentes</option><option value="sexual">Pornografia, nudez ou conteúdo sexual</option><option value="hate">Racismo, homofobia, transfobia ou discurso de ódio</option><option value="harassment">Assédio, bullying ou perseguição</option><option value="violence">Ameaças ou violência</option><option value="privacy">Exposição de dados ou intimidade</option><option value="scam">Golpe ou fraude</option><option value="spam">Spam ou conteúdo repetitivo</option><option value="illegal">Outro conteúdo ilegal</option><option value="other">Outra infração às diretrizes</option>
  </select></label>
  <label>Tipo de conteúdo<select class="field" name="target_type" id="divaTargetType"><option value="post">Publicação</option><option value="story">Story</option><option value="comment">Comentário</option><option value="profile">Perfil</option><option value="message">Mensagem</option></select></label>
- <label>ID do conteúdo ou perfil<input class="field" name="target_id" id="divaTargetId" required maxlength="200" placeholder="ID do conteúdo ou perfil" value="\${esc(targetId)}"></label>
+ <label>ID do conteúdo ou perfil<input class="field" name="target_id" id="divaTargetId" required maxlength="200" placeholder="ID do conteúdo ou perfil" value="${esc(targetId)}"></label>
  <label>Conte o que aconteceu (opcional)<textarea class="field" name="details" rows="3" maxlength="2000" placeholder="Descreva brevemente o motivo da denúncia."></textarea></label>
  <p class="diva-privacy">Sua denúncia será encaminhada ao moderador para análise. O Divã não aplica banimentos automáticos. Denúncias são confidenciais.</p>
  <div class="error" id="divaError" role="alert"></div><button class="primary" type="submit" id="divaSubmit">Enviar para moderação</button>
- </form><div class="diva-success hidden" id="divaSuccess" role="status"></div></section></div>\`;
+ </form><div class="diva-success hidden" id="divaSuccess" role="status"></div></section></div>`;
  if(targetType)document.getElementById('divaTargetType').value=targetType;
  document.getElementById('divaReportForm').onsubmit=submitDivaReport;
 }
