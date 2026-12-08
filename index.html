@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content"><meta name="theme-color" content="#faf8fc">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#faf8fc">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/assets/brilha-pwa-icon.svg">
 <link rel="apple-touch-icon" href="/assets/brilha-pwa-icon.svg">
@@ -1569,6 +1569,21 @@ html:has(.diva-backdrop),body:has(.diva-backdrop){
 @media(max-width:480px){#divaSuggestions.diva-suggestions{max-height:clamp(82px,20dvh,138px)!important}.diva-topic-chips button{min-height:30px!important;padding:6px 9px!important;font-size:10.5px!important}#divaChatForm #divaQuestion{font-size:16px!important}}
 </style>
 
+
+<style id="brilha-diva-suggestions-compact-keyboard-v8">
+/* Sugestões simples, pequenas e harmoniosas — sem aparência de itens arrastáveis */
+#divaSuggestions.diva-suggestions{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;max-height:clamp(58px,15dvh,108px)!important;overflow-y:auto!important;padding:5px 1px!important}
+#divaSuggestions .diva-topic-group{display:contents!important}
+#divaSuggestions .diva-topic-label{display:none!important}
+#divaSuggestions .diva-topic-chips{display:contents!important}
+#divaSuggestions .diva-topic-chips button{min-height:27px!important;padding:5px 9px!important;border:1px solid #eee7f3!important;border-radius:999px!important;background:#faf8fc!important;color:#766487!important;font-size:10px!important;font-weight:650!important;line-height:1.1!important;box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important}
+#divaSuggestions .diva-topic-chips button:active{transform:scale(.98)!important;background:#f1eafa!important}
+@media(max-width:480px){#divaSuggestions.diva-suggestions{max-height:clamp(52px,13dvh,88px)!important;gap:4px!important}#divaSuggestions .diva-topic-chips button{min-height:25px!important;padding:4px 8px!important;font-size:9.5px!important}}
+/* O painel acompanha a área realmente visível quando o teclado abre */
+.diva-backdrop.diva-keyboard-visible{position:fixed!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.diva-backdrop.diva-keyboard-visible .diva-panel{max-height:calc(var(--diva-visible-height, 100dvh) - 16px)!important;height:min(48dvh,360px)!important;min-height:210px!important}
+@media(max-width:480px){.diva-backdrop.diva-keyboard-visible .diva-panel{height:min(48dvh,340px)!important;min-height:200px!important}}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -2870,6 +2885,41 @@ if ("serviceWorker" in navigator) {
 }
 </style>
 
+
+<script id="brilha-diva-keyboard-follow-v8">
+(function(){
+ const getBackdrop=()=>document.querySelector('.diva-backdrop');
+ let frame=0;
+ function syncDivaKeyboard(){
+  const backdrop=getBackdrop();if(!backdrop)return;
+  const input=backdrop.querySelector('#divaQuestion');
+  const focused=!!input&&document.activeElement===input;
+  const vv=window.visualViewport;
+  const height=vv?Math.round(vv.height):window.innerHeight;
+  const top=vv?Math.max(0,Math.round(vv.offsetTop)):0;
+  const keyboardOpen=focused&&height<window.innerHeight-100;
+  if(keyboardOpen){
+   backdrop.classList.add('diva-keyboard-visible');
+   backdrop.style.setProperty('top',top+'px','important');
+   backdrop.style.setProperty('height',height+'px','important');
+   backdrop.style.setProperty('bottom','auto','important');
+   backdrop.style.setProperty('--diva-visible-height',height+'px');
+  }else{
+   backdrop.classList.remove('diva-keyboard-visible');
+   backdrop.style.removeProperty('top');backdrop.style.removeProperty('height');
+   backdrop.style.removeProperty('bottom');backdrop.style.removeProperty('--diva-visible-height');
+  }
+ }
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(syncDivaKeyboard)}
+ document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='divaQuestion'){schedule();setTimeout(schedule,120);setTimeout(schedule,320)}},true);
+ document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='divaQuestion')setTimeout(schedule,180)},true);
+ window.visualViewport?.addEventListener('resize',schedule);
+ window.visualViewport?.addEventListener('scroll',schedule);
+ window.addEventListener('resize',schedule);
+ const observer=new MutationObserver(schedule);
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body></html>
 
 <style>
