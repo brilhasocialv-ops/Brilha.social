@@ -137,14 +137,16 @@ Deno.serve(async req => {
    }
    const emailStatus = await sendReportEmail(report, user.email || null);
    await db.from("content_reports").update({ email_status: emailStatus, email_sent_at: emailStatus === "sent" ? new Date().toISOString() : null }).eq("id", report.id);
-   let moderatorNotificationStatus = "not_found";
-   const { data: moderatorProfile, error: moderatorLookupError } = await db.from("profiles").select("id").eq("username", "vinnyzau").maybeSingle();
-   if (moderatorLookupError) console.error("Brilha moderator lookup:", moderatorLookupError);
-   else if (moderatorProfile?.id) {
-    const { error: notificationError } = await db.from("notifications").insert({ recipient_id: moderatorProfile.id, actor_id: user.id, post_id: null, notification_type: "moderation_report", body: "Protocolo " + report.protocol + " · " + target_type + " · " + reason });
-    moderatorNotificationStatus = notificationError ? "failed" : "sent";
-    if (notificationError) console.error("Brilha moderator notification:", notificationError);
-   }
+   const moderatorId = "f3299334-e7ad-4f09-b20a-29c65cc9d893";
+   const { error: notificationError } = await db.from("notifications").insert({
+    recipient_id: moderatorId,
+    actor_id: user.id,
+    post_id: null,
+    notification_type: "moderation_report",
+    body: "Nova denúncia · " + target_type + " · Protocolo " + report.protocol + " · " + reason
+   });
+   const moderatorNotificationStatus = notificationError ? "failed" : "sent";
+   if (notificationError) console.error("Brilha moderator notification:", notificationError);
    return reply({ ok: true, protocol: report.protocol, status: "pending", email_status: emailStatus, moderator_notification_status: moderatorNotificationStatus, risk_level: assessed.risk, requires_human_review: true });
   }
   if (action === "appeal") {
@@ -167,7 +169,7 @@ Deno.serve(async req => {
   if (!await isModerator(user)) return reply({ error: "Acesso restrito à moderação" }, 403);
   if (action === "queue") {
    const [reportsResult, appealsResult] = await Promise.all([
-    db.from("content_reports").select("*").order("created_at", { ascending: false }).limit(200),
+    db.from("content_reports").select("*").eq("status", "pending").order("created_at", { ascending: false }).limit(200),
     db.from("content_appeals").select("*").order("created_at", { ascending: false }).limit(200)
    ]);
    if (reportsResult.error) throw reportsResult.error;
