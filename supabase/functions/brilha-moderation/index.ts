@@ -23,7 +23,7 @@ function assess(text: string, reportedReason = "other") {
   const confidence = reportedReason === "minor_safety" ? .99 : reportedReason === "sexual" ? .9 : .68;
   flags.push({ category: reportedReason, confidence });
  }
- const risk = flags.some(x => x.category === "minor_safety" || x.confidence >= .94) ? "urgent" : flags.length ? "elevated" : "normal";
+ const risk = flags.some(x => ["minor_safety","self_harm","sexual","threat"].includes(x.category) || x.confidence >= .94) ? "urgent" : flags.length ? "elevated" : "normal";
  return { flags, risk };
 }
 async function getReportContent(report: any) {
@@ -177,7 +177,7 @@ Deno.serve(async req => {
     actor_id: user.id,
     post_id: null,
     notification_type: "moderation_report",
-    body: "Nova denúncia · " + target_type + " · Protocolo " + report.protocol + " · " + reason
+    body: (assessed.risk === "urgent" ? "🚨 PRIORIDADE MÁXIMA · " : "") + "Nova denúncia · " + target_type + " · Protocolo " + report.protocol + " · " + reason
    });
    const moderatorNotificationStatus = notificationError ? "failed" : "sent";
    if (notificationError) console.error("Brilha moderator notification:", notificationError);
