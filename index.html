@@ -1579,10 +1579,10 @@ html:has(.diva-backdrop),body:has(.diva-backdrop){
 #divaSuggestions .diva-topic-chips button{min-height:27px!important;padding:5px 9px!important;border:1px solid #eee7f3!important;border-radius:999px!important;background:#faf8fc!important;color:#766487!important;font-size:10px!important;font-weight:650!important;line-height:1.1!important;box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important}
 #divaSuggestions .diva-topic-chips button:active{transform:scale(.98)!important;background:#f1eafa!important}
 @media(max-width:480px){#divaSuggestions.diva-suggestions{max-height:clamp(52px,13dvh,88px)!important;gap:4px!important}#divaSuggestions .diva-topic-chips button{min-height:25px!important;padding:4px 8px!important;font-size:9.5px!important}}
-/* O painel acompanha a área realmente visível quando o teclado abre */
-.diva-backdrop.diva-keyboard-visible{position:fixed!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
-.diva-backdrop.diva-keyboard-visible .diva-panel{max-height:calc(var(--diva-visible-height, 100dvh) - 16px)!important;height:min(48dvh,360px)!important;min-height:210px!important}
-@media(max-width:480px){.diva-backdrop.diva-keyboard-visible .diva-panel{height:min(48dvh,340px)!important;min-height:200px!important}}
+/* Somente a janela do Divã sobe e fica apoiada logo acima do teclado; a tela/menu principal não é reposicionada */
+.diva-backdrop.diva-keyboard-visible{position:fixed!important;align-items:flex-end!important;justify-content:center!important;overflow:hidden!important}
+.diva-backdrop.diva-keyboard-visible .diva-panel{position:relative!important;flex:0 0 auto!important;margin:0 auto 8px!important;transform:none!important;max-height:calc(var(--diva-visible-height, 100dvh) - 16px)!important;height:min(42dvh,320px)!important;min-height:190px!important}
+@media(max-width:480px){.diva-backdrop.diva-keyboard-visible .diva-panel{height:min(42dvh,300px)!important;min-height:180px!important;margin-bottom:6px!important}}
 </style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
