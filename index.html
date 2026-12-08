@@ -1703,10 +1703,14 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
 </style>
 
 <style id="brilha-likes-list-v1">
-.reaction-hold-wrap{gap:7px!important}
-.likes-count-trigger{display:inline-flex!important;align-items:center!important;gap:3px!important;padding:2px 4px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:inherit!important;cursor:pointer!important}
-.likes-count-trigger b{font-weight:800!important;color:inherit!important}
+.reaction-hold-wrap{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;vertical-align:middle!important}
+.reaction-hold-wrap .reaction-like-button{width:42px!important;height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;border:0!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f8efff)!important;color:#a36bc7!important;font-size:29px!important;line-height:1!important;text-shadow:0 2px 3px #8d62b344!important;filter:drop-shadow(0 2px 2px #8d62b322)!important;transition:transform .16s ease,color .16s ease!important}
+.reaction-hold-wrap .reaction-like-button.liked{color:#ed6090!important}
+.reaction-hold-wrap .reaction-like-button:active{transform:scale(1.12)!important}
+.likes-count-trigger{display:inline-flex!important;align-items:center!important;gap:3px!important;padding:1px 3px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:var(--muted,#9b93a2)!important;font:inherit!important;font-size:9px!important;line-height:1.2!important;opacity:.78!important;cursor:pointer!important}
+.likes-count-trigger b{font-weight:700!important;color:inherit!important}
 .likes-count-trigger:active{background:#f3e9fb!important}
+.profile-shout-card .reaction-like-button{font-size:29px!important;padding:0!important}
 .brilha-likes-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px;background:#21172b80;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:brilhaLikesFade .16s ease-out both}
 .brilha-likes-dialog{width:min(100%,390px);max-height:min(72vh,560px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #eee2f6;border-radius:22px;background:var(--card,#fff);color:var(--ink,#30283b);box-shadow:0 18px 55px #1e122c40;animation:brilhaLikesPop .2s cubic-bezier(.2,.8,.25,1) both}
 .brilha-likes-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px;border-bottom:1px solid var(--line,#eee8f2)}
