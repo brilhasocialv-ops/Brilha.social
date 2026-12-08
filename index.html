@@ -6319,3 +6319,33 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 @keyframes divaSparkle{0%,100%{opacity:.5;transform:scale(.82) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){#diva-report-layer .diva-panel:before,#diva-report-layer .diva-panel:after{animation:none!important}}
 </style>
+
+<style id="brilha-diva-launcher-luminous-v1">
+/* Ícone flutuante externo do Diva: acabamento luminoso e reflexo animado */
+#diva-launcher.diva-launcher{
+ position:fixed!important;isolation:isolate!important;overflow:hidden!important;
+ border:1.5px solid rgba(255,255,255,.98)!important;
+ background:linear-gradient(115deg,#7540cf 0%,#a64ed1 34%,#df70c7 62%,#48b9d7 100%)!important;
+ color:#fff!important;
+ box-shadow:0 0 0 2px rgba(224,190,255,.52),0 0 13px 4px rgba(196,129,255,.62),0 0 26px 7px rgba(104,204,239,.36),0 8px 24px rgba(67,37,112,.42),inset 0 1px 0 rgba(255,255,255,.72)!important;
+ text-shadow:0 1px 5px rgba(55,20,91,.35)!important;
+}
+#diva-launcher.diva-launcher:before{
+ content:""!important;position:absolute!important;inset:-2px!important;z-index:0!important;
+ border-radius:inherit!important;pointer-events:none!important;
+ background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.9) 49%,rgba(233,205,255,.38) 55%,transparent 72%)!important;
+ background-size:230% 100%!important;background-position:-130% 0!important;
+ animation:divaLauncherShine 2.8s ease-in-out infinite!important;
+}
+#diva-launcher.diva-launcher:after{
+ content:"✧"!important;position:absolute!important;top:2px!important;right:10px!important;z-index:2!important;
+ color:#fff!important;font-size:14px!important;line-height:1!important;
+ text-shadow:0 0 4px #fff,0 0 9px #f5c9ff,0 0 15px #a9eaff!important;
+ pointer-events:none!important;animation:divaLauncherSparkle 1.8s ease-in-out infinite!important;
+}
+#diva-launcher.diva-launcher{font-weight:850!important;letter-spacing:.15px!important}
+#diva-launcher.diva-launcher:active{transform:scale(.96)!important}
+@keyframes divaLauncherShine{0%,15%{background-position:-130% 0}75%,100%{background-position:130% 0}}
+@keyframes divaLauncherSparkle{0%,100%{opacity:.45;transform:scale(.78) rotate(0)}50%{opacity:1;transform:scale(1.28) rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){#diva-launcher.diva-launcher:before,#diva-launcher.diva-launcher:after{animation:none!important}}
+</style>
