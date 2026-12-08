@@ -6224,48 +6224,55 @@ draw();
 
 <style id="brilha-fofo-keyboard-v1">
 @media(max-width:850px) and (pointer:coarse){
- body.brila-keyboard-open{--brilha-kb-h:252px}
- #brilhaVirtualKeyboard{position:fixed;left:0;right:0;bottom:0;z-index:2147483646;padding:8px 7px max(9px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#fff9fff2,#f6efffeF);border-top:1px solid #eadcf5;box-shadow:0 -8px 28px #55346b20;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:grid;gap:6px;touch-action:manipulation;user-select:none}
+ body.brilha-keyboard-open{--brilha-kb-h:286px}
+ #brilhaVirtualKeyboard{position:fixed;left:0;right:0;bottom:0;z-index:2147483646;padding:10px 8px max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,252,255,.97),rgba(242,235,255,.98));border-top:1px solid #eadcf5;border-radius:23px 23px 0 0;box-shadow:0 -12px 34px #55346b24,inset 0 1px 0 #fff;backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);display:grid;gap:7px;touch-action:manipulation;user-select:none;animation:brilhaKbRise .24s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes brilhaKbRise{from{transform:translateY(18px);opacity:.65}to{transform:translateY(0);opacity:1}}
  #brilhaVirtualKeyboard[hidden]{display:none!important}
- #brilhaVirtualKeyboard .bk-suggest{height:30px;display:flex;align-items:center;justify-content:center;gap:8px}
- #brilhaVirtualKeyboard .bk-suggest button{flex:1;min-width:0;background:#fff;border:1px solid #eee2f6;border-radius:12px;color:#79658c;font-size:12px;height:28px}
+ #brilhaVirtualKeyboard .bk-suggest{height:32px;display:flex;align-items:center;justify-content:center;gap:8px}
+ #brilhaVirtualKeyboard .bk-suggest button{flex:1;min-width:0;background:linear-gradient(145deg,#fff,#faf5ff);border:1px solid #eee2f6;border-radius:14px;color:#79658c;font-size:12px;height:30px;box-shadow:0 3px 0 #e7dced,0 5px 10px #76558c10;transition:transform .14s,box-shadow .14s}
  #brilhaVirtualKeyboard .bk-row{display:flex;justify-content:center;gap:5px}
- #brilhaVirtualKeyboard button{min-width:0;flex:1;height:42px;border-radius:11px;background:#fff;color:#493c59;border:1px solid #eee6f4;box-shadow:0 2px 0 #e8dced;font-size:17px;font-weight:600;padding:0 3px}
- #brilhaVirtualKeyboard button:active{transform:translateY(1px);background:#f6eaff}
- #brilhaVirtualKeyboard .bk-special{background:linear-gradient(135deg,#f4e8ff,#e9f7ff);color:#8055a8}
+ #brilhaVirtualKeyboard button{min-width:0;flex:1;height:44px;border-radius:13px;background:linear-gradient(145deg,#fff,#f9f5fc);color:#493c59;border:1px solid #fff;box-shadow:0 3px 0 #e3d8ec,0 5px 10px #76558c12,inset 0 1px 0 #fff;font-size:17px;font-weight:650;padding:0 3px;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+ #brilhaVirtualKeyboard button:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #e3d8ec,0 2px 5px #76558c12;filter:saturate(1.12)}
+ #brilhaVirtualKeyboard .bk-special{background:linear-gradient(145deg,#f5eaff,#e7f7ff);color:#8055a8;box-shadow:0 3px 0 #dfd2ed,0 5px 10px #76558c12}
  #brilhaVirtualKeyboard .bk-space{flex:4;font-size:13px;color:#82738f}
- #brilhaVirtualKeyboard .bk-enter{background:linear-gradient(100deg,#ffb5d0,#d8c2ff,#b9e9f4);color:#493c59}
+ #brilhaVirtualKeyboard .bk-enter{background:linear-gradient(120deg,#ffb5d0,#d8c2ff,#b9e9f4);color:#493c59;box-shadow:0 3px 0 #cdb8e4,0 6px 12px #9a72b52b}
  #brilhaVirtualKeyboard .bk-small{font-size:12px}
+ #brilhaVirtualKeyboard .bk-emoji-tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding:6px 2px 3px;max-height:104px;overflow:auto;border-radius:15px;background:#ffffffa8}
+ #brilhaVirtualKeyboard .bk-emoji-tray[hidden]{display:none!important}
+ #brilhaVirtualKeyboard .bk-emoji-tray button{height:34px;font-size:21px;border-radius:11px;background:#fff}
  .diva-backdrop.diva-keyboard-visible{height:calc(var(--diva-vv-height,100dvh))!important}
 }
 @media(min-width:851px),(pointer:fine){#brilhaVirtualKeyboard{display:none!important}}
 </style>
 <div id="brilhaVirtualKeyboard" hidden aria-label="Teclado Brilha" role="group">
- <div class="bk-suggest"><button type="button" data-action="emoji">😊</button><button type="button" data-action="suggest">✨ Brilhe do seu jeito ✨</button><button type="button" data-action="hide">⌄</button></div>
+ <div class="bk-suggest"><button type="button" data-action="emoji">😊 Emojis</button><button type="button" data-action="suggest">✨ Brilhe do seu jeito ✨</button><button type="button" data-action="hide">⌄</button></div>
+ <div class="bk-emoji-tray" hidden aria-label="Emojis"><button type="button" data-emoji="😊">😊</button><button type="button" data-emoji="😂">😂</button><button type="button" data-emoji="🥰">🥰</button><button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="😘">😘</button><button type="button" data-emoji="😭">😭</button><button type="button" data-emoji="🥹">🥹</button><button type="button" data-emoji="😎">😎</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="💕">💕</button><button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="🙌">🙌</button><button type="button" data-emoji="🫶">🫶</button><button type="button" data-emoji="💖">💖</button></div>
  <div class="bk-row" data-row="q"></div><div class="bk-row" data-row="a"></div><div class="bk-row" data-row="z"></div>
  <div class="bk-row"><button type="button" class="bk-special bk-small" data-action="mode">?123</button><button type="button" class="bk-special" data-key=",">,</button><button type="button" class="bk-space" data-action="space">Português · Brilha</button><button type="button" class="bk-special" data-key=".">.</button><button type="button" class="bk-special" data-action="backspace">⌫</button><button type="button" class="bk-enter" data-action="enter">↵</button></div>
 </div>
 <script id="brilha-fofo-keyboard-v1-script">
 (function(){
  const root=document.getElementById('brilhaVirtualKeyboard');if(!root)return;
+ const emojiTray=root.querySelector('.bk-emoji-tray');
  const rows={q:'qwertyuiop',a:'asdfghjkl',z:'zxcvbnm'};
  let target=null,mode='letters',shift=false;
  const mobile=()=>window.matchMedia('(max-width:850px) and (pointer:coarse)').matches;
  const eligible=e=>e&&e.matches&&(/^(textarea)$/i.test(e.tagName)||(/^(text|search|email|password|tel|url|number)$/i.test(e.type||'text')&&!['file','date','time','checkbox','radio','button','submit'].includes((e.type||'').toLowerCase())));
  function makeKeys(){Object.entries(rows).forEach(([name,letters])=>{const row=root.querySelector('[data-row="'+name+'"]');row.innerHTML='';Array.from(mode==='letters'?letters:'1234567890').slice(0,name==='q'?10:name==='a'?9:10).forEach(ch=>{const btn=document.createElement('button');btn.type='button';btn.textContent=shift?ch.toUpperCase():ch;btn.dataset.key=shift?ch.toUpperCase():ch;row.appendChild(btn)});});}
- function resizeDiva(open){const back=document.getElementById('divaBackdrop');if(!back)return;if(open&&target&&target.id==='divaQuestion'){back.classList.add('diva-keyboard-visible');const h=Math.max(190,window.innerHeight-(root.offsetHeight||252));back.style.setProperty('--diva-vv-top','0px');back.style.setProperty('--diva-vv-height',h+'px');back.style.top='0px';back.style.height=h+'px';back.style.bottom='auto';}else if(!open){back.classList.remove('diva-keyboard-visible');back.style.removeProperty('--diva-vv-top');back.style.removeProperty('--diva-vv-height');['top','height','bottom'].forEach(p=>back.style.removeProperty(p));}}
+ function resizeDiva(open){const back=document.getElementById('divaBackdrop');if(!back)return;if(open&&target&&target.id==='divaQuestion'){back.classList.add('diva-keyboard-visible');const h=Math.max(190,window.innerHeight-(root.offsetHeight||286));back.style.setProperty('--diva-vv-top','0px');back.style.setProperty('--diva-vv-height',h+'px');back.style.top='0px';back.style.height=h+'px';back.style.bottom='auto';}else if(!open){back.classList.remove('diva-keyboard-visible');back.style.removeProperty('--diva-vv-top');back.style.removeProperty('--diva-vv-height');['top','height','bottom'].forEach(p=>back.style.removeProperty(p));}}
  function show(el){if(!mobile()||!eligible(el))return;target=el;el.setAttribute('readonly','readonly');root.hidden=false;makeKeys();document.body.classList.add('brilha-keyboard-open');window.__brilhaKeyboardHeight=root.offsetHeight||252;resizeDiva(true);requestAnimationFrame(()=>{window.__brilhaKeyboardHeight=root.offsetHeight||252;resizeDiva(true)});}
  function hide(){root.hidden=true;document.body.classList.remove('brilha-keyboard-open');window.__brilhaKeyboardHeight=0;resizeDiva(false);if(target&&target.isConnected)target.blur();target=null;}
  function insert(value){if(!target||!target.isConnected)return;const el=target;const start=typeof el.selectionStart==='number'?el.selectionStart:el.value.length;const end=typeof el.selectionEnd==='number'?el.selectionEnd:el.value.length;const old=el.value||'';el.value=old.slice(0,start)+value+old.slice(end);const pos=start+value.length;try{el.setSelectionRange(pos,pos)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
  function backspace(){if(!target)return;const el=target;let a=el.selectionStart??el.value.length,b=el.selectionEnd??a;if(a===b&&a>0)a--;el.value=el.value.slice(0,a)+el.value.slice(b);try{el.setSelectionRange(a,a)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}));}
  root.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
  root.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const action=btn.dataset.action,key=btn.dataset.key;
+  if(btn.dataset.emoji){insert(btn.dataset.emoji);return}
   if(key){insert(key);if(shift){shift=false;makeKeys()}return}
   if(action==='space')insert(' ');
   else if(action==='backspace')backspace();
   else if(action==='hide')hide();
   else if(action==='enter'){if(target&&target.tagName==='TEXTAREA')insert('\n');else{target?.form?.requestSubmit?.();hide()}}
-  else if(action==='emoji')insert('😊');
+  else if(action==='emoji')emojiTray.hidden=!emojiTray.hidden;
   else if(action==='mode'){mode=mode==='letters'?'numbers':'letters';makeKeys()}
   else if(action==='suggest'){insert('✨')}
  });
