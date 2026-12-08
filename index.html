@@ -1608,20 +1608,39 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
 </style>
 
 <style id="brilha-diva-next-to-logo-v1">
-/* Atalho Diva: palavras alternadas com movimento suave, sem brilho */
+/* Atalho Diva: símbolo holográfico colorido e palavras centralizadas na caixa */
 .brand-logo{display:flex!important;align-items:center!important;gap:10px!important}
 .brand-logo .diva-logo-launcher{
- position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
- flex:0 0 auto!important;width:96px!important;min-width:96px!important;height:36px!important;padding:0 9px!important;
- border:1px solid #d8dce5!important;border-radius:10px!important;
- color:#4b4560!important;font-size:12px!important;font-weight:700!important;line-height:1!important;
- background:#f2f3f7!important;box-shadow:none!important;text-shadow:none!important;
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;width:96px!important;min-width:96px!important;height:36px!important;padding:0 8px!important;
+ border:1.5px solid transparent!important;border-radius:12px!important;
+ color:#514365!important;font-size:12px!important;font-weight:800!important;line-height:1!important;
+ background:linear-gradient(145deg,#fff 0%,#fbf5ff 52%,#f0fbff 100%) padding-box,
+ linear-gradient(115deg,#ff9bcf,#ffc86b,#9cdb9a,#69cde0,#9b83f2,#e18bd0) border-box!important;
+ box-shadow:0 3px 10px rgba(135,91,173,.13),inset 0 1px 0 #fff!important;
  cursor:pointer!important;flex-shrink:0!important;overflow:hidden!important;
 }
-.brand-logo .diva-logo-launcher:before,.brand-logo .diva-logo-launcher:after{content:none!important;display:none!important;animation:none!important}
-.brand-logo .diva-mark{display:inline-block!important;font-size:16px!important;line-height:1!important;color:#7762a5!important;animation:divaMarkFloat 2.4s ease-in-out infinite!important}
-.brand-logo .diva-word-cycle{position:relative!important;display:inline-block!important;width:54px!important;height:15px!important;overflow:hidden!important}
-.brand-logo .diva-word-cycle>span{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;opacity:0;transform:translateY(8px);animation:divaWordCycle 6s ease-in-out infinite both!important}
+.brand-logo .diva-logo-launcher:before{content:""!important;display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;border-radius:inherit!important;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.9) 48%,transparent 70%)!important;background-size:220% 100%!important;animation:divaButtonShine 3.4s ease-in-out infinite!important}
+.brand-logo .diva-logo-launcher:after{content:none!important;display:none!important}
+.brand-logo .diva-mark{
+ position:absolute!important;left:9px!important;top:50%!important;display:inline-block!important;
+ font-size:19px!important;font-weight:900!important;line-height:1!important;
+ background:linear-gradient(145deg,#ff7fb9 4%,#ffbd58 27%,#83cf9b 48%,#51c8e0 68%,#9a70e9 88%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px rgba(177,117,235,.72)) drop-shadow(0 1px 2px rgba(91,170,210,.45))!important;
+ transform:translateY(-50%)!important;animation:divaMarkFloat 2.4s ease-in-out infinite!important;
+}
+.brand-logo .diva-word-cycle{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:inline-block!important;width:58px!important;height:15px!important;overflow:hidden!important;
+ transform:translate(-50%,-50%)!important;text-align:center!important;
+}
+.brand-logo .diva-word-cycle>span{
+ position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;text-align:center!important;white-space:nowrap!important;
+ opacity:0;transform:translateY(8px);animation:divaWordCycle 6s ease-in-out infinite both!important;
+}
 .brand-logo .diva-word-cycle>span:nth-child(1){animation-delay:0s!important}
 .brand-logo .diva-word-cycle>span:nth-child(2){animation-delay:2s!important}
 .brand-logo .diva-word-cycle>span:nth-child(3){animation-delay:4s!important}
@@ -1633,7 +1652,8 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
  10%,25%{opacity:1;transform:translateY(0)}
  31%,100%{opacity:0;transform:translateY(-8px)}
 }
-@keyframes divaMarkFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(12deg)}}
+@keyframes divaMarkFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -2px;rotate:12deg}}
+@keyframes divaButtonShine{0%,15%{background-position:-130% 0}75%,100%{background-position:130% 0}}
 @media(max-width:850px){
  .topbar .brand-header{display:flex!important;align-items:center!important;gap:9px!important}
  .topbar .brand-header img{width:clamp(105px,36vw,158px)!important}
@@ -1641,10 +1661,12 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
 @media(max-width:420px){
  .brand-header{gap:7px!important}
  .brand-header img{width:clamp(92px,27vw,120px)!important}
- .brand-logo .diva-logo-launcher{width:88px!important;min-width:88px!important;height:33px!important;padding:0 7px!important;gap:5px!important}
- .brand-logo .diva-word-cycle{width:50px!important}
+ .brand-logo .diva-logo-launcher{width:88px!important;min-width:88px!important;height:33px!important;padding:0 7px!important}
+ .brand-logo .diva-mark{left:7px!important;font-size:17px!important}
+ .brand-logo .diva-word-cycle{width:54px!important}
 }
 @media(prefers-reduced-motion:reduce){
+ .brand-logo .diva-logo-launcher:before{animation:none!important}
  .brand-logo .diva-mark,.brand-logo .diva-word-cycle>span{animation:none!important}
  .brand-logo .diva-word-cycle>span:first-child{opacity:1!important;transform:none!important}
  .brand-logo .diva-word-cycle>span:not(:first-child){display:none!important}
