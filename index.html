@@ -6190,3 +6190,66 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
   .mobile-nav{padding-left:0!important;padding-right:12px!important}
 }
 </style>
+
+
+<style id="brilha-diva-luminous-box-v1">
+/* Acabamento reluzente do Diva — apenas visual, sem alterar estrutura ou funcionamento */
+.diva-panel{
+ position:relative!important;isolation:isolate!important;
+ border:1.5px solid transparent!important;
+ background:
+   linear-gradient(155deg,rgba(255,255,255,.98),rgba(250,245,255,.97) 48%,rgba(242,250,255,.98)) padding-box,
+   linear-gradient(125deg,#fff 0%,#e9c9ff 18%,#fff 32%,#f5bde5 52%,#bdeeff 74%,#fff 100%) border-box!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.82),0 8px 28px rgba(139,91,190,.18),0 0 24px rgba(209,151,255,.28),0 22px 70px rgba(28,18,53,.30)!important;
+}
+.diva-panel:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.98),transparent 34%),radial-gradient(ellipse at 100% 8%,rgba(228,190,255,.22),transparent 38%),linear-gradient(120deg,transparent 25%,rgba(255,255,255,.52) 48%,transparent 66%);
+ background-size:auto,auto,220% 100%;animation:divaLuminousSweep 7s ease-in-out infinite;
+}
+.diva-head{
+ border-bottom:1px solid rgba(205,177,229,.48)!important;
+ box-shadow:0 1px 0 rgba(255,255,255,.9)!important;
+}
+.diva-mark{
+ border:1px solid rgba(255,255,255,.85)!important;
+ box-shadow:0 3px 12px rgba(141,91,224,.28),inset 0 1px 4px rgba(255,255,255,.65)!important;
+}
+.diva-chat-message.assistant{
+ border:1px solid rgba(222,203,241,.72)!important;
+ background:linear-gradient(145deg,#fff 0%,#f8f0ff 65%,#f1faff 100%)!important;
+ box-shadow:0 3px 12px rgba(123,85,157,.09),inset 0 1px 0 #fff!important;
+}
+.diva-chat-message.user{
+ border:1px solid rgba(255,255,255,.55)!important;
+ background:linear-gradient(120deg,#9360e8,#c879d8 58%,#72c9df)!important;
+ box-shadow:0 4px 14px rgba(143,91,204,.24),inset 0 1px 0 rgba(255,255,255,.38)!important;
+}
+#divaChatForm.diva-chat-form{
+ border-top:1px solid rgba(211,190,232,.55)!important;
+ background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(250,246,255,.96),rgba(244,251,255,.96))!important;
+}
+#divaChatForm #divaQuestion{
+ border:1.5px solid #d8c1ec!important;
+ background:linear-gradient(145deg,#fff,#fcf8ff)!important;
+ box-shadow:inset 0 1px 3px rgba(116,75,150,.06),0 2px 9px rgba(133,93,169,.09)!important;
+}
+#divaChatForm #divaQuestion:focus{
+ border-color:#b47be5!important;
+ box-shadow:0 0 0 3px rgba(177,123,229,.16),0 0 14px rgba(208,157,255,.25)!important;
+}
+#divaChatForm button[type="submit"]{
+ background:linear-gradient(115deg,#8754dc,#c36ed1 55%,#61bfd8)!important;
+ box-shadow:0 4px 12px rgba(139,87,199,.25),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+#divaSuggestions .diva-topic-chips button{
+ border-color:rgba(220,199,239,.8)!important;
+ background:linear-gradient(145deg,#fff,#faf5ff 70%,#f3fbff)!important;
+ box-shadow:0 2px 7px rgba(131,91,164,.08),inset 0 1px 0 #fff!important;
+}
+@keyframes divaLuminousSweep{
+ 0%,100%{background-position:0 0,100% 0,-120% 0}
+ 50%{background-position:0 0,100% 0,120% 0}
+}
+@media(prefers-reduced-motion:reduce){.diva-panel:before{animation:none!important}}
+</style>
