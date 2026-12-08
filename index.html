@@ -1608,46 +1608,30 @@ body.brila-keyboard-active{--brilha-keyboard-height:270px}
 </style>
 
 <style id="brilha-diva-next-to-logo-v1">
-/* Atalho do Diva ao lado da marca Brilha */
+/* Atalho simples do Diva ao lado da marca Brilha, sem brilho ou animação */
 .brand-logo{display:flex!important;align-items:center!important;gap:10px!important}
 .brand-logo .diva-logo-launcher{
- position:relative!important;isolation:isolate!important;overflow:hidden!important;
- display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:0 0 auto!important;
- width:auto!important;min-width:70px!important;height:36px!important;padding:0 12px!important;
- border:1.5px solid #fff!important;border-radius:50%!important;
- color:#fff!important;font-size:22px!important;font-weight:900!important;line-height:1!important;
- background:linear-gradient(135deg,#8650d8,#d66acb 58%,#55c4df)!important;
- box-shadow:0 0 0 2px #d9b5f477,0 0 13px #c78cf4a8,0 3px 10px #7550a044,inset 0 1px 0 #ffffffb8!important;
- cursor:pointer!important;flex-shrink:0!important;
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ flex:0 0 auto!important;width:auto!important;min-width:70px!important;height:34px!important;padding:0 11px!important;
+ border:1px solid #d8dce5!important;border-radius:10px!important;
+ color:#4b4560!important;font-size:13px!important;font-weight:700!important;line-height:1!important;
+ background:#f2f3f7!important;box-shadow:none!important;text-shadow:none!important;
+ cursor:pointer!important;flex-shrink:0!important;overflow:hidden!important;
 }
-.brand-logo .diva-logo-launcher:before{
- content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;pointer-events:none!important;
- background:linear-gradient(110deg,transparent 25%,#ffffffee 49%,#ffffff20 56%,transparent 72%)!important;
- background-size:230% 100%!important;background-position:-130% 0!important;
- animation:divaLogoShine 3s ease-in-out infinite!important;
-}
-.brand-logo .diva-logo-launcher:after{
- content:"✧"!important;position:absolute!important;right:3px!important;top:1px!important;
- color:#fff!important;font-size:10px!important;text-shadow:0 0 5px #fff,0 0 9px #f0baff!important;
- animation:divaLogoTwinkle 1.8s ease-in-out infinite!important;pointer-events:none!important;
-}
-.brand-header{width:auto!important;max-width:100%!important}
-.brand-header img{width:clamp(105px,36vw,170px)!important;max-width:calc(100% - 46px)!important}
+.brand-logo .diva-logo-launcher:before,.brand-logo .diva-logo-launcher:after{content:none!important;display:none!important;animation:none!important}
+.brand-header{width:auto!important;max-width:100%!important;gap:9px!important}
+.brand-header img{width:clamp(105px,18vw,142px)!important;max-height:46px!important}
 .side>.brand-logo img{width:min(100%,180px)!important}
-@keyframes divaLogoShine{0%,15%{background-position:-130% 0}75%,100%{background-position:130% 0}}
-@keyframes divaLogoTwinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-@media(max-width:850px){.topbar .brand-header{display:flex!important;align-items:center!important;gap:9px!important}.topbar .brand-header img{width:clamp(105px,36vw,158px)!important}}
-@media(prefers-reduced-motion:reduce){.brand-logo .diva-logo-launcher:before,.brand-logo .diva-logo-launcher:after{animation:none!important}}
-
-/* Campo compacto identificado do Diva junto ao logo */
-.brand-header{width:auto!important;gap:9px!important}
-.brand-header img{width:clamp(105px,18vw,142px)!important;max-height:46px}
-.brand-logo .diva-logo-launcher span:last-child{font-size:12px!important;letter-spacing:.2px!important;font-weight:800!important}
-.brand-logo .diva-logo-launcher span:first-child{font-size:17px!important;line-height:1!important}
+.brand-logo .diva-logo-launcher span:last-child{font-size:12px!important;letter-spacing:0!important;font-weight:700!important}
+.brand-logo .diva-logo-launcher span:first-child{font-size:15px!important;line-height:1!important;color:#7762a5!important}
+@media(max-width:850px){
+ .topbar .brand-header{display:flex!important;align-items:center!important;gap:9px!important}
+ .topbar .brand-header img{width:clamp(105px,36vw,158px)!important}
+}
 @media(max-width:420px){
  .brand-header{gap:7px!important}
  .brand-header img{width:clamp(92px,27vw,120px)!important}
- .brand-logo .diva-logo-launcher{min-width:64px!important;height:33px!important;padding:0 9px!important;gap:5px!important}
+ .brand-logo .diva-logo-launcher{min-width:64px!important;height:32px!important;padding:0 9px!important;gap:5px!important}
 }
 </style>
 </head>
