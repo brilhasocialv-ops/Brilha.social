@@ -180,7 +180,10 @@ Deno.serve(async req => {
   if (action === "history") {
    const decision = String(body.decision || "");
    if (!["content_removed", "no_violation"].includes(decision)) return reply({ error: "Histórico inválido" }, 400);
-   const { data, error } = await db.from("content_reports").select("*").eq("decision", decision).order("reviewed_at", { ascending: false }).limit(300);
+   const historyQuery = decision === "content_removed"
+    ? db.from("content_reports").select("*").in("decision", ["content_removed", "warning", "temporary_ban", "account_terminated"])
+    : db.from("content_reports").select("*").eq("decision", "no_violation");
+   const { data, error } = await historyQuery.order("reviewed_at", { ascending: false }).limit(300);
    if (error) throw error;
    const history = await Promise.all((data || []).map(async report => ({ ...report, content: await getReportContent(report) })));
    return reply({ history });
@@ -252,13 +255,13 @@ Deno.serve(async req => {
      const { error: banError } = await db.auth.admin.updateUserById(ownerId, { ban_duration: String(days * 24) + "h" });
      if (banError) throw banError;
     }
+    const { data: authData } = await db.auth.admin.getUserById(ownerId);
+    const email = authData?.user?.email, key = Deno.env.get("RESEND_API_KEY");
+    if (email && key && (decision === "temporary_ban" || decision === "account_terminated")) {
+     const mail = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ from: Deno.env.get("REPORT_FROM_EMAIL") || "Brilha Social <onboarding@resend.dev>", to: [email], subject: "Aviso importante — Brilha Social", text: notice }) });
+     if (!mail.ok) console.error("Moderation email failed:", await mail.text());
+    }
     if (decision === "account_terminated") {
-     const { data: authData } = await db.auth.admin.getUserById(ownerId);
-     const email = authData?.user?.email, key = Deno.env.get("RESEND_API_KEY");
-     if (email && key) {
-      const mail = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ from: Deno.env.get("REPORT_FROM_EMAIL") || "Brilha Social <onboarding@resend.dev>", to: [email], subject: "Aviso importante — Brilha Social", text: notice }) });
-      if (!mail.ok) console.error("Moderation email failed:", await mail.text());
-     }
      const { error: terminationError } = await db.rpc("brila_terminate_user", { p_user_id: ownerId, p_report_id: report_id, p_created_by: user.id, p_reason: note });
      if (terminationError) throw terminationError;
     } else {
