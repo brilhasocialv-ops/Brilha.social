@@ -2920,6 +2920,69 @@ if ("serviceWorker" in navigator) {
  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
+
+<style id="brilha-diva-keyboard-anchor-v9">
+/* Campo de mensagem sempre preso à base do painel, com o painel ancorado na área visível acima do teclado */
+.diva-backdrop.diva-keyboard-visible{position:fixed!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow:hidden!important;box-sizing:border-box!important}
+.diva-backdrop.diva-keyboard-visible .diva-panel{display:flex!important;flex-direction:column!important;position:relative!important;inset:auto!important;flex:0 1 auto!important;margin:0 auto 6px!important;transform:none!important;max-height:calc(var(--diva-visible-height, 100dvh) - 12px)!important;height:min(42dvh,300px)!important;min-height:180px!important;overflow:hidden!important}
+.diva-backdrop.diva-keyboard-visible #divaChatView{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
+.diva-backdrop.diva-keyboard-visible #divaChatView .diva-chat-log{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+.diva-backdrop.diva-keyboard-visible #divaChatForm.diva-chat-form{position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;flex-shrink:0!important;width:100%!important;margin-top:auto!important;background:#fff!important}
+</style>
+<script id="brilha-diva-keyboard-anchor-v9-script">
+(function(){
+ let frame=0, focusTimer=[];
+ const mobile=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
+ function sync(){
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{
+   const backdrop=document.getElementById('divaBackdrop')||document.querySelector('.diva-backdrop');
+   if(!backdrop)return;
+   const input=backdrop.querySelector('#divaQuestion');
+   const focused=!!input&&document.activeElement===input;
+   const vv=window.visualViewport;
+   const visibleTop=vv?Math.max(0,Math.round(vv.offsetTop||0)):0;
+   const visibleHeight=vv?Math.round(vv.height):window.innerHeight;
+   const virtualRect=navigator.virtualKeyboard&&navigator.virtualKeyboard.boundingRect;
+   let keyboardInset=virtualRect&&virtualRect.height>100?Math.round(virtualRect.height):Math.max(0,Math.round(window.innerHeight-(visibleTop+visibleHeight)));
+   const viewportReportsKeyboard=keyboardInset>100||visibleHeight<window.innerHeight-100;
+   if(focused&&mobile()&&!viewportReportsKeyboard)keyboardInset=Math.min(320,Math.round(window.innerHeight*.40));
+   const keyboardOpen=focused&&(viewportReportsKeyboard||(mobile()&&keyboardInset>100));
+   const panel=backdrop.querySelector('.diva-panel');
+   if(keyboardOpen){
+    const usableHeight=Math.max(180,visibleHeight);
+    backdrop.classList.add('diva-keyboard-visible');
+    backdrop.style.setProperty('top',visibleTop+'px','important');
+    backdrop.style.setProperty('height',usableHeight+'px','important');
+    backdrop.style.setProperty('bottom','auto','important');
+    backdrop.style.setProperty('left','0','important');
+    backdrop.style.setProperty('right','0','important');
+    backdrop.style.setProperty('--diva-visible-height',usableHeight+'px');
+    if(panel){panel.style.setProperty('max-height',Math.max(180,usableHeight-12)+'px','important');}
+    const log=backdrop.querySelector('#divaChatLog');
+    if(log)log.scrollTop=log.scrollHeight;
+   }else{
+    backdrop.classList.remove('diva-keyboard-visible');
+    ['top','height','bottom','left','right','--diva-visible-height'].forEach(k=>backdrop.style.removeProperty(k));
+    if(panel)panel.style.removeProperty('max-height');
+   }
+  });
+ }
+ function onFocus(){
+  focusTimer.forEach(clearTimeout);focusTimer=[];
+  [60,140,260,420,650].forEach(ms=>focusTimer.push(setTimeout(sync,ms)));
+ }
+ document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='divaQuestion')onFocus()},true);
+ document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='divaQuestion')setTimeout(sync,180)},true);
+ window.visualViewport&&window.visualViewport.addEventListener('resize',sync);
+ window.visualViewport&&window.visualViewport.addEventListener('scroll',sync);
+ window.addEventListener('resize',sync);
+ window.addEventListener('orientationchange',()=>setTimeout(sync,250));
+ if(navigator.virtualKeyboard)navigator.virtualKeyboard.addEventListener('geometrychange',sync);
+ const observer=new MutationObserver(()=>{if(document.getElementById('divaBackdrop'))sync()});
+ observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
 
 <style>
