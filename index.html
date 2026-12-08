@@ -6253,3 +6253,69 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 }
 @media(prefers-reduced-motion:reduce){.diva-panel:before{animation:none!important}}
 </style>
+
+
+<style id="brilha-diva-luminous-box-v2">
+/* Diva: acabamento de brilho evidente, com borda holográfica e reflexo em movimento */
+#diva-report-layer .diva-panel{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:2px solid #e4c0ff!important;border-radius:24px!important;
+ background:linear-gradient(145deg,#ffffff 0%,#fff7ff 34%,#f5f0ff 64%,#effaff 100%)!important;
+ box-shadow:0 0 0 2px rgba(255,255,255,.96),0 0 0 4px rgba(214,169,255,.48),0 0 18px 5px rgba(205,142,255,.62),0 0 34px 8px rgba(130,207,255,.34),0 24px 70px rgba(28,18,53,.34)!important;
+}
+#diva-report-layer .diva-panel:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+ display:block!important;pointer-events:none!important;border-radius:inherit!important;
+ background:linear-gradient(112deg,transparent 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.82) 46%,rgba(238,211,255,.34) 52%,transparent 72%)!important;
+ background-size:230% 100%!important;background-position:-130% 0!important;
+ animation:divaBrightSweep 3.8s ease-in-out infinite!important;
+}
+#diva-report-layer .diva-panel:after{
+ content:"✦"!important;position:absolute!important;top:13px!important;right:17px!important;z-index:3!important;
+ color:#c78bea!important;font-size:17px!important;line-height:1!important;
+ text-shadow:0 0 5px #fff,0 0 10px #d8a4ff,0 0 18px #b5eaff!important;
+ pointer-events:none!important;animation:divaSparkle 2.2s ease-in-out infinite!important;
+}
+#diva-report-layer .diva-panel>*{position:relative!important;z-index:2!important}
+#diva-report-layer .diva-head{
+ border-bottom:1px solid rgba(190,145,225,.55)!important;
+ box-shadow:0 2px 12px rgba(199,155,236,.13)!important;
+}
+#diva-report-layer .diva-mark{
+ border:1px solid rgba(255,255,255,.95)!important;
+ box-shadow:0 0 0 2px rgba(219,178,255,.45),0 0 16px rgba(186,126,237,.62),inset 0 1px 5px rgba(255,255,255,.8)!important;
+}
+#diva-report-layer .diva-chat-message.assistant{
+ border:1px solid #e4d2f5!important;
+ background:linear-gradient(135deg,#fff 0%,#fbf3ff 72%,#f0faff 100%)!important;
+ box-shadow:0 4px 14px rgba(139,91,190,.14),inset 0 1px 0 #fff!important;
+}
+#diva-report-layer .diva-chat-message.user{
+ border:1px solid rgba(255,255,255,.72)!important;
+ background:linear-gradient(115deg,#8754dc 0%,#c36ed1 54%,#61bfd8 100%)!important;
+ box-shadow:0 5px 16px rgba(139,87,199,.32),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+#diva-report-layer #divaChatForm.diva-chat-form{
+ border-top:1px solid rgba(198,165,226,.55)!important;
+ background:linear-gradient(90deg,#fff 0%,#fbf5ff 52%,#f1faff 100%)!important;
+}
+#diva-report-layer #divaChatForm #divaQuestion{
+ border:1.5px solid #d4b3f1!important;background:#fff!important;
+ box-shadow:0 0 0 2px rgba(218,183,246,.18),0 3px 12px rgba(147,101,188,.14)!important;
+}
+#diva-report-layer #divaChatForm #divaQuestion:focus{
+ border-color:#a96cde!important;box-shadow:0 0 0 3px rgba(177,123,229,.2),0 0 18px rgba(208,157,255,.42)!important;
+}
+#diva-report-layer #divaChatForm button[type="submit"]{
+ background:linear-gradient(115deg,#8754dc,#c36ed1 55%,#61bfd8)!important;
+ box-shadow:0 4px 14px rgba(139,87,199,.38),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+#diva-report-layer #divaSuggestions .diva-topic-chips button{
+ border:1px solid #e2c9f5!important;
+ background:linear-gradient(145deg,#fff,#f8efff 72%,#effaff)!important;
+ box-shadow:0 3px 9px rgba(131,91,164,.14),inset 0 1px 0 #fff!important;
+}
+@keyframes divaBrightSweep{0%,12%{background-position:-130% 0}72%,100%{background-position:130% 0}}
+@keyframes divaSparkle{0%,100%{opacity:.5;transform:scale(.82) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){#diva-report-layer .diva-panel:before,#diva-report-layer .diva-panel:after{animation:none!important}}
+</style>
