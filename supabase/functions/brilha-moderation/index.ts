@@ -18,6 +18,43 @@ function assess(text: string) {
  const flags = patterns.filter(([, re]) => re.test(text)).map(([category,, confidence]) => ({ category, confidence }));
  return { flags, risk: flags.some(x => x.confidence >= .9) ? "urgent" : flags.length ? "elevated" : "normal" };
 }
+async function getReportContent(report: any) {
+ const id = String(report.target_id || "");
+ let content: any = null;
+ let ownerId: string | null = report.reported_user_id || null;
+ if (report.target_type === "post") {
+  const { data, error } = await db.from("posts").select("id,user_id,image_url,caption,media_type").eq("id", id).maybeSingle();
+  if (error) throw error;
+  content = data ? { image_url: data.image_url, caption: data.caption, media_type: data.media_type } : null;
+  ownerId = data?.user_id || ownerId;
+ } else if (report.target_type === "story") {
+  const { data, error } = await db.from("stories").select("id,user_id,image_url,video_url,caption").eq("id", id).maybeSingle();
+  if (error) throw error;
+  content = data ? { image_url: data.image_url, video_url: data.video_url, caption: data.caption } : null;
+  ownerId = data?.user_id || ownerId;
+ } else if (report.target_type === "comment") {
+  const { data, error } = await db.from("comments").select("id,user_id,body").eq("id", id).maybeSingle();
+  if (error) throw error;
+  content = data ? { body: data.body } : null;
+  ownerId = data?.user_id || ownerId;
+ } else if (report.target_type === "message") {
+  const { data, error } = await db.from("messages").select("id,sender_id,body").eq("id", id).maybeSingle();
+  if (error) throw error;
+  content = data ? { body: data.body } : null;
+  ownerId = data?.sender_id || ownerId;
+ } else if (report.target_type === "profile") {
+  const { data, error } = await db.from("profiles").select("id,username,display_name,bio,avatar_url").eq("id", id).maybeSingle();
+  if (error) throw error;
+  content = data ? { bio: data.bio, image_url: data.avatar_url } : null;
+  ownerId = data?.id || ownerId;
+ }
+ if (ownerId) {
+  const { data: author, error } = await db.from("profiles").select("username,display_name").eq("id", ownerId).maybeSingle();
+  if (error) throw error;
+  if (content) content.author = author || null;
+ }
+ return content;
+}
 async function getUser(req: Request) {
  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
  if (!token) return null;
@@ -25,7 +62,7 @@ async function getUser(req: Request) {
  return error ? null : data.user;
 }
 async function isModerator(user: any) {
- return ["admin", "moderator"].includes(String(user?.app_metadata?.role || ""));
+ return user?.id === "f3299334-e7ad-4f09-b20a-29c65cc9d893" && String(user?.email || "").toLowerCase() === "viniciusbuenorodriguez@gmail.com";
 }
 async function sendReportEmail(report: any, reporterEmail: string | null) {
  const key = Deno.env.get("RESEND_API_KEY");
@@ -135,7 +172,7 @@ Deno.serve(async req => {
    ]);
    if (reportsResult.error) throw reportsResult.error;
    if (appealsResult.error) throw appealsResult.error;
-   return reply({ reports: reportsResult.data || [], appeals: appealsResult.data || [] });
+   const reports = await Promise.all((reportsResult.data || []).map(async report => ({ ...report, content: await getReportContent(report) })));\n   return reply({ reports, appeals: appealsResult.data || [] });
   }
   if (action === "review_appeal") {
    const appeal_id = String(body.appeal_id || "");
@@ -167,7 +204,7 @@ Deno.serve(async req => {
    if (fetchError) throw fetchError;
    const { data, error } = await db.from("content_reports").update({ status: decision === "no_violation" ? "dismissed" : "actioned", decision, decision_note: String(body.note || "").slice(0,2000), reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq("id", report_id).select("*").single();
    if (error) throw error;
-   if (decision === "content_removed") {
+   if (decision === "content_removed" || decision === "account_terminated") {
     const table = report.target_type === "post" ? "posts" : report.target_type === "story" ? "stories" : report.target_type === "comment" ? "comments" : report.target_type === "message" ? "messages" : null;
     if (table) {
      const { error: removeError } = await db.from(table).delete().eq("id", report.target_id);
