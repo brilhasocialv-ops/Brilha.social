@@ -232,11 +232,7 @@ Deno.serve(async req => {
     else if (period === "three_months") days = 90;
     else return reply({ error: "Escolha 1 semana ou 3 meses." }, 400);
    }
-   const { data: updated, error } = await db.from("content_reports").update({
-    status: decision === "no_violation" ? "dismissed" : "actioned", decision, decision_note: note || null,
-    reviewed_by: user.id, reviewed_at: new Date().toISOString()
-   }).eq("id", report_id).select("*").single();
-   if (error) throw error;
+   let updated: any = null;
    const ownerId = report.reported_user_id || null;
    const heading = decision === "content_removed" ? "Sua publicação foi removida" : decision === "warning" ? "Aviso de moderação" : decision === "temporary_ban" ? "Suspensão temporária da conta" : decision === "account_terminated" ? "Encerramento permanente da conta" : "";
    const durationText = days === 7 ? "1 semana" : days === 90 ? "3 meses" : "";
@@ -269,6 +265,16 @@ Deno.serve(async req => {
      if (notificationError) throw notificationError;
     }
    }
+   // A denúncia só sai da fila depois que todas as etapas da decisão forem concluídas.
+   const { data: finalizedReport, error: finalizeError } = await db.from("content_reports").update({
+    status: decision === "no_violation" ? "dismissed" : "actioned",
+    decision,
+    decision_note: note || null,
+    reviewed_by: user.id,
+    reviewed_at: new Date().toISOString()
+   }).eq("id", report_id).eq("status", "pending").select("*").single();
+   if (finalizeError) throw finalizeError;
+   updated = finalizedReport;
    return reply({ report: updated, note: "Decisão registrada e aviso encaminhado quando aplicável." });
   }
   return reply({ error: "Ação inválida" }, 400);
