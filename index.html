@@ -2609,6 +2609,65 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 @media(prefers-reduced-motion:reduce){.espiar-planet-screen,.espiar-planet-panel:before,.espiar-unicorn-head{animation:none!important}}
 </style>
 
+
+<style id="brilha-espiar-photos-compact-layout-v1">
+/* Fotos reais nas sugestões iniciais */
+.espiar-new-profiles-home .espiar-new-profile-photo{
+ display:grid!important;place-items:center!important;flex:0 0 42px!important;
+ width:42px!important;height:42px!important;padding:0!important;overflow:hidden!important;
+ border:2px solid #fff!important;border-radius:50%!important;
+ background:linear-gradient(135deg,#ffd8eb,#e5d9ff)!important;
+ box-shadow:0 0 0 2px #f4c5e1,0 3px 9px #b98bb533!important;
+ color:#8b5b9f!important;font-size:12px!important;font-weight:900!important;
+}
+.espiar-new-profiles-home .espiar-new-profile-photo img{
+ display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+ margin:0!important;object-fit:cover!important;border:0!important;border-radius:50%!important;
+}
+.espiar-new-profiles-home .espiar-new-profile-photo span{font-size:12px!important}
+/* Universo mais enxuto, com rolagem interna quando houver muitos perfis */
+#espiarPlanetScreen.espiar-planet-screen{padding:10px!important;align-items:center!important}
+#espiarPlanetScreen .espiar-planet-panel{
+ width:min(100%,460px)!important;min-height:0!important;max-height:calc(100dvh - 20px)!important;
+ padding:13px!important;border-radius:23px!important;overflow-y:auto!important;
+}
+#espiarPlanetScreen .espiar-planet-panel>header{gap:8px!important;margin-bottom:4px!important}
+#espiarPlanetScreen .espiar-planet-panel>header b{font-size:18px!important}
+#espiarPlanetScreen .espiar-planet-panel>header small{font-size:10px!important}
+#espiarPlanetScreen .espiar-paradise-scene{
+ min-height:0!important;margin:9px 0!important;padding:10px 9px 13px!important;
+ border-radius:18px!important;
+}
+#espiarPlanetScreen .espiar-paradise-rainbow{width:220px!important;height:110px!important;top:10px!important;border-width:10px!important}
+#espiarPlanetScreen .espiar-paradise-title{margin:82px 0 10px!important;font-size:12px!important}
+#espiarPlanetScreen .espiar-paradise-profiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#espiarPlanetScreen .espiar-paradise-person{
+ padding:8px 6px!important;border-radius:15px!important;min-width:0!important;
+}
+#espiarPlanetScreen .espiar-unicorn-head{
+ width:68px!important;height:68px!important;margin:0 auto 5px!important;
+ transform:scale(.96)!important;
+}
+#espiarPlanetScreen .espiar-unicorn-head:after{top:17px!important;height:45px!important}
+#espiarPlanetScreen .espiar-unicorn-face{top:21px!important;width:37px!important;height:37px!important}
+#espiarPlanetScreen .espiar-unicorn-face img{
+ display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+ margin:0!important;padding:0!important;object-fit:cover!important;border:0!important;
+ border-radius:50%!important;box-shadow:none!important;
+}
+#espiarPlanetScreen .espiar-paradise-person b{font-size:11px!important}
+#espiarPlanetScreen .espiar-paradise-person small{font-size:9px!important;margin:1px 0 6px!important}
+#espiarPlanetScreen .espiar-paradise-person>button:last-child{padding:6px 11px!important;font-size:10px!important}
+#espiarPlanetScreen .espiar-planet-hint{font-size:10px!important;margin:0 0 8px!important}
+#espiarPlanetScreen .espiar-planet-back{padding:9px 14px!important;font-size:12px!important}
+@media(max-width:390px){
+ #espiarPlanetScreen.espiar-planet-screen{padding:7px!important}
+ #espiarPlanetScreen .espiar-planet-panel{max-height:calc(100dvh - 14px)!important;padding:10px!important}
+ #espiarPlanetScreen .espiar-paradise-profiles{gap:6px!important}
+ #espiarPlanetScreen .espiar-paradise-person{padding:7px 4px!important}
+}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -2790,7 +2849,7 @@ function explorePage(){
    const tagStrip='';
   const suggested=(state.users||[]).filter(u=>u.id!==state.current&&!(state.follows||[]).includes(state.current+'>'+u.id)&&!(state.blocks||[]).includes(u.id)).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
   const suggestedPreview=suggested.slice(0,3);
-  const suggestedCards=suggestedPreview.length?suggestedPreview.map(u=>'<article class="espiar-new-profile">'+'<span class="espiar-unicorn-head" aria-hidden="true">🦄</span>'+'<button type="button" onclick="openPublicProfile(\''+u.id+'\')"><b>'+esc(u.name)+'</b><small>@'+esc(u.username||exploreHandle(u))+'</small></button><button type="button" class="espiar-follow-mini" onclick="followUser(\''+u.id+'\')">Seguir</button></article>').join(''):'<small>Novas divas aparecerão aqui conforme entrarem na comunidade. ✨</small>';
+  const suggestedCards=suggestedPreview.length?suggestedPreview.map(u=>'<article class="espiar-new-profile">'+'<button type="button" class="espiar-new-profile-photo" onclick="openPublicProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="Foto de '+esc(u.name)+'">':'<span>'+esc(initials(u.name))+'</span>')+'</button>'+'<button type="button" onclick="openPublicProfile(\''+u.id+'\')"><b>'+esc(u.name)+'</b><small>@'+esc(u.username||exploreHandle(u))+'</small></button><button type="button" class="espiar-follow-mini" onclick="followUser(\''+u.id+'\')">Seguir</button></article>').join(''):'<small>Novas divas aparecerão aqui conforme entrarem na comunidade. ✨</small>';
   const suggestedSection='<section class="espiar-new-profiles espiar-new-profiles-home"><div class="espiar-new-profiles-heading"><b>Novos perfis para conhecer 🌈</b><small>Três pessoas que você ainda não segue</small></div><div class="espiar-new-profiles-list">'+suggestedCards+'</div>'+(suggested.length>3?'<button type="button" class="espiar-planet-open" onclick="openExplorePlanet()">🌈 Explorar mais perfis · '+(suggested.length-3)+'</button>':'')+'</section>';
   const planetPins=suggested.slice(3).map((u,i)=>{const angle=i*2.399963,ring=24+(i%4)*5,x=50+Math.cos(angle)*ring,y=50+Math.sin(angle)*ring*.72;return '<button type="button" class="espiar-planet-pin" style="--pin-x:'+x.toFixed(1)+'%;--pin-y:'+y.toFixed(1)+'%" onclick="openPlanetProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'"><span class="espiar-planet-lens">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span>'+esc(initials(u.name))+'</span>')+'<i aria-hidden="true"></i></span><small>@'+esc(u.username||exploreHandle(u))+'</small></button>'}).join('');
   const paradiseCards=suggested.slice(3).map(u=>'<article class="espiar-paradise-person">'+'<button type="button" class="espiar-unicorn-head" onclick="openPublicProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'"><span class="espiar-unicorn-horn">✦</span><span class="espiar-unicorn-face">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="Foto de '+esc(u.name)+'">':'<span>'+esc(initials(u.name))+'</span>')+'</span></button>'+'<b>'+esc(u.name)+'</b><small>@'+esc(u.username||exploreHandle(u))+'</small><button type="button" onclick="followUser(\''+u.id+'\')">Seguir ✨</button></article>').join('');
