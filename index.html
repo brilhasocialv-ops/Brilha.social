@@ -2211,8 +2211,23 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 }
 .espiar-dark .espiar-dark-header .espiar-title-row h1{
  position:relative!important;z-index:2!important;flex:0 0 auto!important;
- white-space:nowrap!important;margin:0!important;font-size:clamp(19px,4.8vw,26px)!important;
- line-height:1.1!important;
+ white-space:nowrap!important;margin:0!important;font-size:clamp(22px,5.3vw,29px)!important;
+ line-height:1.1!important;font-weight:950!important;letter-spacing:-.7px!important;
+ color:#d9a0ff!important;
+ background:linear-gradient(105deg,#f1d6ff 0%,#c77aff 24%,#a44dff 48%,#efc8ff 68%,#b56aff 88%,#f1d6ff 100%)!important;
+ background-size:220% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 5px rgba(194,104,255,.95),0 0 12px rgba(166,65,255,.8),0 0 23px rgba(137,42,255,.55)!important;
+ filter:drop-shadow(0 0 7px rgba(157,69,255,.65))!important;
+ animation:espiarTitleNeonFlow 5.5s ease-in-out infinite!important;
+}
+.espiar-dark .espiar-dark-header .espiar-title-row h1 span{
+ color:#e9c4ff!important;-webkit-text-fill-color:#e9c4ff!important;
+ text-shadow:0 0 7px #d58cff,0 0 16px rgba(163,74,255,.9)!important;
+}
+@keyframes espiarTitleNeonFlow{
+ 0%,100%{background-position:0% 50%;transform:translateY(0)}
+ 50%{background-position:100% 50%;transform:translateY(-1px)}
 }
 .espiar-dark .espiar-dark-header .espiar-brilha-logo{
  position:absolute!important;left:50%!important;top:50%!important;
@@ -2238,7 +2253,7 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 }
 @media(max-width:370px){
  .espiar-dark .espiar-dark-header .espiar-title-row{min-height:58px!important;gap:4px!important}
- .espiar-dark .espiar-dark-header .espiar-title-row h1{font-size:17px!important}
+ .espiar-dark .espiar-dark-header .espiar-title-row h1{font-size:19px!important}
  .espiar-dark .espiar-dark-header .espiar-brilha-logo{width:clamp(104px,31vw,126px)!important;max-height:44px!important}
  .espiar-dark .espiar-dark-header .espiar-diva-launcher{padding:4px 6px!important;gap:4px!important}
  .espiar-dark .espiar-dark-header .espiar-diva-launcher small{font-size:8px!important}
