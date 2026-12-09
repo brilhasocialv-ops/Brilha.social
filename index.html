@@ -2391,6 +2391,44 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
   object-position:center!important;
 }
 </style>
+<style id="espiar-new-photos-uniform-grid-v1">
+/* Fotos Novas: grade uniforme, três colunas, todos os cards quadrados e alinhados */
+.espiar-dark .espiar-photo-masonry{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:auto!important;
+  align-items:stretch!important;
+  gap:10px!important;
+}
+.espiar-dark .espiar-photo-tile,
+.espiar-dark .espiar-photo-tile:nth-child(3n+1){
+  grid-row:auto!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  border-radius:16px!important;
+}
+.espiar-dark .espiar-photo-tile .espiar-photo-open,
+.espiar-dark .espiar-photo-tile:nth-child(3n+1) .espiar-photo-open,
+.espiar-dark .espiar-photo-tile:nth-child(3n+2) .espiar-photo-open,
+.espiar-dark .espiar-photo-tile:nth-child(3n) .espiar-photo-open{
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1/1!important;
+}
+.espiar-dark .espiar-photo-tile .espiar-photo-open img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.espiar-dark .espiar-photo-spacer{display:none!important}
+@media(max-width:850px){.espiar-dark .espiar-photo-masonry{gap:9px!important}}
+@media(max-width:390px){.espiar-dark .espiar-photo-masonry{gap:7px!important}}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
