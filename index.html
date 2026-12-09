@@ -2203,7 +2203,7 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 .espiar-diva-launcher small{font-size:9px;color:#947ca8;margin-top:3px}
 @media(max-width:420px){.espiar-dark-header .espiar-title-row{gap:7px}.espiar-dark-header .espiar-brilha-logo{width:82px;max-height:34px}.espiar-diva-launcher{padding:5px 8px 5px 6px;gap:6px}.espiar-diva-mark{width:28px;height:28px}}
 </style><style id="espiar-brand-diva-layout-v3">
-/* Logo Brilha ampliado e centralizado, com brilho animado suave */
+/* Logo Brilha centralizado com luminosidade contínua e movimento elegante, sem piscar */
 .espiar-dark .espiar-dark-header .espiar-title-row{
  position:relative!important;display:flex!important;align-items:center!important;
  justify-content:space-between!important;flex-wrap:nowrap!important;
@@ -2220,7 +2220,10 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
  visibility:visible!important;opacity:1!important;width:clamp(124px,34vw,178px)!important;
  height:auto!important;max-height:58px!important;object-fit:contain!important;
  z-index:1!important;transform-origin:center!important;
- animation:espiarBrilhaLogoGlow 3.2s ease-in-out infinite!important;
+ filter:brightness(1.12) drop-shadow(0 0 5px rgba(255,255,255,.72))
+   drop-shadow(0 0 13px rgba(190,110,255,.68))
+   drop-shadow(0 0 22px rgba(80,205,255,.38))!important;
+ animation:espiarBrilhaLogoShimmer 7s ease-in-out infinite!important;
 }
 .espiar-dark .espiar-dark-header .espiar-diva-launcher{
  position:relative!important;z-index:2!important;display:inline-flex!important;
@@ -2229,9 +2232,9 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
  white-space:nowrap!important;
 }
 .espiar-dark .espiar-dark-header .espiar-diva-mark{flex:0 0 30px!important}
-@keyframes espiarBrilhaLogoGlow{
- 0%,100%{filter:drop-shadow(0 0 3px rgba(255,255,255,.22)) drop-shadow(0 0 7px rgba(190,110,255,.28));}
- 50%{filter:brightness(1.18) drop-shadow(0 0 7px rgba(255,255,255,.65)) drop-shadow(0 0 17px rgba(255,105,210,.62)) drop-shadow(0 0 23px rgba(80,205,255,.35));}
+@keyframes espiarBrilhaLogoShimmer{
+ 0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0deg);filter:brightness(1.12) drop-shadow(0 0 5px rgba(255,255,255,.72)) drop-shadow(0 0 13px rgba(190,110,255,.68)) drop-shadow(0 0 22px rgba(80,205,255,.38));}
+ 50%{transform:translate(-50%,-51.5%) scale(1.025) rotate(-.35deg);filter:brightness(1.2) drop-shadow(0 0 7px rgba(255,255,255,.82)) drop-shadow(0 0 16px rgba(255,105,210,.72)) drop-shadow(0 0 25px rgba(80,205,255,.48));}
 }
 @media(max-width:370px){
  .espiar-dark .espiar-dark-header .espiar-title-row{min-height:58px!important;gap:4px!important}
