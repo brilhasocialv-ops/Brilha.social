@@ -2632,7 +2632,7 @@ async function searchExploreGoogle(){
    const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
    const response=await fetch(endpoint,{headers:{'Accept':'application/json'}});
    if(!response.ok)throw new Error('Busca externa indisponível');
-   const payload=await response.json(),items=(payload.items||[]).slice(0,6);
+   const payload=await response.json(),items=(payload.items||[]).slice(0,1);
    if(!items.length){box.innerHTML='<small>Nenhum resultado recente. <a href="https://news.google.com/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419" target="_blank" rel="noopener noreferrer">Ver no Google Notícias</a></small>';return}
    box.innerHTML=items.map(item=>{
     const title=explorePlainText(item.title)||'Resultado da busca';
