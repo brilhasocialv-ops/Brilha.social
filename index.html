@@ -2144,7 +2144,53 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 }
 @media(max-width:390px){.espiar-photo-masonry{gap:7px}.espiar-photo-overlay>span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.espiar-photo-open img,.espiar-photo-tile{transition:none}}
-</style></head>
+</style><style id="brilha-expiar-theme-aware-v1">
+/* Expiar herda a identidade cromática do tema escolhido no perfil. */
+body:has(.espiar-dark) .app{background:var(--paper)!important}
+body:has(.espiar-dark) .main{color:var(--ink)!important}
+.espiar-dark{
+ --x-bg:var(--paper);--x-card:var(--card);--x-ink:var(--ink);--x-muted:var(--muted);
+ --x-line:var(--line);--x-accent:var(--purple);--x-pink:var(--pink);--x-blue:var(--blue);
+ background:var(--x-bg);color:var(--x-ink);font-family:var(--theme-font,inherit);
+}
+body.theme-padraozinha .espiar-dark,body:not([class*="theme-"]) .espiar-dark{
+ --x-bg:#fbf9fc;--x-card:#fff;--x-ink:#28213e;--x-muted:#827d91;--x-line:#eeeaf3;--x-accent:#8b55d9;--x-pink:#f16b9a;--x-blue:#57b8d8;
+}
+body.theme-cdzinha .espiar-dark{--x-bg:#f7f2ff;--x-card:#fff;--x-ink:#33264c;--x-muted:#82758f;--x-line:#ece3f7;--x-accent:#7046b5;--x-pink:#bd8cf0;--x-blue:#a77bea}
+body.theme-foradomeio .espiar-dark{--x-bg:#effaff;--x-card:#fff;--x-ink:#193d4c;--x-muted:#64818d;--x-line:#dceef3;--x-accent:#287f9b;--x-pink:#54bfd0;--x-blue:#54bfd0}
+body.theme-cheirodecouro .espiar-dark{--x-bg:#fff3f5;--x-card:#fff;--x-ink:#4b2938;--x-muted:#947080;--x-line:#f3e0e6;--x-accent:#b94f79;--x-pink:#f17d9d;--x-blue:#d98ba5}
+body.theme-sigilosa .espiar-dark{--x-bg:#11101a;--x-card:#1d1a29;--x-ink:#f4efff;--x-muted:#b5adc7;--x-line:#393348;--x-accent:#b99aff;--x-pink:#ff83b7;--x-blue:#7bd8ef}
+body:has(.espiar-dark){background:var(--x-bg,var(--paper))!important;color:var(--x-ink,var(--ink))!important}
+body:has(.espiar-dark) .espiar-dark-header h1,
+.espiar-dark-section h2{color:var(--x-ink)!important}
+.espiar-dark-searchbox,.espiar-dark-search-row,.espiar-filter-button,
+.espiar-dark-tag,.espiar-music-card,.espiar-recommend-card,.espiar-dark-search{
+ background:var(--x-card)!important;border-color:var(--x-line)!important;color:var(--x-ink)!important;
+ box-shadow:0 5px 18px color-mix(in srgb,var(--x-ink) 7%,transparent)!important;
+}
+.espiar-dark-searchbox input,.espiar-dark-search-row input{color:var(--x-ink)!important}
+.espiar-dark-searchbox input::placeholder,.espiar-dark-search-row input::placeholder{color:var(--x-muted)!important}
+.espiar-dark-searchbox>span,.espiar-dark-search-row>span,.espiar-dark-tag{color:var(--x-muted)!important}
+.espiar-dark-tag.active{border-color:var(--x-accent)!important;background:color-mix(in srgb,var(--x-accent) 14%,var(--x-card))!important;color:var(--x-ink)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--x-accent) 15%,transparent)!important}
+.espiar-thought-card{background:var(--x-card)!important;box-shadow:0 7px 20px color-mix(in srgb,var(--x-ink) 9%,transparent)!important}
+.espiar-thought-card p,.espiar-thought-author b,.espiar-music-top b,.espiar-recommend-card b{color:var(--x-ink)!important}
+.espiar-thought-author small,.espiar-music-top small,.espiar-music-foot,.espiar-recommend-card small{color:var(--x-muted)!important}
+.espiar-thought-card:before{background:linear-gradient(135deg,var(--x-blue),var(--x-accent),var(--x-pink),var(--x-accent))!important}
+.espiar-thought-author .avatar{border-color:var(--x-accent)!important}
+.espiar-equalizer i{background:var(--x-accent)!important}
+.espiar-music-foot a{background:linear-gradient(135deg,var(--x-pink),var(--x-accent),var(--x-blue))!important;box-shadow:0 0 12px color-mix(in srgb,var(--x-accent) 25%,transparent)!important}
+.espiar-photo-tile,.espiar-photo-open,.espiar-recommend-thumb{background:var(--x-card)!important}
+.espiar-recommend-thumb{color:var(--x-accent)!important}
+.espiar-recommend-card button,.espiar-dark-search-row button{color:var(--x-accent)!important}
+.espiar-dark-search-row button{background:color-mix(in srgb,var(--x-accent) 13%,var(--x-card))!important}
+.espiar-dark-empty{background:var(--x-card)!important;border-color:var(--x-line)!important;color:var(--x-muted)!important}
+body:has(.espiar-dark) nav.mobile-nav{background:var(--x-card)!important;border-color:var(--x-line)!important;box-shadow:0 -4px 24px color-mix(in srgb,var(--x-ink) 10%,transparent)!important}
+body:has(.espiar-dark) nav.mobile-nav button{color:var(--x-muted)!important}
+body:has(.espiar-dark) nav.mobile-nav button.active{color:var(--x-accent)!important;text-shadow:0 0 12px color-mix(in srgb,var(--x-accent) 30%,transparent)!important}
+body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(135deg,var(--x-pink),var(--x-accent),var(--x-blue))!important;box-shadow:0 0 20px color-mix(in srgb,var(--x-accent) 28%,transparent)!important}
+@media(prefers-reduced-motion:reduce){.espiar-dark *{scroll-behavior:auto!important}}
+</style>
+</head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
 (function(){var timer=window.setTimeout(showSlow,15000);
@@ -2325,7 +2371,7 @@ function explorePage(){
   const photos=posts.length?'<div class="espiar-photo-masonry">'+posts.map(p=>'<article class="espiar-photo-tile" data-caption="'+esc((p.text||p.caption||'').toLowerCase())+'"><button type="button" class="espiar-photo-open" onclick="openImage(this.querySelector(\'img\').src)" aria-label="Abrir foto de '+esc(p.author)+'"><img src="'+p.image+'" alt="Foto compartilhada por '+esc(p.author)+'" loading="lazy"></button><div class="espiar-photo-overlay"><button type="button" onclick="openPublicProfile(\''+p.email+'\')">'+avatar(p.author,'',p.userId||p.email)+'<b>@'+esc(exploreHandle({name:p.author}))+'</b></button><span>♡ '+photoEngagement(p)+'</span>'+contentReactionMarkup('post',p.id)+'</div></article>').join('')+'</div>':'<div class="espiar-dark-empty">As fotos novas da comunidade vão aparecer aqui. 📸</div>';
   const recs=[['✦','Coletivos queer','Conexões e encontros','CulturaQueer'],['📚','Clubes de leitura','Livros e conversas','CulturaQueer'],['🎨','Arte trans','Criatividade sem rótulos','ArteTrans'],['🎶','Baile & música','Descubra novos sons','Baile']];
   const recommendations='<div class="espiar-dark-rail espiar-recommend-rail">'+recs.map(r=>'<article class="espiar-recommend-card"><span class="espiar-recommend-thumb">'+r[0]+'</span><div><b>'+r[1]+'</b><small>'+r[2]+'</small></div><button type="button" onclick="filterExploreTagByName(\''+r[3]+'\')">Explorar</button></article>').join('')+'</div>';
-  return '<main class="espiar-dark"><header class="espiar-dark-header"><h1>Explorar <span>✨</span></h1><div class="espiar-dark-searchline"><div class="espiar-dark-searchbox"><span>⌕</span><input type="search" placeholder="Buscar pessoas, tags, rolês..." aria-label="Buscar pessoas, tags e rolês" onfocus="document.getElementById(\'exploreSearchPanel\')?.classList.remove(\'hidden\')" oninput="document.getElementById(\'exploreUserSearch\').value=this.value;searchExploreUsers()"></div><button type="button" id="exploreSearchToggle" class="espiar-filter-button" aria-label="Abrir filtros" onclick="toggleExploreSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4M8 5v4m8 1v4m-5 1v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></header>'+search+tagStrip+
+  return '<main class="espiar-dark"><header class="espiar-dark-header"><h1>Expiar <span>✨</span></h1><div class="espiar-dark-searchline"><div class="espiar-dark-searchbox"><span>⌕</span><input type="search" placeholder="Buscar pessoas, tags, rolês..." aria-label="Buscar pessoas, tags e rolês" onfocus="document.getElementById(\'exploreSearchPanel\')?.classList.remove(\'hidden\')" oninput="document.getElementById(\'exploreUserSearch\').value=this.value;searchExploreUsers()"></div><button type="button" id="exploreSearchToggle" class="espiar-filter-button" aria-label="Abrir filtros" onclick="toggleExploreSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4M8 5v4m8 1v4m-5 1v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></header>'+search+tagStrip+
   '<section class="espiar-dark-section"><h2>Pensamentos do Dia</h2>'+thoughts+'</section>'+
   '<section class="espiar-dark-section"><h2>Amigos Ouvindo Agora <span>♫</span></h2>'+music+'</section>'+
   '<section class="espiar-dark-section"><h2>Fotos Novas <span>📸</span></h2>'+photos+'</section>'+
