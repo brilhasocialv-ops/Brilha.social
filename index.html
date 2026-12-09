@@ -2202,6 +2202,34 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 .espiar-diva-launcher b{font-size:12px;font-weight:900}
 .espiar-diva-launcher small{font-size:9px;color:#947ca8;margin-top:3px}
 @media(max-width:420px){.espiar-dark-header .espiar-title-row{gap:7px}.espiar-dark-header .espiar-brilha-logo{width:82px;max-height:34px}.espiar-diva-launcher{padding:5px 8px 5px 6px;gap:6px}.espiar-diva-mark{width:28px;height:28px}}
+</style><style id="espiar-brand-diva-layout-v2">
+/* Cabeçalho do Espiar: marca Brilha e acesso à assistente Diva sempre visíveis */
+.espiar-dark .espiar-dark-header .espiar-title-row{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:clamp(6px,2vw,12px)!important;width:100%!important;min-width:0!important;
+}
+.espiar-dark .espiar-dark-header .espiar-title-row h1{
+ flex:0 0 auto!important;white-space:nowrap!important;margin:0!important;
+ font-size:clamp(21px,5vw,28px)!important;line-height:1.1!important;
+}
+.espiar-dark .espiar-dark-header .espiar-brilha-logo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:clamp(76px,20vw,112px)!important;height:auto!important;max-height:38px!important;
+ object-fit:contain!important;flex:0 1 112px!important;min-width:0!important;
+}
+.espiar-dark .espiar-dark-header .espiar-diva-launcher{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;flex:0 0 auto!important;margin-left:auto!important;
+ min-height:40px!important;white-space:nowrap!important;position:relative!important;
+}
+.espiar-dark .espiar-dark-header .espiar-diva-mark{flex:0 0 30px!important}
+@media(max-width:370px){
+ .espiar-dark .espiar-dark-header .espiar-title-row{gap:5px!important}
+ .espiar-dark .espiar-dark-header .espiar-title-row h1{font-size:19px!important}
+ .espiar-dark .espiar-dark-header .espiar-brilha-logo{width:66px!important;max-height:30px!important}
+ .espiar-dark .espiar-dark-header .espiar-diva-launcher{padding:4px 6px!important;gap:4px!important}
+ .espiar-dark .espiar-dark-header .espiar-diva-launcher small{font-size:8px!important}
+}
 </style></head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
