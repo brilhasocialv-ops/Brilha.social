@@ -2753,6 +2753,32 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 #espiarPlanetScreen .espiar-planet-hint{color:white!important;text-align:center}
 #espiarPlanetScreen .espiar-planet-back{align-self:center}
 @media(max-width:390px){#espiarPlanetScreen .espiar-paradise-person{min-height:205px!important}#espiarPlanetScreen .brilha-unicorn-avatar{height:145px!important}#espiarPlanetScreen .brilha-unicorn-fullbody{transform:scale(.91)}}
+
+/* Acabamento 3D: volumes, verniz, reflexos e crina em camadas */
+#espiarPlanetScreen .brilha-unicorn-fullbody{perspective:700px;transform-style:preserve-3d;filter:drop-shadow(0 11px 8px #42205c66) drop-shadow(0 0 8px #f8aaff55)!important}
+#espiarPlanetScreen .brilha-unicorn-head{border:4px solid #fff!important;border-radius:48% 48% 45% 45%!important;background:radial-gradient(ellipse at 30% 17%,#fff 0%,#fff9ff 18%,#f9e4ff 54%,#d6b4f3 100%)!important;box-shadow:inset 3px 4px 7px #fff, inset -5px -7px 9px #b88acb88,0 0 0 3px #f5baff,0 5px 10px #572d7555,0 0 20px #ffb5ff!important}
+#espiarPlanetScreen .brilha-unicorn-userface{inset:5px!important;border:3px solid #fff!important;box-shadow:inset 0 2px 7px #30104b66,0 0 0 2px #e9b5f7!important;background:radial-gradient(circle at 35% 25%,#fff,#d9b5ef 80%)!important}
+#espiarPlanetScreen .brilha-unicorn-userface img{filter:saturate(1.08) contrast(1.04)!important}
+#espiarPlanetScreen .brilha-unicorn-horn{left:19px!important;top:-17px!important;width:15px!important;height:28px!important;background:repeating-linear-gradient(155deg,#fff0ad 0 4px,#ffc84d 5px 8px,#d88718 9px 11px)!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important;filter:drop-shadow(2px 3px 2px #70411e99)!important}
+#espiarPlanetScreen .brilha-unicorn-mane{border:2px solid #ffffffaa!important;background:linear-gradient(135deg,#ff9bd9 0%,#ed62c6 22%,#a77bf0 52%,#54c9f4 78%,#7ce8d2 100%)!important;box-shadow:inset 4px 5px 7px #fff9, inset -5px -6px 9px #6b2c9b66,0 4px 8px #55206b55!important}
+#espiarPlanetScreen .brilha-unicorn-mane:before,#espiarPlanetScreen .brilha-unicorn-mane:after{content:"";position:absolute;display:block;border-radius:80% 25% 75% 35%;background:linear-gradient(145deg,#fff9,#f28cde 40%,#8c6de8 85%);box-shadow:inset 2px 2px 4px #fff9,0 3px 5px #6b2c9b55}
+#espiarPlanetScreen .brilha-unicorn-mane:before{width:30px;height:19px;left:-12px;top:14px;transform:rotate(-28deg)}
+#espiarPlanetScreen .brilha-unicorn-mane:after{width:26px;height:17px;right:-8px;top:26px;transform:rotate(28deg)}
+#espiarPlanetScreen .brilha-unicorn-neck{background:linear-gradient(100deg,#d8b4ee,#fff 28%,#fff 58%,#d9b6f1)!important;box-shadow:inset 2px 2px 4px #fff,0 3px 5px #8a5a9a55!important}
+#espiarPlanetScreen .brilha-unicorn-torso{border:2px solid #fff!important;background:radial-gradient(ellipse at 35% 15%,#fff 0%,#fff 25%,#f5e2ff 56%,#c8a9ed 100%)!important;box-shadow:inset 4px 5px 7px #fff, inset -5px -7px 10px #a77bc766,0 6px 10px #5a347755!important}
+#espiarPlanetScreen .brilha-unicorn-arm{background:linear-gradient(100deg,#c9a4e8,#fff 35%,#fff 65%,#d7b6f3)!important;box-shadow:inset 2px 2px 3px #fff,0 3px 5px #754d9655!important}
+#espiarPlanetScreen .brilha-unicorn-leg{border:2px solid #fff!important;background:linear-gradient(100deg,#d9b5f3,#fff 45%,#e9d3ff)!important;box-shadow:inset 2px 2px 4px #fff,0 3px 5px #70488d55!important}
+#espiarPlanetScreen .brilha-unicorn-leg:after{content:"";position:absolute;left:-2px;right:-2px;bottom:-2px;height:11px;border:1px solid #ffb4ff;border-radius:5px 5px 8px 8px;background:linear-gradient(110deg,#a92bd2,#ff79d8 45%,#7845e7);box-shadow:inset 2px 2px 3px #fff9,0 2px 4px #4a236a66}
+#espiarPlanetScreen .brilha-unicorn-tail{width:34px!important;height:22px!important;border:0!important;border-radius:80% 20% 80% 20%!important;background:linear-gradient(135deg,#ff8acb,#b36bfa 48%,#47d6ed)!important;box-shadow:inset 2px 3px 4px #fff9,0 3px 5px #542a7a66!important;transform:rotate(24deg)!important}
+#espiarPlanetScreen .espiar-paradise-person{filter:drop-shadow(0 8px 10px #5a2b8455)}
+#espiarPlanetScreen .espiar-paradise-person>button:last-child{background:linear-gradient(110deg,#6932e9 0%,#a32be9 42%,#ee38b9 100%)!important;box-shadow:inset 0 2px 3px #fff9,0 0 0 2px #f6aaff,0 5px 0 #6025a4,0 8px 15px #34105277!important}
+#espiarPlanetScreen .espiar-paradise-person:nth-child(3n+2)>button:last-child{background:linear-gradient(100deg,#00b9ff,#7048f5 42%,#ef43c7)!important}
+#espiarPlanetScreen .espiar-paradise-person:nth-child(3n)>button:last-child{background:linear-gradient(100deg,#5942ee,#bd2fe8 55%,#ff54c9)!important}
+@keyframes brilhaUnicornFloat3d{0%,100%{transform:translateY(0) rotateY(-2deg) rotateZ(-1deg)}50%{transform:translateY(-5px) rotateY(2deg) rotateZ(1deg)}}
+#espiarPlanetScreen .brilha-unicorn-fullbody{animation:brilhaUnicornFloat3d 3.4s ease-in-out infinite!important}
+#espiarPlanetScreen .espiar-paradise-person:nth-child(2n) .brilha-unicorn-fullbody{animation-delay:-1.1s!important}
+#espiarPlanetScreen .espiar-paradise-person:nth-child(3n) .brilha-unicorn-fullbody{animation-delay:-2.2s!important}
+@media(prefers-reduced-motion:reduce){#espiarPlanetScreen .brilha-unicorn-fullbody{animation:none!important}}
 </style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
