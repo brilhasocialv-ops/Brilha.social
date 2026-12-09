@@ -2312,6 +2312,27 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
  .espiar-dark .espiar-dark-header .espiar-title-row h1{font-size:25px!important;letter-spacing:-.65px!important}
 }
 </style>
+
+<style id="brilha-espiar-cute-shimmer-v2">
+/* Espiar: letras arredondadas, fofas e com brilho suave; somente acabamento visual */
+#espiar-title,.espiar-title,.explore-title,.page-title[data-page="espiar"]{
+ font-family:"Trebuchet MS","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif!important;
+ font-weight:950!important;letter-spacing:-1.15px!important;
+ color:#a66be0!important;
+ -webkit-text-stroke:.35px rgba(255,255,255,.9);
+ text-shadow:0 1px 0 #fff,0 3px 0 #ead8ff,0 5px 10px rgba(139,85,217,.22),0 0 14px rgba(224,173,255,.38)!important;
+ animation:espiarCuteFloat 3.2s ease-in-out infinite;
+}
+#espiar-title::after,.espiar-title::after,.explore-title::after,.page-title[data-page="espiar"]::after{
+ content:" ✦";display:inline-block;font-size:.62em;vertical-align:top;
+ color:#f18bbd;text-shadow:0 0 5px #fff,0 0 11px #f4a8d4,0 0 17px #c79aff;
+ animation:espiarCuteTwinkle 1.8s ease-in-out infinite;
+}
+@keyframes espiarCuteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes espiarCuteTwinkle{0%,100%{opacity:.55;transform:scale(.86) rotate(-8deg)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){#espiar-title,.espiar-title,.explore-title,.page-title[data-page="espiar"],#espiar-title::after,.espiar-title::after,.explore-title::after,.page-title[data-page="espiar"]::after{animation:none!important}}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
