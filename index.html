@@ -523,6 +523,78 @@ body.theme-sigilosa :not(.splash-phone):not(.splash-phone *){color:#f4efff!impor
  nav.mobile-nav>button.active{background:transparent!important;color:#111!important}
 }
 
+
+/* Espiar — acabamento visual suave, luminoso e 3D */
+.espiar-home-page{color:#30234a}
+.espiar-home-hero{
+  min-height:190px;padding:22px 20px;border:1px solid #f5c9ee;
+  background:
+    radial-gradient(circle at 82% 18%,#ffffffa8 0 2px,transparent 3px),
+    radial-gradient(circle at 72% 76%,#ffffff75 0 3px,transparent 4px),
+    radial-gradient(ellipse at 88% 80%,#ffcae9 0,transparent 34%),
+    linear-gradient(125deg,#f3a9d9 0%,#c99df3 48%,#a9b8f6 100%);
+  box-shadow:0 12px 28px #9c70bd26,inset 0 2px 3px #ffffffc9,inset 0 -5px 12px #8e65b51c
+}
+.espiar-home-hero:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff70;border-radius:19px;pointer-events:none}
+.espiar-home-hero:after{opacity:.45}
+.espiar-home-hero-copy>small{color:#fff;font-size:10px;text-shadow:0 1px 5px #70428a55}
+.espiar-home-hero h1{color:#fff;text-shadow:0 3px 12px #8553a755}
+.espiar-home-hero h1 i{color:#fff6a8;text-shadow:0 2px 8px #a76e7d66}
+.espiar-home-hero p{color:#fff;text-shadow:0 1px 5px #78518b55}
+.espiar-home-hero-copy>div span{background:#ffffff38;border-color:#ffffff85;box-shadow:inset 0 1px 2px #fff8;backdrop-filter:blur(8px)}
+.espiar-home-hero-art{filter:drop-shadow(0 9px 9px #79518b40)}
+.espiar-home-search{border:1px solid #f0e2f5;border-radius:20px;background:linear-gradient(110deg,#fff,#fffaff);box-shadow:0 6px 18px #86639c13,inset 0 1px 2px #fff}
+.espiar-home-search>span{color:#b06bc9}
+.espiar-home-search button{background:linear-gradient(145deg,#f9e8ff,#e9e2ff);color:#8754b4;box-shadow:0 3px 8px #9874b522}
+.espiar-home-section-head small{color:#b16abf}
+.espiar-home-section-head h2{color:#38284f}
+.espiar-home-section-head p{color:#897c96}
+.espiar-home-section-head>a{border-color:#efdef2;background:linear-gradient(145deg,#fff,#fbf4ff);color:#9860ae;box-shadow:0 3px 8px #86639c12}
+.espiar-friend-card,.espiar-listening-card,.espiar-highlight-photo,.espiar-idea-card,.espiar-idea-shout{
+  border:1px solid #f0e3f4;border-radius:21px;
+  background:linear-gradient(145deg,#fff 0%,#fff9fd 58%,#f7f2ff 100%);
+  box-shadow:0 7px 17px #8c6a9d15,inset 0 1px 2px #fff
+}
+.espiar-friend-card{padding:13px 8px;gap:9px}
+.espiar-friend-profile img,.espiar-friend-profile>.avatar{
+  width:64px;height:64px;border:3px solid #fff;
+  box-shadow:0 0 0 2px #e8b7e8,0 5px 12px #a982b52b
+}
+.espiar-friend-profile b{color:#49345d;font-size:11px}
+.espiar-friend-profile small{color:#9b8aa5}
+.espiar-friend-follow{background:linear-gradient(115deg,#e9a7d8,#b69be9 55%,#9eb9ee);box-shadow:0 4px 9px #a47bb52e;color:#fff}
+.espiar-home-promo{border:1px solid #f4d1e9;background:linear-gradient(110deg,#f5c3e5,#c9b0f0 60%,#b6c7f5);box-shadow:0 7px 17px #a47bb526,inset 0 1px 2px #fff9}
+.espiar-home-promo small{color:#fff}
+.espiar-home-promo>i{color:#fff5a6;text-shadow:0 2px 6px #a278a455}
+.espiar-listening-card{padding:11px}
+.espiar-listening-user .avatar{box-shadow:0 0 0 2px #f0d6ef}
+.espiar-listening-user b{color:#49345d}
+.espiar-listening-user small{color:#97869f}
+.espiar-listening-user>i{color:#69bd9c}
+.espiar-listening-card iframe{box-shadow:0 4px 10px #4e315012}
+.espiar-listening-card>a{color:#a66bbd}
+.espiar-highlight-photo{overflow:hidden}
+.espiar-highlight-photo>button{background:#f7effa}
+.espiar-highlight-photo img{transition:transform .3s ease}
+.espiar-highlight-photo:active img{transform:scale(1.035)}
+.espiar-highlight-photo>div{color:#74518a;background:linear-gradient(90deg,#fff,#fff9fd)}
+.espiar-idea-card{position:relative;overflow:hidden;min-height:116px;padding:12px 10px}
+.espiar-idea-card:after{content:"";position:absolute;width:62px;height:62px;right:-28px;bottom:-31px;border-radius:50%;background:linear-gradient(145deg,#f7d9ef,#e4dcff);opacity:.65}
+.espiar-idea-card>span{filter:drop-shadow(0 3px 4px #9a75a52c)}
+.espiar-idea-card b{color:#514060;font-size:10px}
+.espiar-idea-card small{color:#9789a2}
+.espiar-idea-shout{padding:13px}
+.espiar-idea-shout>p{color:#514060}
+.espiar-empty-inline{border:1px dashed #e7d3ed;background:linear-gradient(145deg,#fff,#fcf7ff);color:#8b7a98}
+@media(max-width:420px){
+ .espiar-home-hero{min-height:174px;padding:18px 15px;border-radius:23px}
+ .espiar-home-hero h1{font-size:37px}
+ .espiar-friend-card{border-radius:18px;padding:11px 6px}
+ .espiar-friend-profile img,.espiar-friend-profile>.avatar{width:58px;height:58px}
+ .espiar-home-section{margin:20px 0 24px}
+ .espiar-idea-card{min-height:112px}
+}
+
 </style>
 
 <style id="tema-sigilosa-aprimorado">
