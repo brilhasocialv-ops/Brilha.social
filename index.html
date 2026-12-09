@@ -2284,6 +2284,45 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 }
 @media(max-width:390px){.espiar-dark .espiar-dark-header .espiar-title-row h1{font-size:23px!important;letter-spacing:-.3px!important}}
 </style>
+<style id="espiar-logo-3d-animated-v1">
+/* Nova marca Espiar: volume, orgulho e movimento discreto. */
+.espiar-dark .espiar-dark-header .espiar-title-row{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:nowrap!important;gap:7px!important;width:100%!important;min-width:0!important;
+ min-height:66px!important;
+}
+.espiar-dark .espiar-dark-header .espiar-title-row .espiar-logo-3d{
+ flex:0 1 132px!important;width:132px!important;min-width:0!important;margin:0!important;
+ display:block!important;line-height:0!important;position:relative!important;z-index:3!important;
+ background:none!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 4px 5px rgba(145,62,214,.35))!important;
+}
+.espiar-logo-3d svg{display:block;width:100%;height:auto;overflow:visible;animation:espiarLogoFloat 3.8s ease-in-out infinite;transform-origin:50% 55%}
+.espiar-logo-3d .esp-lens{transform-box:fill-box;transform-origin:center;animation:espiarLensPulse 3.2s ease-in-out infinite}
+.espiar-logo-3d .esp-orbit{stroke-dasharray:8 5;animation:espiarOrbit 7s linear infinite}
+.espiar-dark .espiar-dark-header .espiar-brilha-logo{
+ position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+ flex:0 1 78px!important;width:78px!important;max-height:37px!important;z-index:2!important;
+}
+.espiar-dark .espiar-dark-header .espiar-diva-launcher{
+ margin-left:0!important;flex:0 0 auto!important;padding:5px 8px 5px 6px!important;gap:6px!important;
+}
+.espiar-dark .espiar-dark-header .espiar-diva-mark{width:28px!important;height:28px!important}
+@keyframes espiarLogoFloat{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-3px) rotate(.35deg)}}
+@keyframes espiarLensPulse{0%,100%{filter:drop-shadow(0 0 1px #f5a7ff)}50%{filter:drop-shadow(0 0 5px #ff83dc)}}
+@keyframes espiarOrbit{to{stroke-dashoffset:-52}}
+@media(max-width:420px){
+ .espiar-dark .espiar-dark-header .espiar-title-row{gap:5px!important}
+ .espiar-dark .espiar-dark-header .espiar-title-row .espiar-logo-3d{flex-basis:116px!important;width:116px!important}
+ .espiar-dark .espiar-dark-header .espiar-brilha-logo{flex-basis:65px!important;width:65px!important;max-height:32px!important}
+ .espiar-dark .espiar-dark-header .espiar-diva-launcher{padding:4px 6px!important;gap:4px!important}
+ .espiar-dark .espiar-dark-header .espiar-diva-launcher b{font-size:11px!important}
+ .espiar-dark .espiar-dark-header .espiar-diva-launcher small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .espiar-logo-3d svg,.espiar-logo-3d .esp-lens,.espiar-logo-3d .esp-orbit{animation:none!important}
+}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -2465,7 +2504,28 @@ function explorePage(){
   const photos=posts.length?'<div class="espiar-photo-masonry">'+posts.map(p=>'<article class="espiar-photo-tile" data-caption="'+esc((p.text||p.caption||'').toLowerCase())+'"><button type="button" class="espiar-photo-open" onclick="openImage(this.querySelector(\'img\').src)" aria-label="Abrir foto de '+esc(p.author)+'"><img src="'+p.image+'" alt="Foto compartilhada por '+esc(p.author)+'" loading="lazy"></button><div class="espiar-photo-overlay"><button type="button" onclick="openPublicProfile(\''+p.email+'\')">'+avatar(p.author,'',p.userId||p.email)+'<b>@'+esc(exploreHandle({name:p.author}))+'</b></button><span>♡ '+photoEngagement(p)+'</span>'+contentReactionMarkup('post',p.id)+'</div></article>').join('')+'<div class="espiar-photo-spacer" aria-hidden="true"></div></div>':'<div class="espiar-dark-empty">As fotos novas da comunidade vão aparecer aqui. 📸</div>';
   const recs=(state.recommendations||[]).slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
   const recommendations=recs.length?'<div class="espiar-dark-rail espiar-recommend-rail">'+recs.map(r=>'<a class="espiar-recommend-card espiar-recommend-square" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir indicação '+esc(r.title)+'"><span class="espiar-recommend-thumb">✦</span><b>'+esc(r.title)+'</b></a>').join('')+'</div>':'<div class="espiar-dark-empty">As indicações compartilhadas pela comunidade vão aparecer aqui. Use Criar publicação → Indicação para recomendar um link. ✨</div>';
-  return '<main class="espiar-dark"><header class="espiar-dark-header"><div class="espiar-title-row"><h1>Espiar <span>✨</span></h1><img class="espiar-brilha-logo" src="/assets/brilha-logo.svg" alt="Brilha"><button type="button" class="espiar-diva-launcher" aria-label="Abrir assistente virtual Diva" onclick="openDiva()"><span class="espiar-diva-mark" aria-hidden="true">✦</span><span><b>Diva</b><small>Assistente virtual</small></span></button></div><div class="espiar-dark-searchline"><div class="espiar-dark-searchbox"><span>⌕</span><input type="search" placeholder="Buscar pessoas, tags, rolês..." aria-label="Buscar pessoas, tags e rolês" onfocus="document.getElementById(\'exploreSearchPanel\')?.classList.remove(\'hidden\')" oninput="document.getElementById(\'exploreUserSearch\').value=this.value;searchExploreUsers();searchExploreGoogle()"></div><button type="button" id="exploreSearchToggle" class="espiar-filter-button" aria-label="Abrir filtros" onclick="toggleExploreSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4M8 5v4m8 1v4m-5 1v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></header>'+search+tagStrip+
+  return '<main class="espiar-dark"><header class="espiar-dark-header"><div class="espiar-title-row"><h1 class="espiar-logo-3d" aria-label="Espiar"><svg viewBox="0 0 360 104" role="img" aria-label="Espiar — lupa com coração arco-íris e coroa">
+<defs>
+ <linearGradient id="espText" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaff"/><stop offset=".48" stop-color="#f0d7ff"/><stop offset="1" stop-color="#c78cff"/></linearGradient>
+ <linearGradient id="espEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8de0"/><stop offset=".48" stop-color="#a34cff"/><stop offset="1" stop-color="#54208c"/></linearGradient>
+ <linearGradient id="espLens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8acb"/><stop offset=".5" stop-color="#8d4fe5"/><stop offset="1" stop-color="#4e2b8f"/></linearGradient>
+ <linearGradient id="espRainbow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5b8a"/><stop offset=".2" stop-color="#ffb84e"/><stop offset=".4" stop-color="#f7e65d"/><stop offset=".6" stop-color="#66d88b"/><stop offset=".8" stop-color="#54c8ef"/><stop offset="1" stop-color="#a16bfa"/></linearGradient>
+ <filter id="espGlow" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path class="esp-orbit" d="M9 67 Q52 -5 119 25 T337 20" fill="none" stroke="url(#espRainbow)" stroke-width="3.5" stroke-linecap="round" filter="url(#espGlow)"/>
+<g class="esp-lens">
+ <circle cx="48" cy="52" r="31" fill="#4b1b79" stroke="#f5b8ff" stroke-width="5"/>
+ <circle cx="48" cy="52" r="25" fill="url(#espLens)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+ <path d="M70 74 L91 94" stroke="#a44cff" stroke-width="13" stroke-linecap="round"/>
+ <path d="M70 74 L91 94" stroke="#f4b9ff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M48 66 C42 60 30 52 32 44 C34 35 44 36 48 43 C53 35 63 36 65 44 C67 52 55 61 48 66Z" fill="url(#espRainbow)" stroke="#fff" stroke-width="2"/>
+</g>
+<path d="M23 19 L27 5 L39 14 L49 1 L58 14 L72 6 L72 23Z" fill="#ffc95c" stroke="#fff0b3" stroke-width="2" stroke-linejoin="round" filter="url(#espGlow)"/>
+<text x="94" y="76" font-family="Trebuchet MS,Arial,sans-serif" font-size="60" font-weight="1000" font-style="italic" letter-spacing="-3" fill="#5d268d" stroke="#48156e" stroke-width="8" stroke-linejoin="round">Espiar</text>
+<text x="94" y="70" font-family="Trebuchet MS,Arial,sans-serif" font-size="60" font-weight="1000" font-style="italic" letter-spacing="-3" fill="url(#espText)" stroke="url(#espEdge)" stroke-width="3.2" paint-order="stroke fill" filter="url(#espGlow)">Espiar</text>
+<path d="M117 87 Q222 101 321 82" fill="none" stroke="url(#espRainbow)" stroke-width="5" stroke-linecap="round"/>
+<path d="M322 10 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#fff" filter="url(#espGlow)"/>
+</svg></h1><img class="espiar-brilha-logo" src="/assets/brilha-logo.svg" alt="Brilha"><button type="button" class="espiar-diva-launcher" aria-label="Abrir assistente virtual Diva" onclick="openDiva()"><span class="espiar-diva-mark" aria-hidden="true">✦</span><span><b>Diva</b><small>Assistente virtual</small></span></button></div><div class="espiar-dark-searchline"><div class="espiar-dark-searchbox"><span>⌕</span><input type="search" placeholder="Buscar pessoas, tags, rolês..." aria-label="Buscar pessoas, tags e rolês" onfocus="document.getElementById(\'exploreSearchPanel\')?.classList.remove(\'hidden\')" oninput="document.getElementById(\'exploreUserSearch\').value=this.value;searchExploreUsers();searchExploreGoogle()"></div><button type="button" id="exploreSearchToggle" class="espiar-filter-button" aria-label="Abrir filtros" onclick="toggleExploreSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4M8 5v4m8 1v4m-5 1v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></header>'+search+tagStrip+
   '<section class="espiar-dark-section"><h2>Pensamentos do Dia</h2>'+thoughts+'</section>'+
   '<section class="espiar-dark-section"><h2>Amigos Ouvindo Agora <span>♫</span></h2>'+music+'</section>'+
   '<section class="espiar-dark-section"><h2>Fotos Novas <span>📸</span></h2>'+photos+'</section>'+
