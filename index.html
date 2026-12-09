@@ -2356,6 +2356,41 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 }
 .espiar-now-playing-head .avatar{padding:0!important;line-height:0!important}
 </style>
+<style id="espiar-music-top-avatar-exact-fix-v2">
+/* Correção no seletor real usado pelo card Amigos Ouvindo Agora */
+.espiar-music-card .espiar-music-top > .avatar{
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  flex:0 0 42px!important;
+  aspect-ratio:1/1!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  line-height:0!important;
+}
+.espiar-music-card .espiar-music-top > .avatar > img{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:100%!important;
+  border-radius:50%!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
