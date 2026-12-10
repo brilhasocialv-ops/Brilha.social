@@ -3218,7 +3218,7 @@ function explorePage(){
   const suggestedSection='<section class="espiar-new-profiles espiar-new-profiles-home"><div class="espiar-new-profiles-heading"><b>Novos perfis para conhecer 🌈</b><small>Três pessoas que você ainda não segue</small></div><div class="espiar-new-profiles-list">'+suggestedCards+'</div>'+(suggested.length>3?'<button type="button" class="espiar-planet-open" onclick="openExplorePlanet()">🌈 Explorar mais perfis · '+(suggested.length-3)+'</button>':'')+'</section>';
   const planetPins=suggested.slice(3).map((u,i)=>{const angle=i*2.399963,ring=24+(i%4)*5,x=50+Math.cos(angle)*ring,y=50+Math.sin(angle)*ring*.72;return '<button type="button" class="espiar-planet-pin" style="--pin-x:'+x.toFixed(1)+'%;--pin-y:'+y.toFixed(1)+'%" onclick="openPlanetProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'"><span class="espiar-planet-lens">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span>'+esc(initials(u.name))+'</span>')+'<i aria-hidden="true"></i></span><small>@'+esc(u.username||exploreHandle(u))+'</small></button>'}).join('');
   const unicornArt='/assets/unicorn-3d.webp';
-  const paradiseCards=suggested.map((u,i)=>`<article class="espiar-paradise-person" style="--paradise-index:${i}"><button type="button" class="brilha-unicorn-avatar" onclick="openPublicProfile('${esc(u.id)}')" aria-label="Abrir perfil de ${esc(u.name)}"><span class="brilha-unicorn-3d unicorn-variant-${i%3+1}" aria-hidden="true"><img class="brilha-unicorn-3d-art" src="${unicornArt}" alt=""><span class="brilha-unicorn-userface">${u.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span>'+esc(initials(u.name))+'</span>'}</span></span></button><b>${esc(u.name)}</b><small>@${esc(u.username||exploreHandle(u))}</small><button type="button" onclick="followUser('${esc(u.id)}')">＋ Seguir</button></article>`).join('');
+  const paradiseCards=suggested.map((u,i)=>`<article class="espiar-paradise-person" style="--paradise-index:${i}"><button type="button" class="brilha-unicorn-avatar" onclick="openPublicProfile('${esc(u.id)}')" aria-label="Abrir perfil de ${esc(u.name)}"><span class="brilha-unicorn-3d unicorn-variant-${i%3+1}" aria-hidden="true"><img class="brilha-unicorn-3d-art" src="${unicornArt}" alt=""><span class="brilha-unicorn-userface">${u.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span>'+esc(initials(u.name))+'</span>'}</span></span></button><b>${esc(u.name)}</b><small>@${esc(u.username||exploreHandle(u))}</small><button type="button" class="espiar-follow-action" onclick="followDiscoveryUser('${esc(u.id)}',this)">＋ Seguir</button></article>`).join('');
   const planetScreen=suggested.length>0?'<div id="espiarPlanetScreen" class="espiar-planet-screen hidden" role="dialog" aria-modal="true" aria-label="Paraíso de novos perfis"><div class="espiar-planet-panel"><header class="brilha-discover-header"><button type="button" class="brilha-discover-back" onclick="closeExplorePlanet()" aria-label="Voltar">←</button><img src="/assets/brilha-logo.svg" alt="Brilha"><button type="button" class="espiar-planet-close" onclick="closeExplorePlanet()" aria-label="Fechar">×</button></header><button type="button" class="brilha-discover-requests" onclick="openFollowRequests()"><span class="brilha-discover-people">♙＋</span><b>Solicitações de amizade</b><strong>'+((state.followRequests||[]).filter(r=>r.target_id===state.current&&r.status==='pending').length)+'</strong><span>›</span></button><div class="espiar-paradise-scene"><div class="espiar-paradise-rainbow"></div><div class="espiar-paradise-cloud paradise-cloud-a"></div><div class="espiar-paradise-cloud paradise-cloud-b"></div><div class="espiar-paradise-cloud paradise-cloud-c"></div><span class="espiar-paradise-sparkle paradise-sparkle-a">✿</span><span class="espiar-paradise-sparkle paradise-sparkle-b">✧</span><span class="espiar-paradise-sparkle paradise-sparkle-c">✦</span><div class="brilha-discover-intro"><h2>✨ Descubra novas pessoas 💖</h2><p>Conheça perfis incríveis e comece a seguir!</p></div><div class="espiar-paradise-profiles">'+paradiseCards+'</div></div><p class="espiar-planet-hint">Toque em Seguir para se conectar com novas pessoas.</p><button type="button" class="espiar-planet-back" onclick="backToFeedFromPlanet()">Voltar ao Feed</button></div></div>':'';
 
   const search='<section id="exploreSearchPanel" class="espiar-dark-search hidden"><label>ENCONTRE DIVAS PARA BARBARIZAR 💅</label><div class="espiar-dark-search-row"><span>⌕</span><input id="exploreUserSearch" type="search" placeholder="Buscar @usuário na comunidade..." autocomplete="off" oninput="searchExploreUsers()"><button type="button" aria-label="Buscar pessoas" onclick="searchExploreUsers()">Buscar</button></div><div id="exploreUserResults"></div><div class="espiar-google-results"><b>Descobrir na web e no Google Notícias</b><div id="exploreGoogleResults"><small>Digite um assunto na busca acima para encontrar notícias, eventos e referências.</small></div></div></section>';
@@ -3301,6 +3301,54 @@ async function followUser(id){
  }
  const {data:{user}}=await cloud.auth.getUser();await loadCloudState(user);render();if(!exists)toast('Barbarizou! ✨');
 }
+
+async function followDiscoveryUser(id,button){
+ const card=button?.closest('.espiar-paradise-person');
+ if(!id||!card||button.dataset.busy==='1')return;
+ if(id===state.current)return;
+ const target=state.users.find(u=>u.id===id);
+ if(!target)return;
+ const key=state.current+'>'+id;
+ if((state.follows||[]).includes(key)){bubbleRemoveDiscoveryCard(card);return}
+ button.dataset.busy='1';button.disabled=true;button.classList.add('is-following');button.textContent='Conectando…';
+ try{
+  if(target.isPrivate){
+   const prior=(state.followRequests||[]).find(r=>r.requester_id===state.current&&r.target_id===id);
+   if(prior?.status==='pending'){throw new Error('Você já enviou uma solicitação para este perfil.')}
+   if(prior?.status==='rejected'){throw new Error('Este usuário recusou sua solicitação de amizade.')}
+   const{data,error}=await cloud.from('follow_requests').insert({requester_id:state.current,target_id:id,status:'pending'}).select().single();
+   if(error)throw error;
+   state.followRequests=state.followRequests||[];
+   state.followRequests.push(data||{requester_id:state.current,target_id:id,status:'pending',created_at:new Date().toISOString()});
+   const count=document.querySelector('#espiarPlanetScreen .brilha-discover-requests strong');
+   if(count)count.textContent=String(Number(count.textContent||0)+1);
+  }else{
+   const{error}=await cloud.from('follows').insert({follower_id:state.current,following_id:id});
+   if(error)throw error;
+   state.follows=state.follows||[];
+   state.follows.push(key);
+   await cloud.from('notifications').insert({recipient_id:id,actor_id:state.current,notification_type:'follow',body:'começou a seguir você'});
+  }
+  bubbleRemoveDiscoveryCard(card);
+  toast(target.isPrivate?'Solicitação enviada! 💗':'Barbarizou! ✨');
+ }catch(error){
+  button.dataset.busy='';button.disabled=false;button.classList.remove('is-following');button.textContent='＋ Seguir';
+  toast(error?.message||'Não foi possível seguir agora. Tente novamente.');
+ }
+}
+function bubbleRemoveDiscoveryCard(card){
+ if(!card||card.classList.contains('is-bubbling'))return;
+ card.classList.add('is-bubbling');
+ const list=card.parentElement;
+ card.addEventListener('animationend',function done(event){
+  if(event.target!==card||event.animationName!=='brilhaFollowBubbleBurst')return;
+  card.remove();
+  if(list&&!list.querySelector('.espiar-paradise-person')){
+   list.innerHTML='<div class="espiar-follow-empty">✨ Você conheceu todos os perfis disponíveis por enquanto!</div>';
+  }
+ },{once:false});
+}
+
 async function toggleBlockUser(id){if(!id||id===state.current)return;const exists=(state.blocks||[]).includes(id);if(!exists&&!confirm('Bloquear esta pessoa? Ela não poderá ver seu conteúdo nem enviar mensagens para você.'))return;try{const result=exists?await cloud.from('user_blocks').delete().eq('blocker_id',state.current).eq('blocked_id',id):await cloud.from('user_blocks').insert({blocker_id:state.current,blocked_id:id});if(result.error)throw result.error;if(!exists){await cloud.from('follows').delete().eq('follower_id',state.current).eq('following_id',id);await cloud.from('follows').delete().eq('follower_id',id).eq('following_id',state.current);await cloud.from('follow_requests').delete().or('and(requester_id.eq.'+state.current+',target_id.eq.'+id+'),and(requester_id.eq.'+id+',target_id.eq.'+state.current+')')}const{data:{user}}=await cloud.auth.getUser();await loadCloudState(user);render();toast(exists?'Pessoa desbloqueada.':'Pessoa bloqueada.')}catch(e){toast(e.message||'Não foi possível atualizar o bloqueio.')}}
 async function toggleMuteUser(id){if(!id||id===state.current)return;const exists=(state.mutes||[]).includes(id);try{const result=exists?await cloud.from('user_mutes').delete().eq('muter_id',state.current).eq('muted_id',id):await cloud.from('user_mutes').insert({muter_id:state.current,muted_id:id});if(result.error)throw result.error;const{data:{user}}=await cloud.auth.getUser();await loadCloudState(user);render();toast(exists?'Publicações reativadas.':'Pessoa silenciada.')}catch(e){toast(e.message||'Não foi possível atualizar o silenciamento.')}}
 function openFollowRequests(){const pending=(state.followRequests||[]).filter(r=>r.target_id===state.current&&r.status==='pending');
@@ -8344,5 +8392,46 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
  #espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface{
   left:35%!important;top:24%!important;width:42%!important;height:35%!important;
  }
+}
+</style>
+
+
+<style id="brilha-espiar-follow-bubble-burst-v1">
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling{
+ pointer-events:none!important;transform-origin:50% 55%!important;
+ animation:brilhaFollowBubbleBurst .48s cubic-bezier(.2,.75,.25,1) forwards!important;
+}
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling:before,
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling:after{
+ content:"";position:absolute;left:50%;top:48%;width:38px;height:38px;
+ border:2px solid rgba(255,151,213,.9);border-radius:50%;pointer-events:none;
+ animation:brilhaFollowBubbleRing .48s ease-out forwards;z-index:20;
+}
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling:after{
+ border-color:rgba(173,139,255,.85);animation-delay:.04s;
+}
+#espiarPlanetScreen .espiar-paradise-person{position:relative}
+#espiarPlanetScreen .espiar-paradise-person .espiar-follow-action.is-following{
+ opacity:.82;filter:saturate(.8);transform:scale(.97)
+}
+#espiarPlanetScreen .espiar-follow-empty{
+ grid-column:1/-1;padding:28px 12px;text-align:center;color:#9878a9;
+ font-size:13px;font-weight:750;background:#fff8;border-radius:16px;
+}
+@keyframes brilhaFollowBubbleBurst{
+ 0%{opacity:1;transform:scale(1)}
+ 35%{opacity:1;transform:scale(1.06)}
+ 72%{opacity:.55;transform:scale(.72)}
+ 100%{opacity:0;transform:scale(.18)}
+}
+@keyframes brilhaFollowBubbleRing{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+ 25%{opacity:1}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}
+}
+@media(prefers-reduced-motion:reduce){
+ #espiarPlanetScreen .espiar-paradise-person.is-bubbling{animation-duration:.01ms!important}
+ #espiarPlanetScreen .espiar-paradise-person.is-bubbling:before,
+ #espiarPlanetScreen .espiar-paradise-person.is-bubbling:after{animation-duration:.01ms!important}
 }
 </style>
