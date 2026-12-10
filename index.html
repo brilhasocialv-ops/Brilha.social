@@ -3316,7 +3316,7 @@ async function followDiscoveryUser(id,button){
    const prior=(state.followRequests||[]).find(r=>r.requester_id===state.current&&r.target_id===id);
    if(prior?.status==='pending'){throw new Error('Você já enviou uma solicitação para este perfil.')}
    if(prior?.status==='rejected'){throw new Error('Este usuário recusou sua solicitação de amizade.')}
-   const{data,error}=await cloud.from('follow_requests').insert({requester_id:state.current,target_id:id,status:'pending'}).select().single();
+   const{error}=await cloud.from('follow_requests').insert({requester_id:state.current,target_id:id,status:'pending'});
    if(error)throw error;
    state.followRequests=state.followRequests||[];
    state.followRequests.push(data||{requester_id:state.current,target_id:id,status:'pending',created_at:new Date().toISOString()});
