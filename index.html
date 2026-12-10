@@ -8415,3 +8415,31 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
  }
 }
 </style>
+
+<style id="brilha-espiar-photo-only-position-v4">
+/* Somente perfis que têm foto: centraliza a imagem no rosto. Iniciais T/L permanecem intactas. */
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface:has(> img){
+  left:33%!important;
+  top:34%!important;
+  width:34%!important;
+  height:34%!important;
+  transform:none!important;
+  aspect-ratio:1/1!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface:has(> img) > img{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+</style>
