@@ -8103,3 +8103,161 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
   clip-path:circle(50% at 50% 50%)!important;
 }
 </style>
+
+<style id="brilha-espiar-discovery-redesign-v1">
+/* Repaginação da descoberta: cartões arejados, foco no perfil e no mascote */
+#espiarPlanetScreen .espiar-planet-panel{
+  background:linear-gradient(155deg,#fffaff 0%,#fbf6ff 48%,#f2faff 100%)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 24px 70px rgba(40,17,65,.24),inset 0 1px 0 #fff!important;
+}
+#espiarPlanetScreen .brilha-discover-requests{
+  border:1px solid #ead8f5!important;
+  background:linear-gradient(105deg,#fff 0%,#fff4fb 55%,#f4f2ff 100%)!important;
+  box-shadow:0 8px 24px rgba(159,112,191,.12)!important;
+}
+#espiarPlanetScreen .espiar-paradise-scene{
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.98),rgba(255,255,255,.65) 38%,transparent 68%),
+    linear-gradient(160deg,#fff8fd 0%,#f8f2ff 55%,#f0faff 100%)!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:28px!important;
+  padding:20px 14px 24px!important;
+  box-shadow:inset 0 1px 0 #fff,0 12px 32px rgba(155,113,183,.10)!important;
+  overflow:hidden!important;
+}
+#espiarPlanetScreen .espiar-paradise-rainbow{
+  opacity:.30!important;filter:blur(.2px)!important;
+}
+#espiarPlanetScreen .brilha-discover-intro{
+  position:relative!important;z-index:3!important;margin:0 auto 20px!important;
+}
+#espiarPlanetScreen .brilha-discover-intro h2{
+  color:#8e4eaa!important;font-size:clamp(19px,3.8vw,25px)!important;
+  line-height:1.2!important;letter-spacing:-.45px!important;
+}
+#espiarPlanetScreen .brilha-discover-intro p{
+  color:#897493!important;font-size:13px!important;margin-top:7px!important;
+}
+#espiarPlanetScreen .espiar-paradise-profiles{
+  position:relative!important;z-index:4!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:16px!important;
+}
+#espiarPlanetScreen .espiar-paradise-person{
+  position:relative!important;isolation:isolate!important;
+  min-width:0!important;min-height:0!important;height:auto!important;
+  padding:14px 11px 13px!important;gap:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;
+  border:1px solid rgba(255,255,255,.98)!important;border-radius:25px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(255,249,255,.94) 62%,rgba(244,249,255,.98))!important;
+  box-shadow:0 9px 24px rgba(115,77,148,.12),inset 0 1px 0 #fff!important;
+  overflow:hidden!important;
+  animation:brilhaDiscoverCardIn .55s cubic-bezier(.2,.75,.25,1) both!important;
+  animation-delay:calc(var(--paradise-index,0)*70ms)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important;
+}
+#espiarPlanetScreen .espiar-paradise-person:before{
+  content:""!important;position:absolute!important;inset:0 0 auto!important;height:4px!important;
+  background:linear-gradient(90deg,#f48fc9,#b88af2,#76cde5)!important;opacity:.85!important;z-index:-1!important;
+}
+#espiarPlanetScreen .espiar-paradise-person:after{
+  content:"✧"!important;position:absolute!important;right:13px!important;top:11px!important;
+  color:#d9a6e9!important;font-size:17px!important;opacity:.7!important;
+  animation:brilhaDiscoverTwinkle 2.8s ease-in-out infinite!important;
+}
+#espiarPlanetScreen .espiar-paradise-person>b{
+  order:1!important;width:100%!important;margin:0 0 3px!important;
+  color:#624475!important;font-size:14px!important;line-height:1.25!important;
+  font-weight:900!important;text-align:center!important;text-shadow:none!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#espiarPlanetScreen .espiar-paradise-person>small{
+  order:2!important;width:100%!important;margin:0 0 3px!important;
+  color:#a087b0!important;font-size:11px!important;line-height:1.2!important;
+  text-align:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#espiarPlanetScreen .espiar-paradise-person>.brilha-unicorn-avatar{
+  order:3!important;position:relative!important;
+  width:100%!important;height:190px!important;min-height:190px!important;flex:0 0 190px!important;
+  margin:0 auto 7px!important;padding:0!important;
+  display:grid!important;place-items:center!important;
+  background:radial-gradient(ellipse at 50% 80%,rgba(214,180,245,.23),transparent 68%)!important;
+  border:0!important;overflow:visible!important;
+}
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d{
+  position:relative!important;width:min(100%,168px)!important;max-width:168px!important;
+  height:188px!important;display:block!important;flex:none!important;
+  animation:brilhaDiscoverUnicornFloat 4s ease-in-out infinite!important;
+  filter:drop-shadow(0 10px 10px rgba(89,48,119,.22))!important;
+}
+#espiarPlanetScreen .espiar-paradise-person:nth-child(2n) .brilha-unicorn-3d{animation-delay:-1.4s!important}
+#espiarPlanetScreen .espiar-paradise-person:nth-child(3n) .brilha-unicorn-3d{animation-delay:-2.3s!important}
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d-art{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+}
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-userface{
+  position:absolute!important;left:50%!important;top:40%!important;
+  width:39%!important;height:auto!important;aspect-ratio:1/1!important;
+  transform:translate(-50%,-50%)!important;box-sizing:border-box!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;
+  border:3px solid #fff!important;border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  background:#e8d7f4!important;z-index:8!important;
+  box-shadow:0 0 0 2px #d9b0ed,0 4px 10px rgba(55,25,77,.24)!important;
+}
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-userface img,
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-userface>span{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+#espiarPlanetScreen .espiar-paradise-person>button:last-child{
+  order:4!important;position:relative!important;z-index:5!important;
+  width:100%!important;min-width:0!important;min-height:42px!important;height:42px!important;
+  margin:0!important;padding:8px 10px!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(255,255,255,.9)!important;border-radius:18px!important;
+  background:linear-gradient(105deg,#e85cab 0%,#bb69d5 52%,#7770e8 100%)!important;
+  color:#fff!important;font-size:13px!important;font-weight:900!important;
+  box-shadow:0 6px 14px rgba(176,91,190,.24),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  transition:transform .2s ease,filter .2s ease!important;
+}
+#espiarPlanetScreen .espiar-paradise-person>button:last-child:active{transform:scale(.96)!important;filter:brightness(1.06)!important}
+#espiarPlanetScreen .espiar-planet-hint{
+  color:#8f789d!important;font-size:12px!important;margin:12px 0 10px!important;
+}
+#espiarPlanetScreen .espiar-planet-back{
+  border-radius:18px!important;box-shadow:0 7px 18px rgba(164,112,193,.18)!important;
+}
+@keyframes brilhaDiscoverCardIn{
+  from{opacity:0;transform:translateY(14px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes brilhaDiscoverUnicornFloat{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-6px) rotate(1deg)}
+}
+@keyframes brilhaDiscoverTwinkle{
+  0%,100%{opacity:.35;transform:scale(.82) rotate(0)}
+  50%{opacity:1;transform:scale(1.16) rotate(18deg)}
+}
+@media(max-width:390px){
+ #espiarPlanetScreen .espiar-paradise-scene{padding:16px 10px 20px!important}
+ #espiarPlanetScreen .espiar-paradise-profiles{gap:11px!important}
+ #espiarPlanetScreen .espiar-paradise-person{padding:12px 8px 11px!important;border-radius:21px!important}
+ #espiarPlanetScreen .espiar-paradise-person>.brilha-unicorn-avatar{height:164px!important;min-height:164px!important;flex-basis:164px!important}
+ #espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d{height:162px!important;max-width:145px!important}
+ #espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-userface{top:40%!important;width:39%!important}
+ #espiarPlanetScreen .espiar-paradise-person>button:last-child{min-height:39px!important;height:39px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #espiarPlanetScreen .espiar-paradise-person,
+ #espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d,
+ #espiarPlanetScreen .espiar-paradise-person:after{animation:none!important}
+}
+</style>
