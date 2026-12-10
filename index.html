@@ -7874,3 +7874,23 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 @keyframes divaLauncherSparkle{0%,100%{opacity:.45;transform:scale(.78) rotate(0)}50%{opacity:1;transform:scale(1.28) rotate(22deg)}}
 @media(prefers-reduced-motion:reduce){#diva-launcher.diva-launcher:before,#diva-launcher.diva-launcher:after{animation:none!important}}
 </style>
+
+<style id="brilha-espiar-avatar-circle-fix">
+/* Mantém a foto do perfil perfeitamente circular e encaixada na moldura do unicórnio */
+#espiarPlanetScreen .brilha-unicorn-userface{
+  box-sizing:border-box!important;
+  width:36.7%!important;height:36.7%!important;
+  aspect-ratio:1/1!important;border-radius:50%!important;
+  overflow:hidden!important;clip-path:circle(50% at 50% 50%)!important;
+}
+#espiarPlanetScreen .unicorn-variant-2 .brilha-unicorn-userface{width:36%!important;height:36%!important}
+#espiarPlanetScreen .unicorn-variant-3 .brilha-unicorn-userface{width:37.3%!important;height:37.3%!important}
+#espiarPlanetScreen .brilha-unicorn-userface img,
+#espiarPlanetScreen .brilha-unicorn-userface>span{
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  max-width:none!important;max-height:none!important;aspect-ratio:1/1!important;
+  border-radius:50%!important;object-fit:cover!important;object-position:center!important;
+  overflow:hidden!important;clip-path:circle(50% at 50% 50%)!important;
+}
+</style>
