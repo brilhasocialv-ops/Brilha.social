@@ -3085,7 +3085,7 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 
 <style id="espiar-wordmark-refresh-v1">.espiar-dark-header .espiar-brilha-logo.espiar-wordmark{width:clamp(150px,42vw,230px)!important;max-height:66px!important;object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 9px #b77ae866)}@media(max-width:420px){.espiar-dark-header .espiar-brilha-logo.espiar-wordmark{width:clamp(138px,43vw,176px)!important;max-height:54px!important}}</style>
 <style id="espiar-wordmark-left-alignment-v1">
-/* Posiciona a marca Espiar no canto esquerdo do cabeçalho, mantendo a Diva à direita. */
+/* Mantém o logo no canto esquerdo e a Diva à direita. */
 .espiar-dark .espiar-dark-header .espiar-title-row{
   justify-content:flex-start!important;
   flex-wrap:nowrap!important;
@@ -3101,26 +3101,23 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 .espiar-dark .espiar-dark-header .espiar-title-row .espiar-diva-launcher{
   margin-left:auto!important;
 }
-@media(prefers-reduced-motion:reduce){
-  .espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{animation:none!important}
-}
-
-<style id="espiar-wordmark-holographic-motion-v1">
-/* Brilho holográfico contínuo e discreto, sem deslocar o logo do canto esquerdo. */
-@keyframes espiarWordmarkGlow{
-  0%,100%{filter:brightness(1) saturate(1) drop-shadow(0 3px 7px rgba(183,122,232,.34));}
-  50%{filter:brightness(1.16) saturate(1.22) drop-shadow(0 4px 13px rgba(238,145,221,.72)) drop-shadow(0 0 7px rgba(126,205,255,.48));}
-}
-.espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{
-  animation:espiarWordmarkGlow 2.8s ease-in-out infinite!important;
-  will-change:filter;
-}
-@media(prefers-reduced-motion:reduce){
-  .espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{
-    animation:none!important;
+</style>
+<style id="espiar-wordmark-holographic-motion-v2">
+/* Pulso holográfico evidente, sem mover o logo de sua posição. */
+@keyframes espiarWordmarkGlowV2{
+  0%,100%{
+    opacity:1;
+    filter:brightness(1) saturate(1.05) drop-shadow(0 2px 5px rgba(183,122,232,.38));
+  }
+  50%{
+    opacity:.88;
+    filter:brightness(1.55) saturate(1.65) drop-shadow(0 0 9px rgba(255,145,224,.95)) drop-shadow(0 0 16px rgba(126,205,255,.82));
   }
 }
-</style>
+.espiar-dark .espiar-dark-header .espiar-title-row img.espiar-brilha-logo.espiar-wordmark{
+  animation:espiarWordmarkGlowV2 1.8s ease-in-out infinite!important;
+  will-change:filter,opacity;
+}
 </style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
