@@ -3077,6 +3077,11 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 .espiar-google-heart-sparkle{font-size:24px!important}
 @media(prefers-reduced-motion:reduce){.espiar-google-heart-wrap{transition:none!important;transform:scale(1)!important}.espiar-google-heart-reveal.is-revealing .espiar-google-heart-wrap{transform:scale(1.08)!important}}
 </style>
+
+<style id="espiar-google-direct-open-v1">
+/* Abrir leva diretamente à busca real do Google, sem tela ou transição intermediária. */
+#espiarGoogleHeartReveal,.espiar-google-heart-reveal{display:none!important}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -3275,13 +3280,7 @@ async function searchExploreGoogle(){
 
 function openExploreGoogleWithHeart(url){
  const safe=exploreSafeUrl(url);if(!safe)return;
- if(document.getElementById('espiarGoogleHeartReveal'))return;
- const query=new URL(safe).searchParams.get('q')||'';
- const overlay=document.createElement('div');overlay.id='espiarGoogleHeartReveal';overlay.className='espiar-google-heart-reveal';
- overlay.innerHTML='<div class="espiar-google-heart-wrap"><div class="espiar-google-heart-window"><div class="espiar-google-page"><div class="espiar-google-page-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div><div class="espiar-google-page-search">'+esc(query)+'</div><div class="espiar-google-page-tabs">Tudo　 Imagens　 Vídeos　 Notícias</div><div class="espiar-google-page-result"><b>'+esc(query)+'</b><i>Pesquisa Google</i><small>Resultados da sua busca</small></div><div class="espiar-google-page-result"><b>Google</b><i>Encontre o que você procura</i><small>Pesquisando na web...</small></div></div><span class="espiar-google-heart-glow">♥</span></div><span class="espiar-google-heart-sparkle sparkle-one">✦</span><span class="espiar-google-heart-sparkle sparkle-two">✧</span><span class="espiar-google-heart-sparkle sparkle-three">✧</span></div>';
- document.body.appendChild(overlay);
- requestAnimationFrame(()=>overlay.classList.add('is-visible'));
- window.setTimeout(()=>{overlay.classList.add('is-revealing');window.setTimeout(()=>location.assign(safe),260)},760);
+ location.assign(safe);
 }
 function filterExploreTag(button){
   document.querySelectorAll('.espiar-dark-tag').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});
