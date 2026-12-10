@@ -3226,7 +3226,17 @@ async function searchExploreGoogle(){
  if(q===exploreGoogleLast)return;
  exploreGoogleLast=q;
  const allUrl='https://www.google.com/search?q='+encodeURIComponent(q);
- box.innerHTML='<div class="espiar-google-preview-list"><a class="espiar-google-preview espiar-google-open-button" href="'+esc(allUrl)+'" target="_blank" rel="noopener noreferrer">Abrir</a></div>';
+ box.innerHTML='<div class="espiar-google-preview-list"><button type="button" class="espiar-google-open-button" data-url="'+esc(allUrl)+'" onclick="openExploreGoogleWithHeart(this.dataset.url)">Abrir</button></div>';
+}
+
+function openExploreGoogleWithHeart(url){
+ const safe=exploreSafeUrl(url);if(!safe)return;
+ if(document.getElementById('espiarGoogleHeartReveal'))return;
+ const overlay=document.createElement('div');overlay.id='espiarGoogleHeartReveal';overlay.className='espiar-google-heart-reveal';
+ overlay.innerHTML='<div class="espiar-google-heart-wrap"><span class="espiar-google-heart" aria-hidden="true">♥</span><span class="espiar-google-heart-sparkle sparkle-one">✦</span><span class="espiar-google-heart-sparkle sparkle-two">✧</span><span class="espiar-google-heart-sparkle sparkle-three">✧</span><p>Preparando sua busca...</p></div>';
+ document.body.appendChild(overlay);
+ requestAnimationFrame(()=>overlay.classList.add('is-visible'));
+ window.setTimeout(()=>{overlay.classList.add('is-revealing');window.setTimeout(()=>location.assign(safe),520)},1550);
 }
 function filterExploreTag(button){
   document.querySelectorAll('.espiar-dark-tag').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});
@@ -8413,4 +8423,26 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 .espiar-google-preview-list{display:flex!important;justify-content:center!important;align-items:center!important;width:100%;padding:5px 0 3px}
 .espiar-google-open-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:132px;max-width:190px;min-height:42px;box-sizing:border-box;padding:10px 30px!important;border:1px solid #ffffffaa!important;border-radius:999px!important;background:linear-gradient(105deg,#ff9bc7 0%,#ffca8a 20%,#f9e98b 38%,#a8e9c4 57%,#9edcff 76%,#c7a6ff 100%)!important;color:#60466f!important;font-family:Georgia,'Times New Roman',serif!important;font-size:15px!important;font-weight:700!important;letter-spacing:.5px;text-decoration:none!important;text-align:center!important;box-shadow:0 5px 15px #b78bd533,inset 0 1px 2px #ffffffd9!important;transition:transform .2s ease,box-shadow .2s ease!important}
 .espiar-google-open-button:active{transform:scale(.96)!important;box-shadow:0 2px 8px #b78bd544,inset 0 1px 2px #ffffffd9!important}
+</style>
+
+<style>
+/* Brilho animado do botão e transição de coração antes do Google */
+.espiar-google-open-button{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;animation:espiarOpenPulse 2.1s ease-in-out infinite}
+.espiar-google-open-button:before{content:"";position:absolute;top:-40%;left:-65%;width:42%;height:180%;background:linear-gradient(90deg,transparent,#ffffffd9,transparent);transform:rotate(24deg);animation:espiarOpenShimmer 2.8s ease-in-out infinite;z-index:-1}
+.espiar-google-open-button:after{content:"✦";position:absolute;right:13px;top:5px;color:#fff;font-size:10px;text-shadow:0 0 8px #fff,0 0 14px #d58aff;animation:espiarOpenTwinkle 1.3s ease-in-out infinite}
+@keyframes espiarOpenShimmer{0%,35%{left:-65%;opacity:0}48%{opacity:1}75%,100%{left:130%;opacity:0}}
+@keyframes espiarOpenPulse{0%,100%{box-shadow:0 5px 15px #b78bd533,inset 0 1px 2px #ffffffd9}50%{box-shadow:0 7px 24px #df8fe8a6,0 0 16px #a8dfff88,inset 0 1px 4px #fff}}
+@keyframes espiarOpenTwinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+.espiar-google-heart-reveal{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff 0%,#fff7fd 35%,#e9d9ff 100%);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.espiar-google-heart-reveal.is-visible{opacity:1;visibility:visible}
+.espiar-google-heart-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;transform:scale(.35);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .35s ease}
+.espiar-google-heart-reveal.is-visible .espiar-google-heart-wrap{transform:scale(1);opacity:1}
+.espiar-google-heart{font-family:Arial,sans-serif;font-size:clamp(150px,42vw,280px);line-height:.9;background:linear-gradient(145deg,#ff79b7 5%,#ffb0cf 24%,#c99cff 48%,#86d9ff 70%,#9ce8c3 92%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #ff9ad9) drop-shadow(0 0 32px #b99aff);animation:espiarHeartBeat .9s ease-in-out infinite alternate}
+.espiar-google-heart-wrap p{margin:0;color:#84609a;font-family:Georgia,serif;font-size:14px;letter-spacing:.5px}
+.espiar-google-heart-sparkle{position:absolute;color:#fff;font-size:34px;text-shadow:0 0 8px #e78bff,0 0 20px #a4dfff;animation:espiarHeartSparkle 1.2s ease-in-out infinite alternate}
+.espiar-google-heart-sparkle.sparkle-one{top:8%;left:-22%}.espiar-google-heart-sparkle.sparkle-two{top:22%;right:-20%;animation-delay:.3s}.espiar-google-heart-sparkle.sparkle-three{bottom:28%;left:-17%;animation-delay:.6s}
+@keyframes espiarHeartBeat{from{transform:scale(.94)}to{transform:scale(1.08)}}
+@keyframes espiarHeartSparkle{from{opacity:.25;transform:scale(.6) rotate(0)}to{opacity:1;transform:scale(1.3) rotate(35deg)}}
+.espiar-google-heart-reveal.is-revealing{opacity:0;transform:scale(1.12);transition:opacity .5s ease,transform .5s ease}
+@media(prefers-reduced-motion:reduce){.espiar-google-open-button,.espiar-google-open-button:before,.espiar-google-open-button:after,.espiar-google-heart,.espiar-google-heart-sparkle{animation:none!important}}
 </style>
