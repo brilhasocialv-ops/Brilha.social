@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Espiar">
+<defs>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#ffb8e4" offset=".2"/><stop stop-color="#9eeaff" offset=".43"/><stop stop-color="#b99aff" offset=".68"/><stop stop-color="#fff0b7" offset=".86"/><stop stop-color="#fff" offset="1"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#e9d9ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fe8ff" stop-opacity=".7"/></linearGradient>
+ <radialGradient id="iris" cx="35%" cy="25%"><stop stop-color="#fff"/><stop offset=".28" stop-color="#e8b8ff"/><stop offset=".58" stop-color="#9b6de8"/><stop offset=".82" stop-color="#39c8e8"/><stop offset="1" stop-color="#6b3bb3"/></radialGradient>
+ <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#e6b8ff"/><stop offset=".65" stop-color="#8ce8ed"/><stop offset="1" stop-color="#f9b8dd"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feColorMatrix values="0 0 0 0 .43 0 0 0 0 .25 0 0 0 0 .68 0 0 0 .24 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)">
+ <path d="M86 87l25 25" stroke="#b68de8" stroke-width="17" stroke-linecap="round"/>
+ <path d="M86 87l25 25" stroke="url(#handle)" stroke-width="12" stroke-linecap="round"/>
+ <path d="M88 89l20 20" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>
+ <circle cx="53" cy="52" r="39" fill="url(#glass)" stroke="#8b63c8" stroke-opacity=".45" stroke-width="3"/>
+ <circle cx="53" cy="52" r="36.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+ <circle cx="53" cy="52" r="31.5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>
+ <path d="M25 53c8-12 19-18 29-18 12 0 23 7 29 18-7 11-17 17-29 17-11 0-21-6-29-17z" fill="#fff" fill-opacity=".72" stroke="#a36ed0" stroke-width="1.8"/>
+ <circle cx="54" cy="53" r="14" fill="url(#iris)" stroke="#fff" stroke-width="1.6"/>
+ <circle cx="54" cy="53" r="6.5" fill="#30204f"/>
+ <path d="M27 47q8-10 17-11M29 44l-4-6m10 3-1-7m8 5 2-7" fill="none" stroke="#4a2d75" stroke-width="3" stroke-linecap="round"/>
+ <path d="M60 43c-1-5 5-7 8-2 3-5 9-3 8 2-1 5-8 9-8 9s-7-4-8-9z" fill="#fff"/>
+ <path d="M31 28q17-12 36-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+ <path d="M91 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" stroke="#d69be9" stroke-width="1"/>
+ <path d="M19 80l1.5 4.5L25 86l-4.5 1.5L19 92l-1.5-4.5L13 86l4.5-1.5z" fill="#fff" stroke="#d69be9"/>
+ <path d="M78 104q-5-7-10 0 0 7 10 13 10-6 10-13-5-7-10 0z" fill="#f6c7ed" stroke="#fff" stroke-width="1.5"/>
+</g>
+</svg>
