@@ -8384,3 +8384,34 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
  #espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d{animation:none!important}
 }
 </style>
+
+<style id="brilha-espiar-face-center-head-v3">
+/* Corrige o deslocamento horizontal: a abertura da cabeça fica à direita no mascote 3D */
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface{
+  left:50%!important;
+  top:34%!important;
+  width:34%!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  transform:none!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  z-index:12!important;
+}
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface img,
+#espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface>span{
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  max-width:none!important;max-height:none!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+@media(max-width:390px){
+ #espiarPlanetScreen .espiar-paradise-person .brilha-unicorn-3d .brilha-unicorn-userface{
+  left:50%!important;top:34%!important;width:34%!important;
+ }
+}
+</style>
