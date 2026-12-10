@@ -3104,6 +3104,23 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 @media(prefers-reduced-motion:reduce){
   .espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{animation:none!important}
 }
+
+<style id="espiar-wordmark-holographic-motion-v1">
+/* Brilho holográfico contínuo e discreto, sem deslocar o logo do canto esquerdo. */
+@keyframes espiarWordmarkGlow{
+  0%,100%{filter:brightness(1) saturate(1) drop-shadow(0 3px 7px rgba(183,122,232,.34));}
+  50%{filter:brightness(1.16) saturate(1.22) drop-shadow(0 4px 13px rgba(238,145,221,.72)) drop-shadow(0 0 7px rgba(126,205,255,.48));}
+}
+.espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{
+  animation:espiarWordmarkGlow 2.8s ease-in-out infinite!important;
+  will-change:filter;
+}
+@media(prefers-reduced-motion:reduce){
+  .espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{
+    animation:none!important;
+  }
+}
+</style>
 </style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
