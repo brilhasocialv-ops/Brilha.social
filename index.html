@@ -596,7 +596,7 @@ body.theme-cheirodecouro{
 @media(max-width:380px){.story-viewer .story-bubbles{right:58px!important;bottom:100px!important}.story-viewer .story-inline-comment{right:60px!important}.story-viewer .story-comment-bubble{max-width:78%!important;padding:7px 9px 7px 7px!important}.story-viewer .story-comment-bubble .bubble-avatar{width:27px!important;height:27px!important;flex-basis:27px!important}}
 @media(prefers-reduced-motion:reduce){.story-viewer .story-comment-bubble{animation:none!important}}</style>
 <style id="boot-screen-style">
-#boot-screen{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 12% 12%,#fff0dc,transparent 38%),radial-gradient(ellipse at 88% 88%,#f0e6ff,transparent 40%),#fffaf5;color:#29204c;font:15px/1.5 system-ui,sans-serif;text-align:center}#boot-screen section{width:min(100%,360px);padding:30px 24px;border:1px solid #fff;border-radius:28px;background:#ffffffd9;box-shadow:0 16px 45px #59416a18}#boot-screen .boot-logo{font-size:46px;font-weight:900;letter-spacing:-2px;background:linear-gradient(105deg,#ff8a63,#ffc64e,#9bd76f,#54c9d8,#8874ec,#dc70c7);background-clip:text;-webkit-background-clip:text;color:transparent}#boot-screen p{color:#77728c;margin:8px 0 18px}#boot-screen button{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(105deg,#ff8a63,#ffc64e,#9bd76f,#54c9d8,#8874ec,#dc70c7);color:white;font-weight:800}</style>
+#boot-screen{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 12% 12%,#fff0dc,transparent 38%),radial-gradient(ellipse at 88% 88%,#f0e6ff,transparent 40%),#fffaf5;color:#29204c;font:15px/1.5 system-ui,sans-serif;text-align:center}#boot-screen section{width:min(100%,360px);padding:30px 24px;border:1px solid #fff;border-radius:28px;background:#ffffffd9;box-shadow:0 16px 45px #59416a18}#boot-screen .boot-logo{font-size:46px;font-weight:900;letter-spacing:-2px;background:linear-gradient(105deg,#ff8a63,#ffc64e,#9bd76f,#54c9d8,#8874ec,#dc70c7);background-clip:text;-webkit-background-clip:text;color:transparent}#boot-screen p{color:#77728c;margin:8px 0 18px}#boot-screen button{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(105deg,#ff8a63,#ffc64e,#9bd76f,#54c9d8,#8874ec,#dc70c7);color:white;font-weight:800}#boot-screen .boot-minimal{width:min(100%,300px);padding:28px 20px;border:0;border-radius:0;background:transparent;box-shadow:none}#boot-screen .boot-logo{font-size:clamp(54px,15vw,76px);animation:bootLogoGlow 1.8s ease-in-out infinite alternate}#boot-screen .boot-sparkles{margin-top:18px;color:#a56acb;letter-spacing:7px;animation:bootSparkle 1.25s ease-in-out infinite}@keyframes bootLogoGlow{from{filter:drop-shadow(0 2px 5px #d58bd455);transform:scale(.98)}to{filter:drop-shadow(0 5px 15px #d58bd499);transform:scale(1.02)}}@keyframes bootSparkle{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){#boot-screen .boot-logo,#boot-screen .boot-sparkles{animation:none!important}}</style>
 <style id="feed-comments-holographic-refresh">
 /* Visual exclusivo da janela de comentários do feed */
 #commentsOverlay .comments-modal{
@@ -3034,26 +3034,21 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 @media(prefers-reduced-motion:reduce){.espiar-nav-logo{transition:none!important}}
 </style>
 </head>
-<body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section><div class="boot-logo">Brilha</div><h1>Preparando seu espaço ✨</h1><p>Estamos conectando tudo para você entrar.</p><div aria-hidden="true">✦　✧　✦</div></section></main></div>
+<body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
-(function(){var timer=window.setTimeout(showSlow,15000);
-  function showSlow(){
-    var screen=document.getElementById('boot-screen');
-    if(!screen)return;
-    screen.innerHTML='<section><div class="boot-logo">Brilha</div><h1>Estamos preparando seu espaço ✨</h1><p>O carregamento está demorando. Confira sua conexão e tente novamente.</p><button type="button" onclick="location.reload()">Recarregar Brilha</button></section>';
+(function(){
+ var timer=window.setTimeout(function(){
+  var screen=document.getElementById('boot-screen');
+  if(!screen)return;
+  screen.innerHTML='<section class="boot-minimal"><div class="boot-logo">Brilha</div><p style="color:#77728c;margin:14px 0">Não foi possível conectar agora.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section>';
+ },20000);
+ window.addEventListener('error',function(event){
+  if(event.target&&event.target.tagName==='SCRIPT'){
+   var screen=document.getElementById('boot-screen');
+   if(screen)screen.innerHTML='<section class="boot-minimal"><div class="boot-logo">Brilha</div><p style="color:#77728c;margin:14px 0">Falha ao carregar um recurso.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section>';
   }
-  window.addEventListener('error',function(event){var screen=document.getElementById('boot-screen');
-    if(!screen)return;
-    if(event.target&&event.target.tagName==='SCRIPT'){
-      screen.innerHTML='<section><div class="boot-logo">Brilha</div><h1>Não foi possível iniciar</h1><p>Um recurso necessário não carregou. Verifique sua conexão e tente novamente.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section>';
-    }else if(!event.target){
-      screen.innerHTML='<section><div class="boot-logo">Brilha</div><h1>Ocorreu um erro ao abrir</h1><p>Atualize o aplicativo para continuar.</p><button type="button" onclick="location.reload()">Recarregar Brilha</button></section>';
-    }
-  },true);
-  window.addEventListener('unhandledrejection',function(){
-    var screen=document.getElementById('boot-screen');
-    if(screen)showSlow();
-  });
+ },true);
+ window.addEventListener('unhandledrejection',function(event){console.warn('Brilha: falha de inicialização',event.reason)});
 })();
 </script><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
