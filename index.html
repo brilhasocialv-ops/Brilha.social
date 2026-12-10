@@ -3033,6 +3033,50 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 .nav button:hover .espiar-nav-logo{transform:scale(1.1) rotate(-4deg)}
 @media(prefers-reduced-motion:reduce){.espiar-nav-logo{transition:none!important}}
 </style>
+
+<style id="espiar-google-heart-transparent-window-v2">
+/* Revelação rápida: página de busca aparece dentro de um coração sem painel de fundo. */
+.espiar-google-heart-reveal{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:grid!important;place-items:center!important;
+ background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transition:opacity .16s ease,visibility .16s ease!important;
+}
+.espiar-google-heart-reveal.is-visible{opacity:1!important;visibility:visible!important}
+.espiar-google-heart-wrap{
+ position:relative!important;width:min(88vw,440px)!important;height:min(78vh,590px)!important;
+ display:block!important;transform:scale(.18)!important;opacity:0!important;
+ transition:transform .72s cubic-bezier(.16,1,.3,1),opacity .16s ease!important;
+}
+.espiar-google-heart-reveal.is-visible .espiar-google-heart-wrap{transform:scale(1)!important;opacity:1!important}
+.espiar-google-heart-window{
+ position:absolute!important;inset:0!important;overflow:hidden!important;
+ clip-path:polygon(50% 94%,8% 54%,2% 42%,2% 30%,7% 19%,18% 13%,29% 14%,40% 23%,50% 34%,60% 23%,71% 14%,82% 13%,93% 19%,98% 30%,98% 42%,92% 54%)!important;
+ background:rgba(255,255,255,.36)!important;
+ filter:drop-shadow(0 0 18px rgba(220,125,220,.42))!important;
+}
+.espiar-google-page{
+ position:absolute!important;inset:0!important;padding:18% 12% 12%!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,250,255,.62),rgba(235,247,255,.7))!important;
+ border:1px solid rgba(255,255,255,.65)!important;
+ backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+ color:#51465f!important;font-family:Arial,sans-serif!important;
+}
+.espiar-google-page-logo{display:flex;justify-content:center;gap:1px;font-size:clamp(25px,7vw,39px);font-weight:600;letter-spacing:-2px;margin:0 auto 14px}
+.espiar-google-page-logo span:nth-child(1),.espiar-google-page-logo span:nth-child(4){color:#4285f4}
+.espiar-google-page-logo span:nth-child(2),.espiar-google-page-logo span:nth-child(6){color:#ea4335}
+.espiar-google-page-logo span:nth-child(3){color:#fbbc05}.espiar-google-page-logo span:nth-child(5){color:#34a853}
+.espiar-google-page-search{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:9px 13px;border:1px solid #ded8e7;border-radius:30px;background:#ffffffc9;font-size:11px;box-shadow:0 2px 8px #51465f12}
+.espiar-google-page-tabs{margin:12px 0 10px;padding-bottom:7px;border-bottom:1px solid #dcd4e3;font-size:9px;color:#766a82;white-space:nowrap}
+.espiar-google-page-result{display:grid;gap:4px;margin:10px 0;padding:8px 9px;border-radius:10px;background:#ffffff9c;box-shadow:0 2px 8px #51465f0b}
+.espiar-google-page-result b{font-size:10px;color:#315f9f}.espiar-google-page-result i{font-size:8px;color:#54815d;font-style:normal}.espiar-google-page-result small{font-size:8px;color:#766f80}
+.espiar-google-heart-glow{position:absolute;inset:0;display:grid;place-items:center;color:transparent;font-size:clamp(220px,75vw,480px);line-height:1;background:linear-gradient(145deg,#ff8ac5aa,#bd9aff99,#82dfff99);background-clip:text;-webkit-background-clip:text;opacity:.2;pointer-events:none}
+.espiar-google-heart-reveal.is-revealing{opacity:0!important;transition:opacity .22s ease!important}
+.espiar-google-heart-reveal.is-revealing .espiar-google-heart-wrap{transform:scale(1.2)!important;opacity:.15!important}
+.espiar-google-heart-sparkle{font-size:24px!important}
+@media(prefers-reduced-motion:reduce){.espiar-google-heart-wrap{transition:none!important;transform:scale(1)!important}.espiar-google-heart-reveal.is-revealing .espiar-google-heart-wrap{transform:scale(1.08)!important}}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -3232,11 +3276,12 @@ async function searchExploreGoogle(){
 function openExploreGoogleWithHeart(url){
  const safe=exploreSafeUrl(url);if(!safe)return;
  if(document.getElementById('espiarGoogleHeartReveal'))return;
+ const query=new URL(safe).searchParams.get('q')||'';
  const overlay=document.createElement('div');overlay.id='espiarGoogleHeartReveal';overlay.className='espiar-google-heart-reveal';
- overlay.innerHTML='<div class="espiar-google-heart-wrap"><span class="espiar-google-heart" aria-hidden="true">♥</span><span class="espiar-google-heart-sparkle sparkle-one">✦</span><span class="espiar-google-heart-sparkle sparkle-two">✧</span><span class="espiar-google-heart-sparkle sparkle-three">✧</span><p>Preparando sua busca...</p></div>';
+ overlay.innerHTML='<div class="espiar-google-heart-wrap"><div class="espiar-google-heart-window"><div class="espiar-google-page"><div class="espiar-google-page-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div><div class="espiar-google-page-search">'+esc(query)+'</div><div class="espiar-google-page-tabs">Tudo　 Imagens　 Vídeos　 Notícias</div><div class="espiar-google-page-result"><b>'+esc(query)+'</b><i>Pesquisa Google</i><small>Resultados da sua busca</small></div><div class="espiar-google-page-result"><b>Google</b><i>Encontre o que você procura</i><small>Pesquisando na web...</small></div></div><span class="espiar-google-heart-glow">♥</span></div><span class="espiar-google-heart-sparkle sparkle-one">✦</span><span class="espiar-google-heart-sparkle sparkle-two">✧</span><span class="espiar-google-heart-sparkle sparkle-three">✧</span></div>';
  document.body.appendChild(overlay);
  requestAnimationFrame(()=>overlay.classList.add('is-visible'));
- window.setTimeout(()=>{overlay.classList.add('is-revealing');window.setTimeout(()=>location.assign(safe),520)},1550);
+ window.setTimeout(()=>{overlay.classList.add('is-revealing');window.setTimeout(()=>location.assign(safe),260)},760);
 }
 function filterExploreTag(button){
   document.querySelectorAll('.espiar-dark-tag').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});
