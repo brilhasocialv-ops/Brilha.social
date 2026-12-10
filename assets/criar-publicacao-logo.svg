@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="title desc">
+<title id="title">Criar publicação</title><desc id="desc">Câmera tridimensional holográfica com botão de adicionar e lente em arco-íris.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".48" stop-color="#e9dcff"/><stop offset="1" stop-color="#b9e9ff"/></linearGradient>
+ <linearGradient id="rainbow" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ff86bd"/><stop offset=".28" stop-color="#c49aff"/><stop offset=".56" stop-color="#7edcff"/><stop offset=".8" stop-color="#9ce8c7"/><stop offset="1" stop-color="#ffe29a"/></linearGradient>
+ <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9b7e0"/><stop offset=".5" stop-color="#9d9bff"/><stop offset="1" stop-color="#75dfff"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="108" cy="184" rx="68" ry="12" fill="#a9a2d9" opacity=".18"/>
+<g filter="url(#shadow)" transform="rotate(-7 108 112)">
+ <rect x="35" y="65" width="150" height="105" rx="29" fill="url(#body)" stroke="#fff" stroke-width="5"/>
+ <path d="M69 66 82 48Q86 42 96 42h31q9 0 14 8l12 16" fill="url(#body)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+ <rect x="47" y="77" width="126" height="80" rx="22" fill="#fff" opacity=".25"/>
+ <circle cx="110" cy="117" r="43" fill="url(#rainbow)" stroke="#fff" stroke-width="6"/>
+ <circle cx="110" cy="117" r="33" fill="url(#lens)" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+ <circle cx="110" cy="117" r="23" fill="#7772bd" opacity=".32"/>
+ <circle cx="110" cy="117" r="15" fill="#fff" opacity=".55"/>
+ <path d="M96 101q13-10 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+ <circle cx="159" cy="88" r="6" fill="#fff" opacity=".9"/>
+ <path d="M58 88h13" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</g>
+<g filter="url(#glow)"><circle cx="167" cy="55" r="25" fill="url(#rainbow)" stroke="#fff" stroke-width="5"/><path d="M167 42v26M154 55h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+<path d="m43 48 4 10 10 4-10 4-4 10-4-10-10-4 10-4zM183 132l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" stroke="#d9c7ff" stroke-width="2"/>
+<circle cx="44" cy="137" r="4" fill="#ff9bc9"/><circle cx="190" cy="82" r="3" fill="#8edfff"/>
+</svg>
