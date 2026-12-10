@@ -3214,7 +3214,7 @@ function explorePage(){
    const tagStrip='';
   const suggested=(state.users||[]).filter(u=>u.id!==state.current&&!(state.follows||[]).includes(state.current+'>'+u.id)&&!(state.blocks||[]).includes(u.id)).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
   const suggestedPreview=suggested.slice(0,3);
-  const suggestedCards=suggestedPreview.length?suggestedPreview.map(u=>'<article class="espiar-new-profile">'+'<button type="button" class="espiar-new-profile-photo" onclick="openPublicProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="Foto de '+esc(u.name)+'">':'<span>'+esc(initials(u.name))+'</span>')+'</button>'+'<button type="button" onclick="openPublicProfile(\''+u.id+'\')"><b>'+esc(u.name)+'</b><small>@'+esc(u.username||exploreHandle(u))+'</small></button><button type="button" class="espiar-follow-mini" onclick="followUser(\''+u.id+'\')">Seguir</button></article>').join(''):'<small>Novas divas aparecerão aqui conforme entrarem na comunidade. ✨</small>';
+  const suggestedCards=suggestedPreview.length?suggestedPreview.map(u=>'<article class="espiar-new-profile">'+'<button type="button" class="espiar-new-profile-photo" onclick="openPublicProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="Foto de '+esc(u.name)+'">':'<span>'+esc(initials(u.name))+'</span>')+'</button>'+'<button type="button" onclick="openPublicProfile(\''+u.id+'\')"><b>'+esc(u.name)+'</b><small>@'+esc(u.username||exploreHandle(u))+'</small></button><button type="button" class="espiar-follow-mini" onclick="followDiscoveryUser(\''+u.id+'\')">Seguir</button></article>').join(''):'<small>Novas divas aparecerão aqui conforme entrarem na comunidade. ✨</small>';
   const suggestedSection='<section class="espiar-new-profiles espiar-new-profiles-home"><div class="espiar-new-profiles-heading"><b>Novos perfis para conhecer 🌈</b><small>Três pessoas que você ainda não segue</small></div><div class="espiar-new-profiles-list">'+suggestedCards+'</div>'+(suggested.length>3?'<button type="button" class="espiar-planet-open" onclick="openExplorePlanet()">🌈 Explorar mais perfis · '+(suggested.length-3)+'</button>':'')+'</section>';
   const planetPins=suggested.slice(3).map((u,i)=>{const angle=i*2.399963,ring=24+(i%4)*5,x=50+Math.cos(angle)*ring,y=50+Math.sin(angle)*ring*.72;return '<button type="button" class="espiar-planet-pin" style="--pin-x:'+x.toFixed(1)+'%;--pin-y:'+y.toFixed(1)+'%" onclick="openPlanetProfile(\''+u.id+'\')" aria-label="Abrir perfil de '+esc(u.name)+'"><span class="espiar-planet-lens">'+(u.photo?'<img src="'+esc(u.photo)+'" alt="">':'<span>'+esc(initials(u.name))+'</span>')+'<i aria-hidden="true"></i></span><small>@'+esc(u.username||exploreHandle(u))+'</small></button>'}).join('');
   const unicornArt='/assets/unicorn-3d.webp';
@@ -3303,7 +3303,7 @@ async function followUser(id){
 }
 
 async function followDiscoveryUser(id,button){
- const card=button?.closest('.espiar-paradise-person');
+ const card=button?.closest('.espiar-paradise-person,.espiar-new-profile');
  if(!id||!card||button.dataset.busy==='1')return;
  if(id===state.current)return;
  const target=state.users.find(u=>u.id===id);
@@ -3343,7 +3343,7 @@ function bubbleRemoveDiscoveryCard(card){
  card.addEventListener('animationend',function done(event){
   if(event.target!==card||event.animationName!=='brilhaFollowBubbleBurst')return;
   card.remove();
-  if(list&&!list.querySelector('.espiar-paradise-person')){
+  if(list&&!list.querySelector('.espiar-paradise-person,.espiar-new-profile')){
    list.innerHTML='<div class="espiar-follow-empty">✨ Você conheceu todos os perfis disponíveis por enquanto!</div>';
   }
  },{once:false});
@@ -8397,21 +8397,26 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 
 
 <style id="brilha-espiar-follow-bubble-burst-v1">
-#espiarPlanetScreen .espiar-paradise-person.is-bubbling{
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling,
+.espiar-new-profiles-home .espiar-new-profile.is-bubbling{
  pointer-events:none!important;transform-origin:50% 55%!important;
  animation:brilhaFollowBubbleBurst .48s cubic-bezier(.2,.75,.25,1) forwards!important;
 }
 #espiarPlanetScreen .espiar-paradise-person.is-bubbling:before,
-#espiarPlanetScreen .espiar-paradise-person.is-bubbling:after{
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling:after,
+.espiar-new-profiles-home .espiar-new-profile.is-bubbling:before,
+.espiar-new-profiles-home .espiar-new-profile.is-bubbling:after{
  content:"";position:absolute;left:50%;top:48%;width:38px;height:38px;
  border:2px solid rgba(255,151,213,.9);border-radius:50%;pointer-events:none;
  animation:brilhaFollowBubbleRing .48s ease-out forwards;z-index:20;
 }
-#espiarPlanetScreen .espiar-paradise-person.is-bubbling:after{
+#espiarPlanetScreen .espiar-paradise-person.is-bubbling:after,
+.espiar-new-profiles-home .espiar-new-profile.is-bubbling:after{
  border-color:rgba(173,139,255,.85);animation-delay:.04s;
 }
 #espiarPlanetScreen .espiar-paradise-person{position:relative}
-#espiarPlanetScreen .espiar-paradise-person .espiar-follow-action.is-following{
+#espiarPlanetScreen .espiar-paradise-person .espiar-follow-action.is-following,
+.espiar-new-profiles-home .espiar-new-profile .espiar-follow-mini.is-following{
  opacity:.82;filter:saturate(.8);transform:scale(.97)
 }
 #espiarPlanetScreen .espiar-follow-empty{
@@ -8430,8 +8435,11 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
  100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}
 }
 @media(prefers-reduced-motion:reduce){
- #espiarPlanetScreen .espiar-paradise-person.is-bubbling{animation-duration:.01ms!important}
+ #espiarPlanetScreen .espiar-paradise-person.is-bubbling,
+ .espiar-new-profiles-home .espiar-new-profile.is-bubbling{animation-duration:.01ms!important}
  #espiarPlanetScreen .espiar-paradise-person.is-bubbling:before,
- #espiarPlanetScreen .espiar-paradise-person.is-bubbling:after{animation-duration:.01ms!important}
+ #espiarPlanetScreen .espiar-paradise-person.is-bubbling:after,
+ .espiar-new-profiles-home .espiar-new-profile.is-bubbling:before,
+ .espiar-new-profiles-home .espiar-new-profile.is-bubbling:after{animation-duration:.01ms!important}
 }
 </style>
