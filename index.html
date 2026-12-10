@@ -3319,7 +3319,7 @@ async function followDiscoveryUser(id,button){
    const{error}=await cloud.from('follow_requests').insert({requester_id:state.current,target_id:id,status:'pending'});
    if(error)throw error;
    state.followRequests=state.followRequests||[];
-   state.followRequests.push(data||{requester_id:state.current,target_id:id,status:'pending',created_at:new Date().toISOString()});
+   state.followRequests.push({requester_id:state.current,target_id:id,status:'pending',created_at:new Date().toISOString()});
    const count=document.querySelector('#espiarPlanetScreen .brilha-discover-requests strong');
    if(count)count.textContent=String(Number(count.textContent||0)+1);
   }else{
