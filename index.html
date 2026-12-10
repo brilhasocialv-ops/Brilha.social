@@ -3084,6 +3084,27 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 </style>
 
 <style id="espiar-wordmark-refresh-v1">.espiar-dark-header .espiar-brilha-logo.espiar-wordmark{width:clamp(150px,42vw,230px)!important;max-height:66px!important;object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 9px #b77ae866)}@media(max-width:420px){.espiar-dark-header .espiar-brilha-logo.espiar-wordmark{width:clamp(138px,43vw,176px)!important;max-height:54px!important}}</style>
+<style id="espiar-wordmark-left-alignment-v1">
+/* Posiciona a marca Espiar no canto esquerdo do cabeçalho, mantendo a Diva à direita. */
+.espiar-dark .espiar-dark-header .espiar-title-row{
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+}
+.espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{
+  position:relative!important;
+  left:auto!important;
+  top:auto!important;
+  transform:none!important;
+  margin:0 auto 0 0!important;
+  object-position:left center!important;
+}
+.espiar-dark .espiar-dark-header .espiar-title-row .espiar-diva-launcher{
+  margin-left:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .espiar-dark .espiar-dark-header .espiar-title-row .espiar-brilha-logo.espiar-wordmark{animation:none!important}
+}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
