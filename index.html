@@ -3225,9 +3225,9 @@ async function searchExploreGoogle(){
  if(q.length<2){exploreGoogleLast='';box.innerHTML='';return}
  if(q===exploreGoogleLast)return;
  exploreGoogleLast=q;
- const newsUrl='https://www.google.com/search?tbm=nws&q='+encodeURIComponent(q);
+ const allUrl='https://www.google.com/search?q='+encodeURIComponent(q);
  const musicUrl='https://www.google.com/search?q='+encodeURIComponent(q+' música');
- box.innerHTML='<div class="espiar-google-preview-list"><a class="espiar-google-preview" href="'+esc(newsUrl)+'" target="_blank" rel="noopener noreferrer"><span class="espiar-google-preview-icon">G</span><span class="espiar-google-preview-copy"><strong>Google Notícias</strong><small>Pesquisar “'+esc(q)+'” nas notícias</small><em>Abrir resultados ↗</em></span><span class="espiar-google-preview-arrow">↗</span></a><a class="espiar-google-preview" href="'+esc(musicUrl)+'" target="_blank" rel="noopener noreferrer"><span class="espiar-google-preview-icon espiar-music-preview-icon">♫</span><span class="espiar-google-preview-copy"><strong>Google · Músicas</strong><small>Encontrar músicas sobre “'+esc(q)+'”</small><em>Abrir pesquisa ↗</em></span><span class="espiar-google-preview-arrow">↗</span></a></div>';
+ box.innerHTML='<div class="espiar-google-preview-list"><a class="espiar-google-preview" href="'+esc(allUrl)+'" target="_blank" rel="noopener noreferrer"><span class="espiar-google-preview-icon">G</span><span class="espiar-google-preview-copy"><strong>Google · Tudo</strong><small>Ver todos os resultados para “'+esc(q)+'”</small><em>Abrir resultados ↗</em></span><span class="espiar-google-preview-arrow">↗</span></a><a class="espiar-google-preview" href="'+esc(musicUrl)+'" target="_blank" rel="noopener noreferrer"><span class="espiar-google-preview-icon espiar-music-preview-icon">♫</span><span class="espiar-google-preview-copy"><strong>Google · Músicas</strong><small>Encontrar músicas sobre “'+esc(q)+'”</small><em>Abrir pesquisa ↗</em></span><span class="espiar-google-preview-arrow">↗</span></a></div>';
 }
 function filterExploreTag(button){
   document.querySelectorAll('.espiar-dark-tag').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});
