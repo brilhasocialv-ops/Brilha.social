@@ -8399,7 +8399,7 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 <style id="brilha-espiar-follow-bubble-burst-v1">
 #espiarPlanetScreen .espiar-paradise-person.is-bubbling,
 .espiar-new-profiles-home .espiar-new-profile.is-bubbling{
- pointer-events:none!important;transform-origin:50% 55%!important;
+ position:relative!important;pointer-events:none!important;transform-origin:50% 55%!important;
  animation:brilhaFollowBubbleBurst .48s cubic-bezier(.2,.75,.25,1) forwards!important;
 }
 #espiarPlanetScreen .espiar-paradise-person.is-bubbling:before,
@@ -8419,7 +8419,8 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 .espiar-new-profiles-home .espiar-new-profile .espiar-follow-mini.is-following{
  opacity:.82;filter:saturate(.8);transform:scale(.97)
 }
-#espiarPlanetScreen .espiar-follow-empty{
+#espiarPlanetScreen .espiar-follow-empty,
+.espiar-new-profiles-home .espiar-follow-empty{
  grid-column:1/-1;padding:28px 12px;text-align:center;color:#9878a9;
  font-size:13px;font-weight:750;background:#fff8;border-radius:16px;
 }
