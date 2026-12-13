@@ -3176,6 +3176,20 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 .create-photo-expiry b{font-size:13px;color:#55416b}
 .create-photo-expiry small{font-size:11px;color:#887b96}
 </style>
+<style id="espiar-top-four-liked-photos-v1">
+/* Fotos Novas: somente as quatro mais curtidas, em grade 2x2 com cantos arredondados e pulso suave */
+.espiar-dark .espiar-photo-masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+.espiar-dark .espiar-photo-tile,
+.espiar-dark .espiar-photo-tile:nth-child(3n+1){border-radius:25px!important;overflow:hidden!important;animation:espiar-photo-soft-pulse 3.2s ease-in-out infinite;box-shadow:0 7px 22px color-mix(in srgb,var(--x-accent,var(--purple)) 17%,transparent)!important}
+.espiar-dark .espiar-photo-tile:nth-child(2){animation-delay:-.8s}
+.espiar-dark .espiar-photo-tile:nth-child(3){animation-delay:-1.6s}
+.espiar-dark .espiar-photo-tile:nth-child(4){animation-delay:-2.4s}
+.espiar-dark .espiar-photo-tile .espiar-photo-open,
+.espiar-dark .espiar-photo-tile .espiar-photo-open img{border-radius:25px!important}
+@keyframes espiar-photo-soft-pulse{0%,100%{transform:scale(1);box-shadow:0 7px 22px color-mix(in srgb,var(--x-accent,var(--purple)) 14%,transparent)}50%{transform:scale(1.025);box-shadow:0 9px 27px color-mix(in srgb,var(--x-accent,var(--purple)) 28%,transparent)}}
+@media(prefers-reduced-motion:reduce){.espiar-dark .espiar-photo-tile{animation:none!important}}
+@media(max-width:390px){.espiar-dark .espiar-photo-masonry{gap:9px!important}}
+</style>
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -3332,8 +3346,9 @@ function backToFeedFromPlanet(){closeExplorePlanet();page='feed';render()}
 function explorePage(){
   const visible=id=>isConnectedProfile(id);
   const posts=state.posts.filter(p=>p.type!=='story'&&p.image&&(!p.expiresAt||p.expiresAt>Date.now())&&visible(p.email));
-  const photoEngagement=p=>{const legacy=(state.allLikes||[]).filter(x=>String(x.post_id)===String(p.id)).length;const reactions=(state.contentReactions||[]).filter(x=>x.target_type==='post'&&String(x.target_id)===String(p.id)).length;return Math.max(legacy,reactions)+(p.comments?.length||0)};
+  const photoEngagement=p=>{const legacy=(state.allLikes||[]).filter(x=>String(x.post_id)===String(p.id)).map(x=>x.user_id),reactions=(state.contentReactions||[]).filter(x=>x.target_type==='post'&&String(x.target_id)===String(p.id)).map(x=>x.user_id);return new Set([...legacy,...reactions].filter(Boolean)).size};
   posts.sort((a,b)=>photoEngagement(b)-photoEngagement(a)||new Date(b.createdAt||0)-new Date(a.createdAt||0));
+  posts.splice(4);
   const shouts=(state.profileShouts||[]).slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
   const shares=(state.spotifyShares||[]).filter(x=>(!x.expiresAt||x.expiresAt>Date.now())&&visible(x.userId)).slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
    const tagStrip='';
