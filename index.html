@@ -3345,7 +3345,7 @@ body:has(.espiar-dark) nav.mobile-nav{backdrop-filter:blur(16px)!important;-webk
  overlay.id='brilha-splash';overlay.setAttribute('aria-label','Brilha');
  overlay.innerHTML='<div class="splash-stage"><div class="splash-aura"></div><div class="splash-logo-draw"><img src="/assets/brilha-logo.svg" alt="Brilha"></div><span class="splash-star star-one">✦</span><span class="splash-star star-two">✧</span><span class="splash-star star-three">✦</span><div class="splash-caption">SEU BRILHO COMEÇA AQUI</div></div>';
  document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(overlay)});
- function finish(){if(!ready||Date.now()-started<minimum)return;overlay.classList.add('splash-finish');setTimeout(function(){if(overlay.parentNode)overlay.remove()},420)}
+ function finish(){if(!ready)return;var remaining=minimum-(Date.now()-started);if(remaining>0){if(!finish.scheduled){finish.scheduled=true;setTimeout(function(){finish.scheduled=false;finish()},remaining)}return}if(overlay.classList.contains('splash-finish'))return;overlay.classList.add('splash-finish');setTimeout(function(){if(overlay.parentNode)overlay.remove()},420)}
  window.__brilhaAppReady=function(){ready=true;finish()};
  setTimeout(function(){if(!ready){overlay.classList.add('splash-finish');setTimeout(function(){if(overlay.parentNode)overlay.remove()},420)}},18000);
  var timer=window.setTimeout(function(){
