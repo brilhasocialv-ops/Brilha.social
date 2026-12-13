@@ -3190,6 +3190,141 @@ body:has(.espiar-dark) nav.mobile-nav button.create{background:linear-gradient(1
 @media(prefers-reduced-motion:reduce){.espiar-dark .espiar-photo-tile{animation:none!important}}
 @media(max-width:390px){.espiar-dark .espiar-photo-masonry{gap:9px!important}}
 </style>
+
+<style id="espiar-queer-social-refresh-v1">
+/* Espiar — identidade queer editorial, compacta e com linguagem de rede social */
+.espiar-dark{
+  max-width:720px!important;margin:0 auto!important;padding:4px 0 28px!important;
+  gap:17px!important;color:var(--x-ink)!important;
+}
+.espiar-dark-header{
+  padding:5px 0 15px!important;border-bottom:1px solid var(--x-line);
+  background:linear-gradient(115deg,color-mix(in srgb,#f06ab6 7%,var(--x-bg)),color-mix(in srgb,#8e72e8 7%,var(--x-bg)),color-mix(in srgb,#56c8d8 7%,var(--x-bg)));
+  border-radius:0 0 22px 22px;
+}
+.espiar-dark .espiar-title-row{padding:0 2px 10px!important;min-height:54px!important}
+.espiar-dark-searchline{gap:8px!important}
+.espiar-dark-searchbox{
+  height:45px!important;border-radius:999px!important;padding:0 15px!important;
+  border:1px solid color-mix(in srgb,var(--x-accent) 22%,var(--x-line))!important;
+  background:var(--x-card)!important;box-shadow:0 5px 16px color-mix(in srgb,var(--x-ink) 6%,transparent)!important;
+}
+.espiar-dark-searchbox>span{font-size:22px!important;color:var(--x-accent)!important}
+.espiar-dark-searchbox input{font-size:13px!important}
+.espiar-dark-section{
+  position:relative!important;gap:12px!important;padding:15px!important;
+  border:1px solid var(--x-line)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,var(--x-card),color-mix(in srgb,var(--x-pink) 3%,var(--x-card)))!important;
+  box-shadow:0 7px 22px color-mix(in srgb,var(--x-ink) 5%,transparent)!important;
+  overflow:hidden;
+}
+.espiar-dark-section:before{
+  content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:0 0 99px 99px;
+  background:linear-gradient(90deg,#f17ab7,#f5c56f,#91d88d,#67cddd,#9b83ed,#dc83ca);
+  opacity:.78;
+}
+.espiar-dark-section h2{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  font-size:16px!important;line-height:1.25!important;letter-spacing:-.25px!important;
+  font-weight:850!important;color:var(--x-ink)!important;
+}
+.espiar-dark-section h2 span{font-size:14px!important}
+.espiar-dark-section:has(.espiar-photo-masonry) h2:after{
+  content:"TOP 4 • MAIS CURTIDAS";margin-left:auto;padding:5px 8px;border-radius:99px;
+  background:linear-gradient(100deg,#fce4f1,#eee7ff,#e1f7fa);
+  color:#80518d;font-size:8px;font-weight:900;letter-spacing:.55px;white-space:nowrap;
+}
+.espiar-photo-masonry{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;gap:8px!important;align-items:stretch!important;
+}
+.espiar-dark .espiar-photo-tile,
+.espiar-dark .espiar-photo-tile:nth-child(3n+1){
+  position:relative!important;grid-row:auto!important;aspect-ratio:1/1!important;
+  width:100%!important;min-width:0!important;height:auto!important;
+  padding:1px!important;border:1px solid transparent!important;border-radius:15px!important;
+  background:linear-gradient(var(--x-card),var(--x-card)) padding-box,
+    linear-gradient(135deg,#f18abd,#efca7a,#91d99c,#68cbdc,#a28be9,#df8acb) border-box!important;
+  overflow:hidden!important;box-shadow:0 4px 12px color-mix(in srgb,var(--x-ink) 9%,transparent)!important;
+  animation:none!important;
+}
+.espiar-dark .espiar-photo-tile .espiar-photo-open,
+.espiar-dark .espiar-photo-tile:nth-child(n) .espiar-photo-open{
+  display:block!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;
+  border-radius:13px!important;overflow:hidden!important;
+}
+.espiar-dark .espiar-photo-tile .espiar-photo-open img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;transition:transform .25s ease!important;
+}
+.espiar-dark .espiar-photo-tile:active .espiar-photo-open img{transform:scale(1.04)!important}
+.espiar-dark .espiar-photo-overlay{
+  min-height:24px!important;left:0!important;right:0!important;bottom:0!important;
+  justify-content:flex-end!important;padding:4px 5px!important;gap:3px!important;
+  background:linear-gradient(transparent,#160d20c9 95%)!important;
+}
+.espiar-dark .espiar-photo-overlay>button:first-child{display:none!important}
+.espiar-dark .espiar-photo-overlay>span{
+  color:#fff!important;font-size:10px!important;font-weight:850!important;
+  text-shadow:0 1px 4px #000!important;
+}
+.espiar-dark .espiar-photo-overlay button:not(:first-child){font-size:13px!important;color:#ffb4d9!important}
+.espiar-dark .espiar-photo-spacer{display:none!important}
+.espiar-thought-card{
+  flex-basis:178px!important;min-height:145px!important;padding:14px!important;
+  border-radius:18px!important;border:1px solid var(--x-line)!important;
+  background:linear-gradient(145deg,var(--x-card),color-mix(in srgb,#c58ce8 7%,var(--x-card)))!important;
+}
+.espiar-thought-card:before{opacity:.72}
+.espiar-music-card,.espiar-recommend-card{
+  border-radius:17px!important;border-color:var(--x-line)!important;
+  background:var(--x-card)!important;
+}
+.espiar-recommend-card{flex-basis:210px!important;padding:10px!important}
+.espiar-recommend-thumb{border-radius:13px!important;background:linear-gradient(135deg,#fde2f0,#e9e2ff,#def6f7)!important}
+.espiar-new-profiles-home{
+  margin:0!important;padding:14px!important;border-radius:22px!important;
+  border:1px solid var(--x-line)!important;
+  background:linear-gradient(115deg,color-mix(in srgb,#f17bb7 9%,var(--x-card)),color-mix(in srgb,#9b83ed 8%,var(--x-card)),color-mix(in srgb,#69cbdc 8%,var(--x-card)))!important;
+  box-shadow:0 7px 20px color-mix(in srgb,var(--x-ink) 6%,transparent)!important;color:var(--x-ink)!important;
+}
+.espiar-new-profiles-heading b{font-size:14px!important;color:var(--x-ink)!important}
+.espiar-new-profiles-heading small{color:var(--x-muted)!important}
+.espiar-new-profiles-home .espiar-new-profile{
+  padding:7px 8px!important;border-radius:15px!important;
+  background:color-mix(in srgb,var(--x-card) 84%,transparent)!important;
+  border:1px solid var(--x-line)!important;
+}
+.espiar-new-profiles-home .espiar-new-profile>button:nth-child(2){color:var(--x-ink)!important}
+.espiar-new-profiles-home .espiar-new-profile>button:nth-child(2) small{color:var(--x-muted)!important}
+.espiar-new-profiles-home .espiar-follow-mini{
+  background:linear-gradient(105deg,#e879b5,#9b79e8,#62bfd0)!important;
+  border:0!important;border-radius:99px!important;padding:8px 12px!important;
+}
+.espiar-dark-empty{border-radius:15px!important;background:var(--x-card)!important;border-color:var(--x-line)!important}
+body:has(.espiar-dark) nav.mobile-nav{backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+@media(max-width:480px){
+  body:has(.espiar-dark) .app{padding:0 11px!important}
+  body:has(.espiar-dark) .main{padding-top:13px!important}
+  .espiar-dark{gap:13px!important}
+  .espiar-dark-section{padding:12px!important;border-radius:19px!important;gap:10px!important}
+  .espiar-dark-section h2{font-size:15px!important}
+  .espiar-photo-masonry{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+  .espiar-dark .espiar-photo-tile,.espiar-dark .espiar-photo-tile:nth-child(3n+1){border-radius:12px!important}
+  .espiar-dark .espiar-photo-tile .espiar-photo-open{border-radius:10px!important}
+  .espiar-thought-card{flex-basis:164px!important;min-height:138px!important}
+  .espiar-recommend-card{flex-basis:190px!important}
+  .espiar-dark-section:has(.espiar-photo-masonry) h2:after{font-size:7px;padding:4px 6px}
+}
+@media(max-width:350px){
+  .espiar-dark-section:has(.espiar-photo-masonry) h2:after{content:"TOP 4"!important}
+  .espiar-photo-masonry{gap:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .espiar-dark .espiar-photo-tile .espiar-photo-open img{transition:none!important}
+}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
