@@ -1748,8 +1748,13 @@ body:has(.explore-shouts) .bozo-punch-card{border-radius:22px;overflow:hidden;bo
   var timer=window.setTimeout(showSlow,15000);
   function showSlow(){
     var screen=document.getElementById('boot-screen');
-    if(!screen)return;
-    screen.innerHTML='<section><div class="boot-logo">Brilha</div><h1>Estamos preparando seu espaço ✨</h1><p>O carregamento está demorando. Confira sua conexão e tente novamente.</p><button type="button" onclick="location.reload()">Recarregar Brilha</button></section>';
+    var splash=document.getElementById('brilha-splash');
+    if(!screen&&!splash)return;
+    var message='<section><div class="boot-logo">Brilha</div><h1>Estamos preparando seu espaço ✨</h1><p>O aplicativo demorou mais que o esperado para abrir. Sua conta não foi apagada. Toque abaixo para tentar novamente.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section>';
+    if(screen){screen.innerHTML=message;return;}
+    if(splash)splash.remove();
+    var root=document.getElementById('root');
+    if(root)root.innerHTML='<div class="auth-wrap"><section class="auth-card">'+message+'</section></div>';
   }
   window.addEventListener('error',function(event){
     var screen=document.getElementById('boot-screen');
