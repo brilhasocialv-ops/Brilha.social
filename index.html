@@ -2278,8 +2278,9 @@ startSplash(()=>bootCloud());
 </script><script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js", { scope: "/" })
-      .catch((error) => console.error("Brilha: falha ao registrar o Service Worker", error));
+    navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
+      .then((registration) => registration.update())
+      .catch((error) => console.error("Brilha: falha ao atualizar o Service Worker", error));
   });
 }
 </script>
