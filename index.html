@@ -3446,6 +3446,55 @@ body:has(.espiar-dark) nav.mobile-nav{background:#fffffff0!important;border:1px 
 }
 </style>
 
+
+<style id="espiar-full-tab-redesign-v3">
+/* Reestruturação visual completa da aba Espiar, sem alterar os fluxos de dados. */
+.espiar-redesign-v2{gap:17px!important;padding-top:2px!important}
+.espiar-redesign-v2 .espiar-hero{gap:12px!important;padding:14px!important;border:1px solid #eee3f6!important;border-radius:25px!important;background:linear-gradient(145deg,#fff 0%,#fff7fc 54%,#f0faff 100%)!important;box-shadow:0 9px 26px rgba(111,77,142,.09)!important}
+.espiar-redesign-v2 .espiar-title-row{margin:0!important;min-height:40px!important}
+.espiar-hero-copy{display:grid!important;gap:5px!important;padding:5px 2px 1px!important}
+.espiar-eyebrow{display:block!important;color:#a47cba!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.1px!important}
+.espiar-hero-copy h2{margin:0!important;color:#39284c!important;font-size:23px!important;line-height:1.12!important;letter-spacing:-.7px!important;font-weight:900!important}
+.espiar-hero-copy p{margin:0!important;color:#8d7c9b!important;font-size:12px!important;line-height:1.45!important}
+.espiar-redesign-v2 .espiar-dark-searchline{margin:1px 0 0!important}
+.espiar-redesign-v2 .espiar-dark-searchbox{height:48px!important;border-radius:16px!important;background:#fff!important}
+.espiar-quick-nav{display:flex!important;gap:7px!important;overflow-x:auto!important;padding:1px 0 2px!important;scrollbar-width:none!important}
+.espiar-quick-nav::-webkit-scrollbar{display:none}
+.espiar-quick-nav button{flex:0 0 auto!important;padding:8px 13px!important;border:1px solid #eadff3!important;border-radius:999px!important;background:#ffffffd9!important;color:#755d88!important;font-size:11px!important;font-weight:800!important}
+.espiar-quick-nav button:active{transform:scale(.96)!important;background:#f6eafa!important}
+.espiar-redesign-v2 .espiar-discovery-block .espiar-new-profiles-home{margin:0!important;padding:14px!important;border-radius:22px!important}
+.espiar-redesign-v2 .espiar-dark-section.espiar-feature-section{gap:12px!important;padding:15px!important;border:1px solid #eee5f4!important;border-radius:23px!important;background:linear-gradient(150deg,#fff 0%,#fffafd 65%,#f5fbff 100%)!important;box-shadow:0 7px 21px rgba(111,77,142,.075)!important}
+.espiar-section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.espiar-section-heading>div{display:grid!important;gap:4px!important;min-width:0!important}
+.espiar-section-heading h2{margin:0!important;color:#39284c!important;font-size:17px!important;line-height:1.2!important;letter-spacing:-.3px!important;font-weight:900!important}
+.espiar-section-heading h2 span{font-size:14px!important}
+.espiar-section-heading p{margin:0!important;color:#9a8aa5!important;font-size:10px!important;line-height:1.35!important}
+.espiar-section-mark{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;border:1px solid #f0e4f5!important;border-radius:12px!important;background:linear-gradient(145deg,#fff0f8,#f0eaff,#eafaff)!important;color:#b17fc8!important;font-size:17px!important}
+.espiar-redesign-v2 .espiar-thought-compose{padding:13px!important;border-radius:19px!important}
+.espiar-redesign-v2 .espiar-thought-rail{gap:9px!important}
+.espiar-redesign-v2 .espiar-thought-card{flex:0 0 min(76%,245px)!important;min-height:145px!important}
+.espiar-redesign-v2 .espiar-music-rail{gap:10px!important}
+.espiar-redesign-v2 .espiar-music-card{flex:0 0 min(84%,285px)!important}
+.espiar-redesign-v2 .espiar-photo-masonry{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.espiar-redesign-v2 .espiar-photo-tile,.espiar-redesign-v2 .espiar-photo-tile:nth-child(n){margin:0!important;padding:3px!important;border-radius:18px!important;border:1px solid #eadff3!important;background:linear-gradient(145deg,#fff,#f7f1ff)!important;box-shadow:0 5px 14px rgba(111,77,142,.11)!important}
+.espiar-redesign-v2 .espiar-photo-tile .espiar-photo-open{aspect-ratio:4/5!important;border-radius:14px!important;overflow:hidden!important}
+.espiar-redesign-v2 .espiar-photo-tile:nth-child(4n+2) .espiar-photo-open,.espiar-redesign-v2 .espiar-photo-tile:nth-child(4n+3) .espiar-photo-open{aspect-ratio:1/1!important}
+.espiar-redesign-v2 .espiar-photo-open img{transition:transform .4s ease!important}
+.espiar-redesign-v2 .espiar-photo-tile:active .espiar-photo-open img{transform:scale(1.04)!important}
+.espiar-redesign-v2 .espiar-photo-overlay{min-height:39px!important;padding:14px 7px 6px!important;background:linear-gradient(transparent,rgba(25,17,37,.76))!important}
+.espiar-redesign-v2 .espiar-recommend-rail{gap:9px!important}
+.espiar-redesign-v2 .espiar-recommend-card{flex:0 0 145px!important;border-radius:16px!important}
+@media(max-width:420px){
+ .espiar-redesign-v2{gap:13px!important}
+ .espiar-redesign-v2 .espiar-hero{padding:12px!important;border-radius:22px!important}
+ .espiar-hero-copy h2{font-size:21px!important}
+ .espiar-redesign-v2 .espiar-dark-section.espiar-feature-section{padding:12px!important;border-radius:20px!important;gap:10px!important}
+ .espiar-section-heading h2{font-size:16px!important}
+ .espiar-redesign-v2 .espiar-photo-masonry{gap:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.espiar-redesign-v2 *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
@@ -3624,11 +3673,11 @@ function explorePage(){
   const photos=posts.length?'<div class="espiar-photo-masonry">'+posts.map(p=>'<article class="espiar-photo-tile" data-caption="'+esc((p.text||p.caption||'').toLowerCase())+'"><button type="button" class="espiar-photo-open" onclick="openImage(this.querySelector(\'img\').src)" aria-label="Abrir foto de '+esc(p.author)+'"><img src="'+p.image+'" alt="Foto compartilhada por '+esc(p.author)+'" loading="lazy"></button><div class="espiar-photo-overlay"><button type="button" onclick="openPublicProfile(\''+p.email+'\')">'+avatar(p.author,'',p.userId||p.email)+'<b>@'+esc(exploreHandle({name:p.author}))+'</b></button><span>♡ '+photoEngagement(p)+'</span>'+contentReactionMarkup('post',p.id)+'</div></article>').join('')+'<div class="espiar-photo-spacer" aria-hidden="true"></div></div>':'<div class="espiar-dark-empty">As fotos novas da comunidade vão aparecer aqui. 📸</div>';
   const recs=(state.recommendations||[]).slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
   const recommendations=recs.length?'<div class="espiar-dark-rail espiar-recommend-rail">'+recs.map(r=>'<a class="espiar-recommend-card espiar-recommend-square" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir indicação '+esc(r.title)+'"><span class="espiar-recommend-thumb">✦</span><b>'+esc(r.title)+'</b></a>').join('')+'</div>':'<div class="espiar-dark-empty">As indicações compartilhadas pela comunidade vão aparecer aqui. Use Criar publicação → Indicação para recomendar um link. ✨</div>';
-  return '<main class="espiar-dark"><header class="espiar-dark-header"><div class="espiar-title-row"><img class="espiar-brilha-logo espiar-wordmark" src="/assets/espiar-wordmark.svg" alt="Espiar"><button type="button" class="espiar-diva-launcher" aria-label="Abrir assistente virtual Diva" onclick="openDiva()"><span class="espiar-diva-mark" aria-hidden="true">✦</span><span><b>Diva</b><small>Assistente virtual</small></span></button></div><div class="espiar-dark-searchline"><div class="espiar-dark-searchbox"><span>⌕</span><input id="exploreMainSearch" type="search" placeholder="Buscar pessoas, músicas e notícias..." aria-label="Buscar novos usuários, músicas e notícias no Google" oninput="searchExploreUsers();searchExploreGoogle()"></div></div></header>'+search+tagStrip+suggestedSection+
-  '<section class="espiar-dark-section"><h2>Pensamentos do Dia</h2>'+thoughtComposer+thoughts+'</section>'+
-  '<section class="espiar-dark-section"><h2>Amigos Ouvindo Agora <span>♫</span></h2>'+music+'</section>'+
-  '<section class="espiar-dark-section"><h2>Fotos Novas <span>📸</span></h2>'+photos+'</section>'+
-  '<section class="espiar-dark-section"><h2>Recomendações para Você <span>✨</span></h2>'+recommendations+'</section></main>'+planetScreen;
+  return '<main class="espiar-dark espiar-redesign-v2"><header class="espiar-dark-header espiar-hero"><div class="espiar-title-row"><img class="espiar-brilha-logo espiar-wordmark" src="/assets/espiar-wordmark.svg" alt="Espiar"><button type="button" class="espiar-diva-launcher" aria-label="Abrir assistente virtual Diva" onclick="openDiva()"><span class="espiar-diva-mark" aria-hidden="true">✦</span><span><b>Diva</b><small>Assistente virtual</small></span></button></div><div class="espiar-hero-copy"><span class="espiar-eyebrow">SEU CANTINHO DE DESCOBERTAS ✨</span><h2>Tem novidade no ar.</h2><p>Encontre pessoas, momentos e inspirações da comunidade.</p></div><div class="espiar-dark-searchline"><div class="espiar-dark-searchbox"><span>⌕</span><input id="exploreMainSearch" type="search" placeholder="Buscar pessoas, músicas e notícias..." aria-label="Buscar novos usuários, músicas e notícias no Google" oninput="searchExploreUsers();searchExploreGoogle()"></div></div><nav class="espiar-quick-nav" aria-label="Atalhos do Espiar"><button type="button" onclick="document.getElementById('espiar-novos-perfis')?.scrollIntoView({behavior:'smooth'})">Pessoas</button><button type="button" onclick="document.getElementById('espiar-pensamentos')?.scrollIntoView({behavior:'smooth'})">Pensamentos</button><button type="button" onclick="document.getElementById('espiar-musicas')?.scrollIntoView({behavior:'smooth'})">Músicas</button><button type="button" onclick="document.getElementById('espiar-fotos')?.scrollIntoView({behavior:'smooth'})">Fotos</button></nav></header>'+search+tagStrip+'<div id="espiar-novos-perfis" class="espiar-discovery-block">'+suggestedSection+'</div>'+
+  '<section id="espiar-pensamentos" class="espiar-dark-section espiar-feature-section"><div class="espiar-section-heading"><div><span class="espiar-eyebrow">UM ESPAÇO PARA VOCÊ</span><h2>Pensamentos do Dia <span>♡</span></h2><p>Pequenas palavras também aproximam.</p></div><span class="espiar-section-mark">✧</span></div>'+thoughtComposer+thoughts+'</section>'+
+  '<section id="espiar-musicas" class="espiar-dark-section espiar-feature-section"><div class="espiar-section-heading"><div><span class="espiar-eyebrow">SINTONIA DA COMUNIDADE</span><h2>Amigos Ouvindo Agora <span>♫</span></h2><p>Descubra o que está tocando por aí.</p></div><span class="espiar-section-mark">♫</span></div>'+music+'</section>'+
+  '<section id="espiar-fotos" class="espiar-dark-section espiar-feature-section"><div class="espiar-section-heading"><div><span class="espiar-eyebrow">MOMENTOS COMPARTILHADOS</span><h2>Fotos Novas <span>📸</span></h2><p>Um olhar fresco sobre a sua comunidade.</p></div><span class="espiar-section-mark">✦</span></div>'+photos+'</section>'+
+  '<section class="espiar-dark-section espiar-feature-section"><div class="espiar-section-heading"><div><span class="espiar-eyebrow">IDEIAS PARA EXPLORAR</span><h2>Recomendações para Você <span>✨</span></h2><p>Achados e dicas compartilhados por pessoas.</p></div><span class="espiar-section-mark">✧</span></div>'+recommendations+'</section></main>'+planetScreen;
 }
 let exploreGoogleTimer=null,exploreGoogleLast='';
 function exploreSafeUrl(value){try{const u=new URL(String(value||''),location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
