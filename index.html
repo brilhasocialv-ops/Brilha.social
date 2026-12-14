@@ -3386,6 +3386,66 @@ body:has(.espiar-dark) nav.mobile-nav{background:#fffffff0!important;border:1px 
 }
 </style>
 
+
+<style id="espiar-new-photos-editorial-v1">
+/* Fotos Novas: mosaico social com alturas alternadas, molduras suaves e overlay legível. */
+.espiar-dark-section:has(.espiar-photo-masonry){overflow:hidden!important}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-masonry{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-flow:dense!important;align-items:start!important;gap:10px!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile,
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:nth-child(n){
+ position:relative!important;grid-row:auto!important;min-width:0!important;
+ overflow:hidden!important;padding:3px!important;border:1px solid #eadcf4!important;
+ border-radius:19px!important;background:linear-gradient(145deg,#fff,#f8f1ff 55%,#effaff)!important;
+ box-shadow:0 5px 15px rgba(116,83,145,.13),inset 0 1px #fff!important;
+ transition:transform .22s ease,box-shadow .22s ease!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:nth-child(4n+1){margin-top:8px!important}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:nth-child(4n+2){margin-bottom:8px!important}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile .espiar-photo-open{
+ position:relative!important;width:100%!important;aspect-ratio:4/5!important;
+ overflow:hidden!important;border-radius:15px!important;background:#eee5f6!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:nth-child(4n+2) .espiar-photo-open,
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:nth-child(4n+3) .espiar-photo-open{aspect-ratio:1/1!important}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-open img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+ transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:active{
+ transform:scale(.975)!important;box-shadow:0 2px 8px rgba(116,83,145,.16)!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:active .espiar-photo-open img{transform:scale(1.045)!important}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-overlay{
+ min-height:42px!important;padding:17px 8px 7px!important;gap:5px!important;
+ background:linear-gradient(180deg,transparent 0%,rgba(30,20,42,.08) 18%,rgba(30,20,42,.72) 100%)!important;
+ color:#fff!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-overlay .avatar{
+ width:24px!important;height:24px!important;border:1.5px solid #fff!important;
+ box-shadow:0 2px 7px #0003!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-overlay b,
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-overlay>span{
+ color:#fff!important;text-shadow:0 1px 3px #0007!important;font-size:9px!important;
+}
+.espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-overlay button:not(:first-child){
+ color:#ffb8db!important;filter:drop-shadow(0 1px 3px #0008)!important;
+}
+@media(max-width:380px){
+ .espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-masonry{gap:8px!important}
+ .espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile,
+ .espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile:nth-child(n){border-radius:16px!important;padding:2px!important}
+ .espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile .espiar-photo-open{border-radius:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-tile,
+ .espiar-dark-section:has(.espiar-photo-masonry) .espiar-photo-open img{transition:none!important}
+}
+</style>
+
 </head>
 <body><div id="root"><main id="boot-screen" role="status" aria-live="polite"><section class="boot-minimal"><div class="boot-logo">Brilha</div><div class="boot-sparkles" aria-hidden="true">✦　✧　✦</div></section></main></div>
 <script id="boot-guard">
