@@ -1698,6 +1698,49 @@ body.theme-sigilosa #commentsOverlay .comment-replies>.comment-thread{background
 .mobile-nav button.espiar-nav.active .espiar-nav-logo{transform:scale(1.08);filter:drop-shadow(0 0 6px #d59bf5)}
 @media(prefers-reduced-motion:reduce){.espiar-nav-logo{transition:none!important}}
 </style>
+
+<style id="espiar-app-layout-refresh">
+/* Espiar — descoberta social mobile-first */
+body:has(.explore-shouts) .main{max-width:680px}
+body:has(.explore-shouts) .page-title{font-size:clamp(27px,5vw,32px);letter-spacing:-1.1px}
+body:has(.explore-shouts) .main>.subtle{font-size:13px}
+body:has(.explore-shouts) .main .page-title+ p{margin-top:3px}
+body:has(.explore-shouts) #exploreSearchToggle{width:44px;height:44px;border-radius:16px;background:linear-gradient(145deg,#fff,#f8f0ff);border:1px solid #eee2f6;box-shadow:0 5px 14px #77558b18}
+body:has(.explore-shouts) #exploreSearchPanel{border-radius:22px;background:#ffffffed;border:1px solid #f0e7f5;box-shadow:0 10px 25px #74558b12}
+body:has(.explore-shouts) .friend-suggestions{margin:18px 0 24px;padding:0;background:transparent;border:0;box-shadow:none}
+body:has(.explore-shouts) .friend-suggestions-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+body:has(.explore-shouts) .friend-suggestions-heading h2,body:has(.explore-shouts) .explore-shouts h2,body:has(.explore-shouts) .explore-spotify h2{font-size:17px;letter-spacing:-.35px;margin:0 0 3px}
+body:has(.explore-shouts) .friend-suggestion-row{display:flex;gap:11px;overflow-x:auto;padding:8px 2px 13px;scroll-snap-type:x mandatory;scrollbar-width:none}
+body:has(.explore-shouts) .friend-suggestion-row::-webkit-scrollbar,body:has(.explore-shouts) .spotify-share-list::-webkit-scrollbar{display:none}
+body:has(.explore-shouts) .friend-heart-card{flex:0 0 142px;min-width:0;padding:13px 10px 11px;border-radius:21px;background:linear-gradient(150deg,#fff 0%,#fff8fc 58%,#f5f0ff 100%);border:1px solid #f0e6f5;box-shadow:0 6px 16px #71538b12;scroll-snap-align:start}
+body:has(.explore-shouts) .friend-heart-photo{width:62px;height:62px;margin:0 auto 8px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px #e7c9f5}
+body:has(.explore-shouts) .friend-heart-profile{display:flex;align-items:center;flex-direction:column;text-align:center;gap:3px;width:100%;min-width:0}
+body:has(.explore-shouts) .friend-heart-profile b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:has(.explore-shouts) .friend-heart-profile small{font-size:10px}
+body:has(.explore-shouts) .friend-barbarizar{width:100%;margin-top:9px;border-radius:999px;padding:8px 9px;background:linear-gradient(105deg,#fbe4f1,#eee5ff);color:#79519d;font-size:11px;font-weight:800}
+body:has(.explore-shouts) .explore-shouts{margin:18px 0 23px;padding:0;background:transparent;border:0;box-shadow:none}
+body:has(.explore-shouts) .explore-shout-list{display:flex;gap:10px;overflow-x:auto;padding:9px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+body:has(.explore-shouts) .explore-shouts .profile-shout-card{flex:0 0 min(76%,245px);padding:12px 13px;border-radius:20px;background:linear-gradient(140deg,#fff8fc,#f7f0ff 62%,#effaff);border:1px solid #eee1f5;box-shadow:0 6px 18px #74558b14;scroll-snap-align:start;animation:none}
+body:has(.explore-shouts) .explore-shouts .profile-shout-glitter,body:has(.explore-shouts) .explore-shouts .profile-shout-sparkles{opacity:.55}
+body:has(.explore-shouts) .explore-spotify{margin:18px 0 24px;padding:0;background:transparent;border:0;box-shadow:none}
+body:has(.explore-shouts) .spotify-share-list{display:flex;gap:11px;overflow-x:auto;padding:9px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+body:has(.explore-shouts) .spotify-share-card{flex:0 0 min(82%,290px);min-width:0;border-radius:20px;overflow:hidden;scroll-snap-align:start;box-shadow:0 6px 18px #71538b12}
+body:has(.explore-shouts) .explore-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important;max-width:100%!important;margin:12px 0 25px!important;padding:0!important}
+body:has(.explore-shouts) .explore-featured-card{gap:6px!important;animation:none!important}
+body:has(.explore-shouts) .explore-featured-card .explore-item{width:100%!important;max-width:none!important;aspect-ratio:1/1!important;overflow:hidden!important;border-radius:17px!important;clip-path:none!important;filter:drop-shadow(0 4px 7px #76558b20)!important;box-shadow:none!important}
+body:has(.explore-shouts) .explore-featured-card .explore-item img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:15px!important;transform:none!important}
+body:has(.explore-shouts) .explore-featured-card .explore-featured-name{width:100%!important;max-width:none!important;min-height:24px!important;padding:4px 5px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#70627f!important;font-size:10px!important;font-weight:750!important}
+body:has(.explore-shouts) .explore-featured-card .explore-item:active{transform:scale(.97)!important}
+body:has(.explore-shouts) .bozo-punch-card{border-radius:22px;overflow:hidden;box-shadow:0 8px 22px #71538b14}
+@media(max-width:520px){
+ body:has(.explore-shouts) .main{padding-left:1px;padding-right:1px}
+ body:has(.explore-shouts) .explore-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ body:has(.explore-shouts) .explore-featured-card .explore-item{border-radius:13px!important}
+ body:has(.explore-shouts) .explore-featured-card .explore-item img{border-radius:12px!important}
+ body:has(.explore-shouts) .friend-heart-card{flex-basis:132px}
+}
+@media(prefers-reduced-motion:reduce){body:has(.explore-shouts) .explore-featured-card,body:has(.explore-shouts) .explore-featured-card .explore-item{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body><div id="root"></div><section id="brilha-splash" role="status" aria-label="Brilha"><div class="splash-stage"><div class="splash-aura"></div><div class="splash-logo-draw"><img src="/assets/brilha-logo.svg" alt="Brilha"></div><span class="splash-star star-one">✦</span><span class="splash-star star-two">✧</span><span class="splash-star star-three">✦</span><div class="splash-caption">BRILHA SOCIAL • SEU BRILHO COMEÇA AQUI</div></div></section>
 <script id="boot-guard">
