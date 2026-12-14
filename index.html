@@ -1790,8 +1790,9 @@ function brilhaApplyAutoContrast(){
     if(!el.children.length||['SCRIPT','STYLE','SVG','PATH','IMG','VIDEO'].includes(el.tagName))return;
     if(el.closest('.story-view,.story-viewer,.image-viewer,.splash-phone'))return;
     const color=brilhaContrastColor(el);
-    if(color)el.style.setProperty('--brilha-auto-ink',color);
-    else el.style.removeProperty('--brilha-auto-ink');
+    const current=el.style.getPropertyValue('--brilha-auto-ink').trim();
+    if(color){if(current!==color)el.style.setProperty('--brilha-auto-ink',color)}
+    else if(current)el.style.removeProperty('--brilha-auto-ink');
   });
 }
 (function(){
