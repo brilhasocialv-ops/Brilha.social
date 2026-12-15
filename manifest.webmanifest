@@ -12,8 +12,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#fffaf5",
-  "theme_color": "#faf8fc",
+  "background_color": "#fff7fb",
+  "theme_color": "#ffeef7",
   "icons": [
     {
       "src": "/assets/brilha-pwa-icon.svg",
