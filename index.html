@@ -4252,3 +4252,289 @@ body::after{
   enhance();
 })();
 </script>
+
+<!-- ============================================================
+     Brilha — Menu centralizado, arredondado, espelhado e
+     holográfico animado + reforço visual (2026-12-15)
+     Camada visual: não altera dados, autenticação nem funções.
+     ============================================================ -->
+<style id="brilha-menu-espelhado-holografico">
+:root{
+  --holo:linear-gradient(115deg,#ff8fc7,#ffb37e,#ffe873,#8ff0b3,#6fd8f2,#a78bfa,#f49ae0,#ff8fc7);
+  --holo-soft:linear-gradient(115deg,rgba(255,143,199,.55),rgba(255,179,126,.5),rgba(255,232,115,.5),rgba(143,240,179,.5),rgba(111,216,242,.55),rgba(167,139,250,.55),rgba(244,154,224,.55),rgba(255,143,199,.55));
+  --mirror:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.38) 38%,rgba(255,255,255,.10) 55%,rgba(255,255,255,.55) 82%,rgba(255,255,255,.85));
+}
+@keyframes brilhaHoloMove{from{background-position:0% 50%}to{background-position:300% 50%}}
+@keyframes brilhaMirrorSweep{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes brilhaMenuFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+@keyframes brilhaIconDance{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-4px) rotate(-7deg) scale(1.14)}60%{transform:translateY(-2px) rotate(6deg) scale(1.1)}}
+@keyframes brilhaSparkleSpin{from{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.35)}to{transform:rotate(360deg) scale(1)}}
+@keyframes brilhaAurora{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* ---------- MENU INFERIOR: pílula flutuante centralizada ---------- */
+@media(max-width:850px){
+  body .mobile-nav{
+    display:flex!important;position:fixed!important;z-index:60!important;
+    left:50%!important;right:auto!important;
+    bottom:calc(14px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%);
+    width:min(94vw,440px)!important;
+    justify-content:space-between!important;align-items:center!important;
+    gap:2px!important;
+    padding:9px 10px!important;
+    border-radius:999px!important;
+    border:2px solid rgba(255,255,255,.95)!important;
+    background:
+      var(--mirror),
+      var(--holo-soft)!important;
+    background-size:100% 100%,300% 100%!important;
+    animation:brilhaHoloMove 7s linear infinite,brilhaMenuFloat 5s ease-in-out infinite;
+    backdrop-filter:blur(18px) saturate(1.9) brightness(1.08);
+    -webkit-backdrop-filter:blur(18px) saturate(1.9) brightness(1.08);
+    box-shadow:
+      0 18px 42px rgba(139,85,217,.38),
+      0 6px 0 rgba(255,143,199,.45),
+      0 0 0 4px rgba(255,255,255,.45),
+      0 0 34px rgba(244,154,224,.55),
+      inset 0 2px 3px rgba(255,255,255,1),
+      inset 0 -8px 16px rgba(167,139,250,.35)!important;
+    overflow:visible!important;
+  }
+  /* reflexo espelhado que varre o menu */
+  body .mobile-nav::before{
+    content:"";position:absolute;inset:0;border-radius:999px;overflow:hidden;
+    pointer-events:none;z-index:0;
+    background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.85) 45%,rgba(255,255,255,.25) 58%,transparent 75%);
+    width:45%;
+    animation:brilhaMirrorSweep 3.8s ease-in-out infinite;
+  }
+  /* brilho/reflexo embaixo da pílula, como espelho no chão */
+  body .mobile-nav::after{
+    content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:18px;
+    border-radius:50%;pointer-events:none;z-index:-1;
+    background:var(--holo);background-size:300% 100%;
+    filter:blur(13px);opacity:.65;
+    animation:brilhaHoloMove 7s linear infinite;
+  }
+  body .mobile-nav button{
+    position:relative;z-index:1;flex:1 1 0;min-width:0!important;
+    display:grid!important;justify-items:center;align-content:center;gap:1px!important;
+    padding:7px 2px 6px!important;border-radius:999px!important;
+    background:transparent!important;color:#5b3a7d!important;
+    font-size:10px!important;font-weight:800!important;line-height:1.1;
+    transition:transform .2s cubic-bezier(.34,1.8,.64,1),background .25s ease,box-shadow .25s ease;
+  }
+  body .mobile-nav button .ico,body .mobile-nav button .espiar-nav-logo{
+    font-size:24px!important;line-height:1;color:#7a4fa3!important;
+    filter:drop-shadow(0 2px 2px rgba(255,255,255,.9)) drop-shadow(0 4px 6px rgba(139,85,217,.35));
+    transition:transform .2s cubic-bezier(.34,1.8,.64,1);
+  }
+  body .mobile-nav button:active{transform:scale(.9)}
+  body .mobile-nav button.active{
+    transform:translateY(-7px) scale(1.06);
+    color:#fff!important;
+    background:var(--holo)!important;background-size:300% 100%!important;
+    animation:brilhaHoloMove 4s linear infinite;
+    border:2px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 22px rgba(224,82,192,.45),0 4px 0 rgba(139,85,217,.4),inset 0 2px 3px rgba(255,255,255,.95),inset 0 -6px 10px rgba(90,40,160,.28)!important;
+  }
+  body .mobile-nav button.active .ico,body .mobile-nav button.active .espiar-nav-logo{
+    color:#fff!important;background:none!important;-webkit-text-fill-color:#fff;
+    animation:brilhaIconDance 1.6s ease-in-out infinite;
+    filter:drop-shadow(0 2px 3px rgba(90,40,160,.55)) drop-shadow(0 0 9px rgba(255,255,255,.9));
+  }
+  body .mobile-nav button.active span:not(.ico){color:#fff!important;text-shadow:0 1px 4px rgba(90,40,160,.6)}
+  /* botão central de criar: esfera holográfica 3D */
+  body .mobile-nav .create{
+    flex:0 0 auto;width:62px!important;height:62px!important;min-width:62px!important;
+    margin:-30px 2px 0!important;padding:0!important;border-radius:50%!important;
+    border:3px solid #fff!important;color:#fff!important;
+    background:var(--holo)!important;background-size:300% 100%!important;
+    animation:brilhaHoloMove 4.5s linear infinite,brilhaCreatePulse 2.8s ease-in-out infinite;
+    box-shadow:0 14px 28px rgba(224,82,192,.5),0 5px 0 rgba(139,85,217,.45),0 0 0 5px rgba(255,255,255,.5),0 0 30px rgba(255,143,199,.75),inset 0 3px 5px rgba(255,255,255,1),inset 0 -10px 16px rgba(90,40,160,.35)!important;
+  }
+  body .mobile-nav .create .ico{font-size:36px!important;color:#fff!important}
+  body .mobile-nav .create.active{transform:translateY(-8px) scale(1.08)}
+  .main{padding-bottom:132px!important}
+  body .diva-launcher{bottom:calc(104px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:380px){
+  body .mobile-nav{width:96vw!important;padding:8px 6px!important}
+  body .mobile-nav button{font-size:9px!important}
+  body .mobile-nav .create{width:56px!important;height:56px!important;min-width:56px!important}
+}
+
+/* ---------- MENU LATERAL (desktop): pílula espelhada ---------- */
+body .side .nav{
+  position:relative;padding:12px;border-radius:34px;gap:8px;
+  border:2px solid rgba(255,255,255,.95);
+  background:var(--mirror),var(--holo-soft);
+  background-size:100% 100%,300% 100%;
+  animation:brilhaHoloMove 8s linear infinite;
+  backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:0 18px 40px rgba(139,85,217,.28),0 5px 0 rgba(255,143,199,.4),inset 0 2px 3px #fff,inset 0 -8px 16px rgba(167,139,250,.3);
+  overflow:hidden;
+}
+body .side .nav::before{
+  content:"";position:absolute;top:0;bottom:0;width:42%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);
+  animation:brilhaMirrorSweep 4.5s ease-in-out infinite;
+}
+body .side .nav button{
+  position:relative;z-index:1;border-radius:999px!important;padding:13px 16px!important;
+  transition:transform .2s cubic-bezier(.34,1.8,.64,1),background .25s ease,box-shadow .25s ease;
+}
+body .side .nav button:hover{transform:translateX(5px) scale(1.03);background:rgba(255,255,255,.75)!important}
+body .side .nav button.active{
+  color:#fff!important;background:var(--holo)!important;background-size:300% 100%!important;
+  animation:brilhaHoloMove 4s linear infinite;
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 22px rgba(224,82,192,.42),0 4px 0 rgba(139,85,217,.4),inset 0 2px 3px rgba(255,255,255,.95)!important;
+  transform:scale(1.04);
+}
+body .side .nav button.active .ico{animation:brilhaIconDance 1.6s ease-in-out infinite;color:#fff!important}
+
+/* ---------- TOPO: barra flutuante espelhada ---------- */
+body .topbar{
+  position:sticky;top:12px;z-index:40;
+  padding:9px 14px;border-radius:999px;
+  border:2px solid rgba(255,255,255,.92);
+  background:var(--mirror),var(--holo-soft);
+  background-size:100% 100%,300% 100%;
+  animation:brilhaHoloMove 9s linear infinite;
+  backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:0 14px 32px rgba(139,85,217,.25),inset 0 2px 3px #fff,inset 0 -6px 12px rgba(167,139,250,.28);
+  overflow:hidden;
+}
+body .topbar .iconbtn{
+  border-radius:50%!important;border:2px solid #fff!important;
+  background:var(--holo)!important;background-size:300% 100%!important;color:#fff!important;
+  box-shadow:0 6px 14px rgba(224,82,192,.4),inset 0 2px 3px rgba(255,255,255,.95)!important;
+  transition:transform .2s cubic-bezier(.34,1.8,.64,1);
+}
+body .topbar .iconbtn:hover{transform:translateY(-3px) rotate(-6deg) scale(1.1)}
+body .topbar .iconbtn:active{transform:scale(.9)}
+
+/* ---------- OUTROS MENUS/ABAS: mesma linguagem ---------- */
+body .profile-tabs,body .babados-tabs{
+  border-radius:999px!important;padding:6px!important;gap:6px!important;
+  border:2px solid rgba(255,255,255,.92)!important;
+  background:var(--mirror),var(--holo-soft)!important;background-size:100% 100%,300% 100%!important;
+  animation:brilhaHoloMove 8s linear infinite;
+  backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:0 12px 28px rgba(139,85,217,.22),inset 0 2px 3px #fff!important;
+}
+body .profile-tab,body .babados-tabs button{border-radius:999px!important;transition:transform .2s cubic-bezier(.34,1.8,.64,1)}
+body .profile-tab.active,body .babados-tabs button.active{
+  color:#fff!important;background:var(--holo)!important;background-size:300% 100%!important;
+  animation:brilhaHoloMove 4s linear infinite;
+  box-shadow:0 8px 18px rgba(224,82,192,.42),inset 0 2px 3px rgba(255,255,255,.95)!important;
+  transform:translateY(-2px) scale(1.04);
+}
+body .reaction-bubble-menu,body .story-menu{
+  border-radius:28px!important;border:2px solid rgba(255,255,255,.95)!important;
+  background:var(--mirror),var(--holo-soft)!important;background-size:100% 100%,300% 100%!important;
+  animation:brilhaHoloMove 6s linear infinite;
+  backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:0 16px 36px rgba(139,85,217,.35),inset 0 2px 3px #fff!important;
+}
+
+/* ---------- REFORÇO GERAL: fundo aurora + login + feed ---------- */
+body{
+  background:linear-gradient(120deg,#fff0f7,#fff6e8,#f2ffe9,#e8fbff,#f1eaff,#ffeef8)!important;
+  background-size:300% 300%!important;
+  animation:brilhaAurora 16s ease infinite;
+}
+body .auth-wrap{position:relative;overflow:hidden}
+body .auth-card{
+  position:relative;border-radius:40px 40px 40px 18px!important;
+  border:3px solid rgba(255,255,255,.95)!important;
+  background:var(--mirror),var(--holo-soft)!important;background-size:100% 100%,300% 100%!important;
+  animation:brilhaHoloMove 8s linear infinite;
+  backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);
+  box-shadow:0 30px 70px rgba(139,85,217,.35),0 7px 0 rgba(255,143,199,.45),0 0 44px rgba(244,154,224,.5),inset 0 3px 4px #fff,inset 0 -12px 22px rgba(167,139,250,.3)!important;
+}
+body .auth-card::before{
+  content:"🌈 ✨ 💖 🦄 ✨ 🌈";display:block;text-align:center;
+  font-size:21px;letter-spacing:8px;padding-top:16px;
+  filter:drop-shadow(0 4px 6px rgba(139,85,217,.35));
+  animation:brilhaStickerBob 3.4s ease-in-out infinite;
+}
+body .auth-card .field{
+  border-radius:999px!important;border:2px solid rgba(255,255,255,.95)!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:inset 0 3px 8px rgba(139,85,217,.14),0 5px 0 rgba(255,143,199,.35)!important;
+}
+body .auth-card .field:focus{
+  box-shadow:0 0 0 4px rgba(244,154,224,.45),0 0 24px rgba(111,216,242,.65),0 5px 0 rgba(255,143,199,.35)!important;
+}
+body .feed-screen .feed-welcome{
+  border:3px solid rgba(255,255,255,.95)!important;
+  background:var(--mirror),var(--holo-soft)!important;background-size:100% 100%,300% 100%!important;
+  animation:brilhaHoloMove 8s linear infinite;
+  box-shadow:0 24px 50px rgba(139,85,217,.3),0 6px 0 rgba(255,143,199,.45),0 0 38px rgba(244,154,224,.45),inset 0 3px 4px #fff!important;
+}
+body .feed-screen .post,body .feed-screen .home-publish{
+  border:3px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 22px 46px rgba(139,85,217,.26),0 6px 0 rgba(167,139,250,.4),0 0 28px rgba(111,216,242,.35),inset 0 3px 4px #fff!important;
+}
+body .feed-screen .stories .story>.avatar,body .feed-screen .stories .story .avatar{
+  border:3px solid #fff!important;
+  box-shadow:0 0 0 3px rgba(255,143,199,.75),0 0 0 6px rgba(111,216,242,.55),0 12px 24px rgba(139,85,217,.35)!important;
+}
+body .primary{
+  background:var(--holo)!important;background-size:300% 100%!important;
+  animation:brilhaHoloMove 5s linear infinite;
+  border:2px solid rgba(255,255,255,.9)!important;
+}
+.brilha-sparkle{
+  position:fixed;z-index:55;pointer-events:none;user-select:none;
+  font-size:19px;line-height:1;filter:drop-shadow(0 3px 5px rgba(139,85,217,.4));
+  animation:brilhaSparkleSpin 3.2s ease-in-out infinite,brilhaStickerBob 4s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  body,body .mobile-nav,body .mobile-nav::after,body .mobile-nav button.active,
+  body .mobile-nav button.active .ico,body .mobile-nav .create,body .side .nav,
+  body .side .nav button.active,body .topbar,body .profile-tabs,body .babados-tabs,
+  body .auth-card,body .auth-card::before,body .feed-screen .feed-welcome,body .primary{
+    animation:none!important;
+  }
+  body .mobile-nav::before,body .side .nav::before{display:none!important}
+  body .mobile-nav{transform:translateX(-50%)!important}
+  .brilha-sparkle{display:none!important}
+}
+</style>
+<script id="brilha-menu-holografico">
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced) return;
+  /* Estrelinhas holográficas flutuando nas laterais (só visual). */
+  var spots = [
+    {left:"10px", top:"16%", emoji:"✨", delay:"0s"},
+    {right:"12px", top:"26%", emoji:"🌈", delay:"-1.1s"},
+    {left:"14px", top:"58%", emoji:"💖", delay:"-2s"},
+    {right:"10px", top:"70%", emoji:"✦", delay:"-.6s"}
+  ];
+  spots.forEach(function(spot){
+    var s = document.createElement("span");
+    s.className = "brilha-sparkle";
+    s.setAttribute("aria-hidden", "true");
+    s.textContent = spot.emoji;
+    if(spot.left) s.style.left = spot.left;
+    if(spot.right) s.style.right = spot.right;
+    s.style.top = spot.top;
+    s.style.animationDelay = spot.delay;
+    document.body.appendChild(s);
+  });
+  /* Toque no menu: pulinho extra no ícone (o clique original continua valendo). */
+  document.addEventListener("click", function(event){
+    var button = event.target.closest && event.target.closest(".mobile-nav button, .side .nav button");
+    if(!button || !button.animate) return;
+    button.animate(
+      [{transform:"scale(.88) rotate(-3deg)"},{transform:"scale(1.12) rotate(3deg)"},{transform:"scale(1) rotate(0)"}],
+      {duration:380, easing:"cubic-bezier(.34,1.8,.64,1)"}
+    );
+  }, true);
+})();
+</script>

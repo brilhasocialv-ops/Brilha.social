@@ -25,3 +25,7 @@ Projeto preparado para Vercel com Vite. Build: `npm run build` (saída `dist`).
 - A camada visual fica no final do `index.html` (`#brilha-feed-fofo-queer-3d` + `#brilha-feed-dinamico`): gradientes arco-íris suaves, blobs orgânicos com parallax leve, cartões com profundidade 3D e tilt no mouse, entrada dos posts em cascata, stories balançando, adesivos flutuantes e corações ao curtir.
 - Respeita `prefers-reduced-motion` (desliga animações/tilt/parallax) e não altera backend, autenticação nem funções existentes.
 - Publicar: subir os arquivos na Vercel como site estático (sem build). O cache do PWA foi para `brilha-pwa-v13` para o celular pegar a versão nova.
+
+## Menu espelhado holográfico (2026-12-15)
+
+Menu inferior virou pílula flutuante centralizada, bem arredondada, espelhada (vidro com reflexo que varre e brilho embaixo) e holográfica animada (gradiente arco-íris em movimento, item ativo em 3D com ícone dançando, botão de criar em esfera holográfica). Menu lateral, barra do topo, abas e menus de reação seguem a mesma linguagem. Fundo aurora animado, login e feed reforçados. Respeita `prefers-reduced-motion`. Cache do PWA em `brilha-pwa-v14`.
