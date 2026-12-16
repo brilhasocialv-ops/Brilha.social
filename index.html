@@ -8859,3 +8859,68 @@ body.theme-sigilosa .comment-owner-actions .comment-delete{background:#352235!im
 .espiar-google-heart-reveal.is-revealing{opacity:0;transform:scale(1.12);transition:opacity .5s ease,transform .5s ease}
 @media(prefers-reduced-motion:reduce){.espiar-google-open-button,.espiar-google-open-button:before,.espiar-google-open-button:after,.espiar-google-heart,.espiar-google-heart-sparkle{animation:none!important}}
 </style>
+<style id="brilha-espiar-dinamico-v1">
+/* Espiar dinâmico e harmônico (2026-12-16): só layout desta aba, sobre a base restaurada.
+   Rolagem contínua, trilhos horizontais com snap, mosaico de fotos e busca fixa.
+   Sem chips de troca de opção e sem alterar funções/campos. */
+.espiar-dark{gap:14px!important;padding-bottom:96px!important}
+.espiar-dark>section,.espiar-dark>header{animation:espiarFadeUp .45s ease both}
+.espiar-dark>section:nth-of-type(2){animation-delay:.05s}
+.espiar-dark>section:nth-of-type(3){animation-delay:.1s}
+.espiar-dark>section:nth-of-type(4){animation-delay:.15s}
+.espiar-dark>section:nth-of-type(5){animation-delay:.2s}
+@keyframes espiarFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Cabeçalho enxuto + busca fixa ao rolar */
+.espiar-dark-header{padding:2px 2px 12px!important}
+.espiar-dark .espiar-title-row{min-height:46px!important;padding-bottom:8px!important}
+.espiar-dark-searchline{position:sticky;top:8px;z-index:30}
+.espiar-dark-searchbox{height:48px!important;box-shadow:0 8px 22px rgba(90,60,130,.13)!important}
+
+/* Seções: mesmo cartão, mesmo respiro, título consistente */
+.espiar-dark-section,.espiar-new-profiles-home{border-radius:22px!important;padding:16px 14px!important}
+.espiar-dark-section>h2{font-size:17px!important;letter-spacing:-.2px;margin:0 2px 12px!important;display:flex;align-items:center;gap:7px}
+.espiar-dark-section>h2 span{font-size:14px;opacity:.75}
+.espiar-new-profiles-home:before{display:none!important}
+.espiar-new-profiles-heading b{font-size:17px!important;letter-spacing:-.2px}
+.espiar-new-profiles-heading small{font-size:12px!important}
+
+/* Novos perfis: cards horizontais com snap (cara de explorar) */
+.espiar-new-profiles-home .espiar-new-profiles-list{display:flex!important;gap:10px;overflow-x:auto;padding:12px 2px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.espiar-new-profiles-home .espiar-new-profiles-list::-webkit-scrollbar{display:none}
+.espiar-new-profiles-home .espiar-new-profile{flex:0 0 128px;scroll-snap-align:start;flex-direction:column!important;align-items:center!important;text-align:center;padding:16px 10px 13px!important;gap:6px!important;border-radius:20px!important}
+.espiar-new-profiles-home .espiar-new-profile-photo{width:64px!important;height:64px!important;border-radius:50%!important;font-size:19px!important}
+.espiar-new-profiles-home .espiar-new-profile-photo img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover}
+.espiar-new-profiles-home .espiar-new-profile>button:nth-child(2){align-items:center!important;text-align:center!important;flex:none!important}
+.espiar-new-profiles-home .espiar-new-profile>button:nth-child(2) b{font-size:13px!important;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.espiar-new-profiles-home .espiar-follow-mini{width:100%;padding:8px 10px!important;font-size:12px!important;margin-top:2px}
+.espiar-planet-open{margin-top:12px!important;border-radius:16px!important;padding:13px!important}
+
+/* Trilhos horizontais: snap, espiada do próximo card, alturas iguais */
+.espiar-dark-rail{display:flex!important;gap:10px!important;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}
+.espiar-dark-rail::-webkit-scrollbar{display:none}
+.espiar-thought-card{flex:0 0 76%!important;scroll-snap-align:start;display:flex!important;flex-direction:column;border-radius:18px!important}
+.espiar-thought-card p{flex:1}
+.espiar-music-card{flex:0 0 88%!important;scroll-snap-align:start;border-radius:18px!important}
+.espiar-music-card iframe{border-radius:14px!important}
+.espiar-recommend-square{flex:0 0 46%!important;width:auto!important;height:104px!important;scroll-snap-align:start;border-radius:18px!important;padding:14px 10px!important}
+.espiar-recommend-square>b{font-size:12px!important}
+
+/* Pensamentos: compositor mais leve */
+.espiar-thought-compose{border-radius:18px!important;padding:14px!important}
+.espiar-thought-compose textarea{border-radius:14px!important;min-height:76px}
+.espiar-thought-publish{border-radius:999px!important;padding:10px 18px!important}
+
+/* Fotos Novas: mosaico dinâmico — primeira foto em destaque */
+.espiar-photo-masonry{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.espiar-photo-tile{border-radius:18px!important;overflow:hidden;aspect-ratio:1/1}
+.espiar-photo-tile:first-child{grid-column:span 2;aspect-ratio:16/10}
+.espiar-photo-tile .espiar-photo-open,.espiar-photo-tile .espiar-photo-open img{width:100%!important;height:100%!important}
+.espiar-photo-tile .espiar-photo-open img{object-fit:cover!important;display:block}
+.espiar-photo-spacer{display:none!important}
+
+@media(prefers-reduced-motion:reduce){.espiar-dark>section,.espiar-dark>header{animation:none!important}}
+.espiar-new-profiles-home .espiar-new-profile-photo{flex:none!important;aspect-ratio:1/1;display:grid!important;place-items:center;padding:0!important}
+.espiar-new-profiles-home .espiar-new-profile-photo span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%}
+.espiar-photo-tile:last-of-type{grid-column:span 2;aspect-ratio:16/10}
+</style>
